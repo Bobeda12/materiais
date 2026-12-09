@@ -76,7 +76,7 @@ p{margin:0}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform-origin:0 50%;transform:scaleX(0)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
-.nav.solid{background:rgba(10,22,48,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+.nav.solid{background:var(--navy-3);border-color:var(--line);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
 .brand{font:600 14px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .brand span{color:var(--gold)}
 .links{display:none;gap:30px}
@@ -304,7 +304,7 @@ p{margin:0}
 .q{display:block;padding:0;margin-bottom:6px;font:600 23px/1.25 var(--serif);color:var(--ink)}
 .qh{font-size:13px;color:var(--ink-muted);margin-bottom:16px}
 .opts{display:grid;gap:8px;margin-top:16px}
-.opts.grid{grid-template-columns:1fr 1fr}
+.opts.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt{position:relative;display:block;cursor:pointer}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .opt span{display:flex;align-items:center;gap:12px;min-height:54px;padding:13px 14px;border:1px solid rgba(15,31,61,.2);border-radius:6px;background:#fff;font:500 15px/1.3 var(--sans);transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
@@ -315,6 +315,14 @@ p{margin:0}
 .opt input:checked+span{border-color:var(--navy);background:rgba(212,168,75,.12);box-shadow:inset 0 0 0 1px var(--navy);font-weight:600}
 .opt input:checked+span::before{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 3px #fff}
 .opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.opt.multi span::before{border-radius:3px}
+.opt.multi input:checked+span::before{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8C77A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/80% no-repeat;box-shadow:none}
+.og{margin:18px 0 0;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);display:flex;align-items:center;gap:10px}
+.og::after{content:"";flex:1;height:1px;background:rgba(166,124,40,.3)}
+.og+.opts{margin-top:10px}
+.sel{min-height:16px;margin:-6px 0 0;font:600 11.5px/1.3 var(--sans);letter-spacing:.04em;color:var(--gold-ink)}
+.q{position:relative;padding-left:14px!important;border-left:3px solid var(--gold)}
+.btn.wait{opacity:.5;box-shadow:none}
 .step[aria-invalid="true"] .opt span{border-color:var(--red)}
 .field{margin-top:16px}
 .field label{display:block;font:600 14px/1.3 var(--sans);margin-bottom:7px}
@@ -406,7 +414,7 @@ textarea.inp{min-height:118px;resize:vertical}
   .stats{grid-template-columns:repeat(4,1fr)}
   .stats>div{border:0!important}
   .stats>div+div{border-left:1px solid var(--line)!important}
-  .opts.grid{grid-template-columns:repeat(3,1fr)}
+  .opts.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tl-photos{max-width:460px}
 }
 @media (min-width:960px){
@@ -588,7 +596,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <h2 class="h2 split rv">É pra você <em>se…</em></h2>
     <div class="fit">
       <ul class="marks">
-        <li class="rv">Vai prestar concurso militar<small>EsPCEx, EEAR, EsSA, EAM, CFN, AFA, EFOMM, EN, IME/ITA</small></li>
+        <li class="rv">Vai prestar concurso militar<small>EsPCEx, EEAR, ESA, EAM, CFN, AFA, EFOMM, EN, IME/ITA</small></li>
         <li class="rv" style="--d:.06s">Estuda sem saber se está no caminho certo</li>
         <li class="rv" style="--d:.12s">Trava em matemática</li>
         <li class="rv" style="--d:.18s">Quer alguém acompanhando de perto</li>
@@ -874,12 +882,21 @@ const FAQ = [
 ];
 
 // Perguntas do formulário (texto exato)
+// multi: true deixa marcar mais de uma opção; grupos separam as opções com um título
 const PERGUNTAS = {
-  quem:      { q: "Quem está preenchendo?", opts: ["Sou o aluno", "Sou responsável pelo aluno"] },
-  interesse: { q: "O que você procura?", opts: ["Mentoria", "Aula particular", "Não sei ainda"] },
-  prova:     { q: "Qual prova?", grid: true, opts: ["EsPCEx", "EEAR", "EsSA", "EAM", "CFN", "AFA", "EFOMM", "Escola Naval", "Colégio Naval", "EPCAR", "IME", "ITA", "ENEM", "Olimpíada", "Escola/Faculdade", "Outra"] },
-  quando:    { q: "Quando é a sua prova?", opts: ["Ainda este ano", "No ano que vem", "Daqui a 2 anos ou mais", "Não sei"] },
-  tempo:     { q: "Há quanto tempo você estuda pra ela?", opts: ["Ainda não comecei", "Menos de 6 meses", "6 meses a 1 ano", "Mais de 1 ano", "Já fiz a prova antes"] }
+  quem:      { q: "Quem está preenchendo?", h: "Assim eu sei com quem estou falando.",
+               opts: ["Sou o aluno", "Sou responsável pelo aluno"] },
+  interesse: { q: "O que você procura?", h: "Se ainda não tiver certeza, marca \"Não sei ainda\". A gente decide junto.",
+               opts: ["Mentoria", "Aula particular", "Não sei ainda"] },
+  prova:     { q: "Quais provas você vai fazer?", h: "Pode marcar mais de uma. É a partir delas que eu monto o seu plano.", multi: true, grid: true,
+               grupos: [
+                 ["Concursos militares", ["EsPCEx", "EEAR", "ESA", "EAM", "CFN", "AFA", "EFOMM", "Escola Naval", "Colégio Naval", "EPCAR", "IME", "ITA"]],
+                 ["Outros objetivos", ["ENEM", "Olimpíada", "Escola ou faculdade", "Outra"]]
+               ] },
+  quando:    { q: "Quando é a sua próxima prova?", h: "Isso define o ritmo do plano: quanto tempo a gente tem até lá.",
+               opts: ["Ainda este ano", "No ano que vem", "Daqui a 2 anos ou mais", "Não sei"] },
+  tempo:     { q: "Há quanto tempo você se prepara?", h: "Me ajuda a saber de onde a gente parte. Responde com sinceridade, não tem resposta errada.",
+               opts: ["Ainda não comecei", "Menos de 6 meses", "6 meses a 1 ano", "Mais de 1 ano", "Já fiz a prova antes"] }
 };
 
 /* ===================================================================== */
@@ -1182,18 +1199,21 @@ const PERGUNTAS = {
   const F = { quem: "", interesse: "", prova: "", quando: "", tempo: "", dificuldade: "", nome: "", whats: "" };
   let pularInteresse = false;
   let atual = "quem";
-  let ultimoToque = 0;
   const form = $("#form");
   const KEY = "bobeda-mentoria-rascunho";
 
   Object.keys(PERGUNTAS).forEach(k => {
-    const d = PERGUNTAS[k];
+    const d = PERGUNTAS[k], tipo = d.multi ? "checkbox" : "radio";
+    const op = o => '<label class="opt' + (d.multi ? " multi" : "") + '"><input type="' + tipo + '" name="' + k + '" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>";
+    const lista = d.grupos
+      ? d.grupos.map(g => '<p class="og">' + esc(g[0]) + '</p><div class="opts grid">' + g[1].map(op).join("") + "</div>").join("")
+      : '<div class="opts' + (d.grid ? " grid" : "") + '">' + d.opts.map(op).join("") + "</div>";
     $('.step[data-step="' + k + '"]').innerHTML =
       '<legend class="q">' + esc(d.q) + "</legend>" +
+      (d.h ? '<p class="qh">' + esc(d.h) + "</p>" : "") +
       (k === "tempo" ? '<p class="qh" id="tempo-opc" hidden>Opcional para aula particular.</p>' : "") +
-      '<div class="opts' + (d.grid ? " grid" : "") + '">' +
-      d.opts.map(o => '<label class="opt"><input type="radio" name="' + k + '" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>").join("") +
-      "</div>";
+      (d.multi ? '<p class="sel" id="sel-' + k + '" aria-live="polite"></p>' : "") +
+      lista;
   });
 
   const steps = () => ORDEM.filter(s => !(s === "interesse" && pularInteresse));
@@ -1211,7 +1231,7 @@ const PERGUNTAS = {
     fs.removeAttribute("aria-invalid");
     if (PERGUNTAS[s] && !F[s] && !(s === "tempo" && tempoOpcional())) {
       fs.setAttribute("aria-invalid", "true");
-      erro("Escolhe uma opção pra continuar.");
+      erro(PERGUNTAS[s].multi ? "Marca pelo menos uma prova pra continuar." : "Escolhe uma opção pra continuar.");
       return false;
     }
     if (s === "contato") {
@@ -1239,7 +1259,8 @@ const PERGUNTAS = {
     const ultimo = s === "revisao";
     const next = $("#btn-next");
     next.className = "btn " + (ultimo ? "btn-gold" : "btn-navy");
-    next.textContent = ultimo ? "Enviar e abrir o WhatsApp" : "Continuar";
+    next.textContent = ultimo ? "Enviar e abrir o WhatsApp" : (s === "contato" || s === "dificuldade" ? "Confirmar" : "Confirmar resposta");
+    estadoBotao();
     $("#privacy").hidden = !ultimo;
     const podePular = s === "dificuldade" ? !F.dificuldade.trim() : (s === "tempo" && tempoOpcional() && !F.tempo);
     $("#btn-skip").hidden = !podePular;
@@ -1252,6 +1273,14 @@ const PERGUNTAS = {
       if (r.top < 0 || r.top > window.innerHeight * .5) card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       const alvo = s === "contato" ? $("#nome") : s === "dificuldade" ? $("#dificuldade") : $('.step[data-step="' + s + '"]');
       setTimeout(() => alvo.focus({ preventScroll: true }), reduced ? 0 : 60);
+    }
+  }
+  function estadoBotao() {
+    const falta = PERGUNTAS[atual] && !F[atual] && !(atual === "tempo" && tempoOpcional());
+    $("#btn-next").classList.toggle("wait", !!falta);
+    if (PERGUNTAS[atual] && PERGUNTAS[atual].multi) {
+      const n = F[atual] ? F[atual].split(", ").length : 0;
+      $("#sel-" + atual).textContent = n ? (n === 1 ? "1 prova marcada" : n + " provas marcadas") : "";
     }
   }
   let deRevisao = false;
@@ -1274,7 +1303,7 @@ const PERGUNTAS = {
   function montaRevisao() {
     const grupos = [
       ["Aluno", [["Nome", F.nome.trim(), "contato"], ["WhatsApp", F.whats, "contato"], ["Preenchido por", /respons/i.test(F.quem) ? "Responsável" : "O próprio aluno", "quem"]]],
-      ["Objetivo", [["Quero", rotuloInteresse(), "interesse"], ["Prova", F.prova, "prova"], ["Quando", F.quando, "quando"]]],
+      ["Objetivo", [["Quero", rotuloInteresse(), "interesse"], [F.prova.indexOf(", ") >= 0 ? "Provas" : "Prova", F.prova, "prova"], ["Quando", F.quando, "quando"]]],
       ["Situação atual", [["Estudo há", F.tempo, "tempo"], ["Dificuldade", F.dificuldade.trim(), "dificuldade"]]]
     ];
     const ok = steps();
@@ -1308,24 +1337,27 @@ const PERGUNTAS = {
     } catch (e) {}
   }
   function preenche() {
-    Object.keys(PERGUNTAS).forEach(k => { $$('input[name="' + k + '"]').forEach(r => { r.checked = r.value === F[k]; }); });
+    Object.keys(PERGUNTAS).forEach(k => {
+      const marcadas = PERGUNTAS[k].multi ? (F[k] ? F[k].split(", ") : []) : [F[k]];
+      $$('input[name="' + k + '"]').forEach(r => { r.checked = marcadas.indexOf(r.value) >= 0; });
+    });
     $("#dificuldade").value = F.dificuldade;
     $("#dif-count").textContent = F.dificuldade.length;
     $("#nome").value = F.nome;
     $("#whats").value = F.whats;
   }
 
-  document.addEventListener("pointerdown", () => { ultimoToque = Date.now(); }, true);
   form.addEventListener("change", e => {
     const t = e.target;
-    if (t.type !== "radio") return;
-    F[t.name] = t.value;
+    if (t.type !== "radio" && t.type !== "checkbox") return;
+    F[t.name] = t.type === "checkbox"
+      ? $$('input[name="' + t.name + '"]:checked').map(c => c.value).join(", ")
+      : t.value;
     $('.step[data-step="' + t.name + '"]').removeAttribute("aria-invalid");
     erro("");
     if (t.name === "interesse") pularInteresse = false;
+    estadoBotao();
     salva();
-    // avança sozinho quando foi um toque (pelo teclado, usa o botão Continuar)
-    if (Date.now() - ultimoToque < 900) setTimeout(() => { if (atual === t.name) proximo(); }, reduced ? 0 : 260);
   });
   form.addEventListener("input", e => {
     const t = e.target;
@@ -1368,7 +1400,8 @@ const PERGUNTAS = {
       "Oi, Bobeda! Vim pelo site.",
       "Nome: " + F.nome.trim() + " (" + (F.quem === "Sou o aluno" ? "sou o aluno" : "sou responsável") + ")",
       "Quero: " + rotuloInteresse(),
-      "Prova: " + F.prova + " (" + F.quando + ")",
+      (F.prova.indexOf(", ") >= 0 ? "Provas: " : "Prova: ") + F.prova,
+      "Próxima prova: " + F.quando,
       "Estudo há: " + (F.tempo || "—"),
       "Maior dificuldade: " + (F.dificuldade.trim() || "—")
     ].join("\n");
