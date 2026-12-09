@@ -251,6 +251,9 @@ p{margin:0}
 .steps h3{font:600 17px/1.35 var(--sans);margin-bottom:4px}
 .steps p{font-size:14.5px;color:var(--ink-muted)}
 .steps-line{display:none}
+.js .steps li{opacity:.25;transform:translateX(-24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .steps li.on{opacity:1;transform:none}
+.steps .n{transition:background-color .5s,border-color .5s,box-shadow .5s,color .5s}
 
 /* ---------- depoimentos ---------- */
 .quotes{display:grid;gap:16px;margin-top:30px}
@@ -270,7 +273,8 @@ p{margin:0}
   linear-gradient(var(--gold-ink),var(--gold-ink)) center/11px 1.5px no-repeat,
   linear-gradient(var(--gold-ink),var(--gold-ink)) center/1.5px 11px no-repeat;transition:transform .35s var(--ease),background-color .2s}
 .faq details[open] summary::after{transform:rotate(135deg);background-color:rgba(212,168,75,.15)}
-.faq details p{padding:0 44px 20px 0;color:var(--ink-muted);font-size:15px}
+.faq details p{padding:0 44px 0 0;margin:0 0 12px;color:var(--ink-muted);font-size:15px;line-height:1.65}
+.faq details p:last-child{margin-bottom:22px}
 .faq details[open] p{animation:fade .35s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(-6px)}}
 .faq-side p{margin-top:14px;color:var(--ink-muted);font-size:15px}
@@ -457,8 +461,8 @@ textarea.inp{min-height:118px;resize:vertical}
   .steps .n{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--paper);border:1px solid rgba(122,92,23,.4);font-size:40px;margin-bottom:26px}
   .steps h3{font-size:19px}
   .steps-line{display:block;position:absolute;left:42px;right:calc(33.33% - 42px);top:42px;height:1px;background:var(--ink-line);z-index:0}
-  .steps-line i{position:absolute;inset:0;background:var(--gold-ink);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s var(--ease) .3s}
-  .steps.in .steps-line i{transform:scaleX(1)}
+  .steps-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold-ink),var(--gold));transform-origin:0 50%;transform:scaleX(0);transition:transform .15s linear}
+  .steps li.on .n{border-color:var(--gold-ink);box-shadow:0 0 0 7px rgba(212,168,75,.16);background:#fff}
   /* faq */
   .faq-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:80px;align-items:start}
   .faq-side{position:sticky;top:120px}
@@ -844,20 +848,29 @@ const DEPOIMENTOS = [];
 
 // Perguntas frequentes (revise as respostas antes de publicar)
 const FAQ = [
+  { p: "Qual a diferença entre a mentoria e a aula particular?",
+    r: "Na mentoria eu acompanho a sua preparação inteira. A gente se encontra por vídeo toda semana, eu monto o seu plano de estudos a partir da prova que você vai fazer (o que mais cai e o que vale mais ponto) e você fala comigo no WhatsApp durante a semana. As dúvidas de matemática entram junto.\n\nA aula particular é uma hora de matemática, online, no conteúdo que você precisa. Serve pra quem já tem um plano e trava em assuntos específicos, e também pra ENEM, olimpíada, escola e faculdade." },
+  { p: "Não sei qual das duas escolher. E agora?",
+    r: "Marca \"Não sei ainda\" no formulário. Na primeira conversa eu pergunto em que pé você está, qual prova vai fazer e quanto tempo falta até ela. Depois te digo com sinceridade qual das duas faz mais sentido pra você, mesmo que seja a mais barata." },
+  { p: "Estou começando do zero. Serve pra mim?",
+    r: "Serve. Em 2019 eu também não entendia as questões da primeira fase.\n\nComeçar com um plano te livra do erro que mais me atrasou: muita teoria, pouco exercício e nenhuma noção do que a prova cobra de verdade. A gente começa pelo que mais cai na sua prova e vai subindo o nível no seu ritmo." },
+  { p: "Como é a primeira conversa?",
+    r: "Depois que você envia a mensagem, eu te respondo em até 24h. Pergunto qual prova você vai fazer, há quanto tempo estuda e onde mais trava. Se fizer sentido começar, a gente já combina o horário. Se eu achar que não sou a melhor opção pra você agora, eu falo." },
   { p: "As aulas e encontros são online?",
-    r: "Sim, por chamada de vídeo." },
+    r: "Sim, tudo por chamada de vídeo, de onde você estiver. Você só precisa de internet e de um caderno pra acompanhar as resoluções." },
   { p: "Qual o horário?",
-    r: "Fim de tarde, à noite e fim de semana. A gente combina um horário fixo." },
+    r: "Atendo no fim da tarde, à noite e no fim de semana, pra encaixar com escola, cursinho ou trabalho. A gente combina um horário fixo na semana, que vira parte da sua rotina de estudo." },
   { p: "Como funciona o WhatsApp na mentoria?",
-    r: "Você manda dúvida e atualização quando quiser; eu respondo em até 24h." },
+    r: "É o seu canal direto comigo entre um encontro e outro. Você manda dúvida de questão, foto da sua resolução, como foi o simulado ou que a semana apertou, e eu respondo em até 24h.\n\nQuem lê e responde sou eu, sem assistente. Assim dá pra ajustar o plano durante a semana, sem esperar o próximo encontro." },
   { p: "Como é o pagamento?",
-    r: "Por Pix. Mentoria é mensal; pacote de aula é pago antes da primeira aula." },
+    r: `Por Pix. A mentoria é paga por mês: R$${CONFIG.mentoria.preco}. Na aula particular, a aula avulsa sai por R$${CONFIG.aula.avulsa}, e os pacotes saem mais em conta: ` +
+       CONFIG.aula.pacotes.map(k => `${k.aulas} aulas por R$${k.total} (R$${Math.round(k.total / k.aulas)} cada)`).join(" e ") + ". O pacote é pago antes da primeira aula." },
   { p: "Posso cancelar a mentoria?",
-    r: "Sim, é mês a mês." },
+    r: "Pode. A mentoria é mês a mês, sem fidelidade. Se quiser parar, é só me avisar e o mês seguinte não é cobrado." },
   { p: "Sou responsável por um aluno menor de idade. Posso preencher?",
-    r: "Pode, tem a opção no formulário." },
+    r: "Pode. No formulário tem a opção \"Sou responsável pelo aluno\". Se quiser, você participa da primeira conversa junto com ele, pra entender como vai ser o acompanhamento." },
   { p: "Dá aula de outras matérias?",
-    r: "Só matemática." }
+    r: "Só matemática. É a matéria em que eu consigo te ajudar de verdade, e em várias provas militares ela pesa muito na nota." }
 ];
 
 // Perguntas do formulário (texto exato)
@@ -991,7 +1004,7 @@ const PERGUNTAS = {
       '<blockquote class="quote"><p>“' + esc(d.texto) + '”</p><footer><b>' + esc(d.nome) + "</b>" +
       (d.concurso ? " · " + esc(d.concurso) : "") + "</footer></blockquote>").join("");
   }
-  $("#faq").innerHTML = FAQ.map(f => "<details><summary>" + esc(f.p) + "</summary><p>" + esc(f.r) + "</p></details>").join("");
+  $("#faq").innerHTML = FAQ.map(f => "<details><summary>" + esc(f.p) + "</summary>" + String(f.r).split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("") + "</details>").join("");
 
   /* =====================================================================
      EFEITOS
@@ -1048,6 +1061,8 @@ const PERGUNTAS = {
   // rolagem: barra, topo, parallax, linha do tempo
   let mx = 0, my = 0;
   const heroEl = $(".hero"), footEl = $("#foot");
+  const stepsEl = $("#steps"), stepsFill = $("#steps .steps-line i"), stepLis = $$("#steps li");
+  if (reduced) { stepLis.forEach(li => li.classList.add("on")); if (stepsFill) stepsFill.style.transform = "scaleX(1)"; }
   const nav = $("#nav"), sp = $("#sp"), heroImg = $("#foto"), heroBody = $("#hero-body"), qbg = $("#quote-bg");
   const tlFill = $("#tl-fill"), items = $$(".tl-item"), yl = $("#yl");
   let pendentes = reduced ? [] : toReveal.slice();
@@ -1077,6 +1092,12 @@ const PERGUNTAS = {
       if (heroImg && heroImg.isConnected) heroImg.style.transform = "translateX(calc(-50% + " + (mx * 14).toFixed(2) + "px)) translateY(" + (hp * 90 + my * 8).toFixed(2) + "px) scale(" + (1 + hp * .1) + ")";
       heroBody.style.transform = "translateY(" + (hp * -70) + "px)";
       heroBody.style.opacity = String(1 - hp * .7);
+      const sr = stepsEl.getBoundingClientRect();
+      if (sr.top < vh) {
+        const stp = sr.bottom <= 0 ? 1 : clamp((vh * 0.85 - sr.top) / (vh * 0.5), 0, 1);
+        if (stepsFill) stepsFill.style.transform = "scaleX(" + stp.toFixed(3) + ")";
+        stepLis.forEach((li, i) => li.classList.toggle("on", stp >= Math.max(0.02, i / (stepLis.length - 1) - 0.001)));
+      }
       const fr = footEl.getBoundingClientRect();
       if (fr.top < vh) footEl.style.setProperty("--fp", clamp((vh - fr.top) / fr.height, 0, 1).toFixed(3));
       const r = qbg.parentNode.getBoundingClientRect();
