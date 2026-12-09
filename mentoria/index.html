@@ -715,6 +715,7 @@ textarea.inp{min-height:118px;resize:vertical}
         <fieldset class="step" data-step="prova" tabindex="-1" hidden></fieldset>
         <fieldset class="step" data-step="quando" tabindex="-1" hidden></fieldset>
         <fieldset class="step" data-step="tempo" tabindex="-1" hidden></fieldset>
+        <fieldset class="step" data-step="jafez" tabindex="-1" hidden></fieldset>
 
         <fieldset class="step" data-step="dificuldade" tabindex="-1" hidden>
           <legend class="q">Qual a sua maior dificuldade hoje?</legend>
@@ -896,7 +897,9 @@ const PERGUNTAS = {
   quando:    { q: "Quando é a sua próxima prova?", h: "Isso define o ritmo do plano: quanto tempo a gente tem até lá.",
                opts: ["Ainda este ano", "No ano que vem", "Daqui a 2 anos ou mais", "Não sei"] },
   tempo:     { q: "Há quanto tempo você se prepara?", h: "Me ajuda a saber de onde a gente parte. Responde com sinceridade, não tem resposta errada.",
-               opts: ["Ainda não comecei", "Menos de 6 meses", "6 meses a 1 ano", "1 a 2 anos", "Mais de 2 anos"] }
+               opts: ["Ainda não comecei", "Menos de 6 meses", "6 meses a 1 ano", "1 a 2 anos", "Mais de 2 anos"] },
+  jafez:     { q: "Você já fez alguma dessas provas?", h: "Quem já fez sabe onde travou, e isso muda o plano.",
+               opts: ["Ainda não", "Sim, uma vez", "Sim, mais de uma vez"] }
 };
 
 /* ===================================================================== */
@@ -1194,9 +1197,9 @@ const PERGUNTAS = {
   /* =====================================================================
      FORMULÁRIO EM TELAS
      ===================================================================== */
-  const ORDEM = ["quem", "interesse", "prova", "quando", "tempo", "dificuldade", "contato", "revisao"];
-  const ROTULO = { quem: "Quem", interesse: "Interesse", prova: "Prova", quando: "Prova", tempo: "Estudo", dificuldade: "Dificuldade", contato: "Contato", revisao: "Revisão" };
-  const F = { quem: "", interesse: "", prova: "", quando: "", tempo: "", dificuldade: "", nome: "", whats: "" };
+  const ORDEM = ["quem", "interesse", "prova", "quando", "tempo", "jafez", "dificuldade", "contato", "revisao"];
+  const ROTULO = { quem: "Quem", interesse: "Interesse", prova: "Prova", quando: "Prova", tempo: "Estudo", jafez: "Experiência", dificuldade: "Dificuldade", contato: "Contato", revisao: "Revisão" };
+  const F = { quem: "", interesse: "", prova: "", quando: "", tempo: "", jafez: "", dificuldade: "", nome: "", whats: "" };
   let pularInteresse = false;
   let atual = "quem";
   const form = $("#form");
@@ -1211,7 +1214,7 @@ const PERGUNTAS = {
     $('.step[data-step="' + k + '"]').innerHTML =
       '<legend class="q">' + esc(d.q) + "</legend>" +
       (d.h ? '<p class="qh">' + esc(d.h) + "</p>" : "") +
-      (k === "tempo" ? '<p class="qh" id="tempo-opc" hidden>Opcional para aula particular.</p>' : "") +
+      (k === "tempo" || k === "jafez" ? '<p class="qh opc" hidden>Opcional para aula particular.</p>' : "") +
       (d.multi ? '<p class="sel" id="sel-' + k + '" aria-live="polite"></p>' : "") +
       lista;
   });
@@ -1229,7 +1232,7 @@ const PERGUNTAS = {
     erro("");
     const fs = $('.step[data-step="' + s + '"]');
     fs.removeAttribute("aria-invalid");
-    if (PERGUNTAS[s] && !F[s] && !(s === "tempo" && tempoOpcional())) {
+    if (PERGUNTAS[s] && !F[s] && !((s === "tempo" || s === "jafez") && tempoOpcional())) {
       fs.setAttribute("aria-invalid", "true");
       erro(PERGUNTAS[s].multi ? "Marca pelo menos uma prova pra continuar." : "Escolhe uma opção pra continuar.");
       return false;
@@ -1262,9 +1265,9 @@ const PERGUNTAS = {
     next.textContent = ultimo ? "Enviar e abrir o WhatsApp" : (s === "contato" || s === "dificuldade" ? "Confirmar" : "Confirmar resposta");
     estadoBotao();
     $("#privacy").hidden = !ultimo;
-    const podePular = s === "dificuldade" ? !F.dificuldade.trim() : (s === "tempo" && tempoOpcional() && !F.tempo);
+    const podePular = s === "dificuldade" ? !F.dificuldade.trim() : ((s === "tempo" || s === "jafez") && tempoOpcional() && !F[s]);
     $("#btn-skip").hidden = !podePular;
-    $("#tempo-opc").hidden = !tempoOpcional();
+    $$(".qh.opc").forEach(el => { el.hidden = !tempoOpcional(); });
     erro("");
     if (ultimo) montaRevisao();
     salva();
@@ -1276,7 +1279,7 @@ const PERGUNTAS = {
     }
   }
   function estadoBotao() {
-    const falta = PERGUNTAS[atual] && !F[atual] && !(atual === "tempo" && tempoOpcional());
+    const falta = PERGUNTAS[atual] && !F[atual] && !((atual === "tempo" || atual === "jafez") && tempoOpcional());
     $("#btn-next").classList.toggle("wait", !!falta);
     if (PERGUNTAS[atual] && PERGUNTAS[atual].multi) {
       const n = F[atual] ? F[atual].split(", ").length : 0;
@@ -1304,7 +1307,7 @@ const PERGUNTAS = {
     const grupos = [
       ["Aluno", [["Nome", F.nome.trim(), "contato"], ["WhatsApp", F.whats, "contato"], ["Preenchido por", /respons/i.test(F.quem) ? "Responsável" : "O próprio aluno", "quem"]]],
       ["Objetivo", [["Quero", rotuloInteresse(), "interesse"], [F.prova.indexOf(", ") >= 0 ? "Provas" : "Prova", F.prova, "prova"], ["Quando", F.quando, "quando"]]],
-      ["Situação atual", [["Estudo há", F.tempo, "tempo"], ["Dificuldade", F.dificuldade.trim(), "dificuldade"]]]
+      ["Situação atual", [["Estudo há", F.tempo, "tempo"], ["Já fez a prova", F.jafez, "jafez"], ["Dificuldade", F.dificuldade.trim(), "dificuldade"]]]
     ];
     const ok = steps();
     $("#review").innerHTML = grupos.map(g => "<h4>" + g[0] + "</h4>" + g[1].map(l => {
@@ -1403,6 +1406,7 @@ const PERGUNTAS = {
       (F.prova.indexOf(", ") >= 0 ? "Provas: " : "Prova: ") + F.prova,
       "Próxima prova: " + F.quando,
       "Estudo há: " + (F.tempo || "—"),
+      "Já fez a prova: " + (F.jafez || "—"),
       "Maior dificuldade: " + (F.dificuldade.trim() || "—")
     ].join("\n");
   }
@@ -1437,7 +1441,7 @@ const PERGUNTAS = {
       const dados = {
         data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
         quem: F.quem, nome: F.nome.trim(), whatsapp: F.whats, interesse: rotuloInteresse(),
-        prova: F.prova, quando: F.quando, tempo: F.tempo || "—",
+        prova: F.prova, quando: F.quando, tempo: (F.tempo || "—") + (F.jafez ? " · já fez a prova: " + F.jafez.toLowerCase() : ""),
         dificuldade: F.dificuldade.trim() || "—", origem: origem || "direto"
       };
       try {
