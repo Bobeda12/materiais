@@ -1419,6 +1419,18 @@ const PERGUNTAS = {
     const btn = $("#btn-next");
     btn.disabled = true; btn.textContent = "Enviando…";
     const link = linkWhats();
+    // no computador, abre o WhatsApp numa aba nova (aberta já no clique, pra o navegador não bloquear)
+    let aba = null;
+    if (fine) {
+      try {
+        aba = window.open("", "_blank");
+        if (aba) {
+          aba.opener = null;
+          aba.document.title = "Abrindo o WhatsApp…";
+          aba.document.body.innerHTML = '<p style="font:16px/1.5 system-ui,sans-serif;color:#0F1F3D;padding:32px">Abrindo o WhatsApp…</p>';
+        }
+      } catch (e) { aba = null; }
+    }
     if (!isPh(CONFIG.SHEETS_URL)) {
       let origem = "";
       try { origem = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
@@ -1441,11 +1453,13 @@ const PERGUNTAS = {
     $("#done").hidden = false;
     $("#done").focus({ preventScroll: true });
     btn.disabled = false;
-    window.location.href = link;
+    if (aba && !aba.closed) aba.location.href = link;
+    else window.location.href = link;
   }
   $("#btn-edit").addEventListener("click", () => { $("#done").hidden = true; form.hidden = false; vai("revisao", true); });
   function mostraForm() { if (form.hidden) { $("#done").hidden = true; form.hidden = false; } }
 
+  if (fine) { $("#wa-link").target = "_blank"; $("#wa-link").rel = "noopener"; }
   carrega(); preenche(); vai(atual, false);
 
   /* ---------- botão flutuante (celular) ---------- */
