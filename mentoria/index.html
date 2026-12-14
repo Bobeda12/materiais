@@ -238,7 +238,7 @@ html{scroll-padding-top:calc(var(--strip-h,0px) + 72px);scrollbar-width:thin;scr
 .arco-bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .arco-n{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--muted);font-variant-numeric:tabular-nums}
 .arco-n b{color:var(--gold);font-weight:600}
-.arco-n i{position:relative;width:64px;height:1px;background:var(--line);overflow:hidden}
+.arco-n i{position:relative;width:120px;height:1px;background:var(--line);overflow:hidden}
 .arco-n i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
 @media (min-width:700px){
   .arco{--arco-h:420px;--arco-p:1100px;--cw:228px;--ch:312px;margin-top:48px}
@@ -247,21 +247,24 @@ html{scroll-padding-top:calc(var(--strip-h,0px) + 72px);scrollbar-width:thin;scr
   .arco-det h3{font-size:44px}
 }
 @media (min-width:1100px){
-  .arco{--arco-h:600px;--arco-p:1400px;--cw:300px;--ch:410px;margin-top:40px}
-  .arc-c{gap:16px;padding:40px 24px 30px;justify-content:flex-start;border-radius:14px;-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+  .aprov-sec.pad{padding-top:52px;padding-bottom:44px}
+  .aprov-sec .wrap .h2{max-width:none}
+  .arco{--ch:clamp(240px,calc(100vh - 575px),360px);--cw:calc(var(--ch) * .73);--arco-h:calc(var(--ch) + 64px);--arco-p:1300px;margin-top:18px}
+  .arc-c{gap:10px;padding:calc(var(--ch) * .1) 20px calc(var(--ch) * .07);justify-content:flex-start;border-radius:14px;-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
   .arc-c::after{inset:9px;border-radius:9px}
-  .arc-c .cr{height:200px;flex:none}
+  .arc-c .cr{height:calc(var(--ch) * .46);flex:none}
   .arc-c .cr img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
   .arc-c .no{display:block;position:absolute;top:22px;left:24px;font:600 10px/1 var(--sans);letter-spacing:.2em;color:var(--gold);opacity:.8}
-  .arc-c .nm{margin-top:6px;font-size:28px}
+  .arc-c .nm{margin-top:6px;font-size:calc(var(--ch) * .068)}
   .arc-c .an{display:block;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);width:78%;text-align:center;font:600 11.5px/1 var(--sans);letter-spacing:.14em;color:var(--gold-2)}
   .arc-c.ativo{border-color:rgba(232,199,122,.85);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 70px -10px rgba(212,168,75,.35),0 0 0 1px rgba(212,168,75,.35)}
-  .arco-luz{width:900px;height:640px;top:46%;background:radial-gradient(closest-side,rgba(232,199,122,.30),rgba(212,168,75,.10) 50%,transparent)}
+  .arco-luz{width:820px;height:540px;top:46%;background:radial-gradient(closest-side,rgba(232,199,122,.30),rgba(212,168,75,.10) 50%,transparent)}
   .arco-feixe{display:block;position:absolute;left:50%;top:-6%;width:2px;height:112%;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(232,199,122,.85) 30%,rgba(232,199,122,.85) 70%,transparent);box-shadow:0 0 18px 4px rgba(212,168,75,.35);pointer-events:none;opacity:.55}
   .arco-piso{display:block;position:absolute;left:50%;bottom:-2%;width:1100px;height:140px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(212,168,75,.16),transparent);border-top:1px solid transparent;pointer-events:none}
   .arco-piso::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,75,.55),transparent)}
-  .arco-det{margin-top:28px}
-  .arco-det h3{font-size:52px}
+  .arco-det{margin-top:8px;min-height:128px}
+  .arco-det h3{font-size:40px}
+  .arco-ctl{margin-top:10px}
   .arco-det .full{font-size:15px}
 }
 /* ---------- aprovações ---------- */
@@ -650,6 +653,12 @@ textarea.inp{min-height:118px;resize:vertical}
   .fcard{padding:32px 30px 26px}
   .float{display:none}
 }
+@media (min-width:1100px) and (max-height:820px){
+  .aprov-sec.pad{padding-top:36px;padding-bottom:30px}
+  .aprov-sec .eyebrow{margin-bottom:12px}
+  .arco-det{min-height:112px}
+  .arco-det h3{font-size:34px}
+}
 @media (max-width:370px){
   .wrap{padding-left:18px;padding-right:18px}
   .hero-media{margin:0 -18px}
@@ -787,7 +796,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <div class="arco-det" id="arco-det" aria-live="polite"></div>
     <div class="arco-ctl">
       <button type="button" class="arco-bt" id="arco-ant" aria-label="Escola anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="arco-n"><b id="arco-i">01</b><i></i><span id="arco-tot">08</span></span>
+      <span class="arco-n"><i></i></span>
       <button type="button" class="arco-bt" id="arco-prox" aria-label="Próxima escola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
@@ -1278,18 +1287,17 @@ const PERGUNTAS = {
     palco.innerHTML = LISTA.map((a, i) =>
       '<button type="button" class="arc-c" data-i="' + i + '" data-c="' + esc(a.concurso) + '" aria-label="' + esc(a.concurso) + '" tabindex="-1">' +
       '<span class="cr">' + (a.brasao ? '<img src="' + esc(a.brasao) + '" alt="" draggable="false">' : escudo(a)) + "</span>" +
-      '<span class="no">Nº ' + String(i + 1).padStart(2, "0") + "</span>" +
       '<span class="nm">' + esc(a.concurso) + '</span><span class="qt">' + a.anos.length + "× " + plural(a.anos.length) + "</span>" +
       '<span class="an">' + a.anos.slice().sort().join(" · ") + "</span></button>").join("");
     const cards = $$(".arc-c", palco);
     $$("img", palco).forEach(img => img.addEventListener("error", () => { img.outerHTML = escudo(LISTA[+img.closest(".arc-c").dataset.i]); }, { once: true }));
-    $("#arco-tot").textContent = String(N).padStart(2, "0");
 
     let pos = 0, alvo = 0, ativo = -1, raf = 0, R = 700, PASSO = 20, CW = 228;
     const mede = () => {
       const lg = innerWidth >= 700;
       const xl = innerWidth >= 1100;
-      R = xl ? 980 : lg ? 720 : 400; PASSO = xl ? 17 : lg ? 19 : 25; CW = xl ? 300 : lg ? 228 : 160;
+      CW = cards[0] ? cards[0].offsetWidth : 160;
+      R = xl ? CW * 3.25 : lg ? 720 : 400; PASSO = xl ? 17 : lg ? 19 : 25;
     };
     const mod = (v, n) => ((v % n) + n) % n;
     const detalhe = i => {
@@ -1298,7 +1306,6 @@ const PERGUNTAS = {
         "<h3>" + esc(a.concurso) + '</h3><p class="full">' + esc(NOME_LONGO[a.concurso] || "") + "</p>" +
         '<p class="anos">' + a.anos.slice().sort().join(" · ") + " · " + a.anos.length + " " + plural(a.anos.length) + "</p>" +
         (a.destaque ? '<p class="dest">' + esc(a.destaque) + "</p>" : "") + "</div>";
-      $("#arco-i").textContent = String(i + 1).padStart(2, "0");
     };
     const desenha = () => {
       cards.forEach((c, i) => {
