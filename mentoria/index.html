@@ -93,6 +93,13 @@ p{margin:0}
 .strip:hover{background:var(--gold-2)}
 body.has-strip .nav,body.has-strip .progress{top:var(--strip-h,32px)}
 body.has-strip .hero{padding-top:var(--strip-h,32px)}
+html{scroll-padding-top:calc(var(--strip-h,0px) + 72px);scrollbar-width:thin;scrollbar-color:#8a6d2f var(--navy-3)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--navy-3)}
+::-webkit-scrollbar-thumb{background:#8a6d2f;border:2px solid var(--navy-3);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.strip .curta{display:none}
+@media (max-width:600px){.strip .longa{display:none}.strip .curta{display:inline}}
 
 /* ---------- botões ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:4px;border:1px solid var(--gold);background:transparent;color:var(--gold-2);font:600 15.5px/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;will-change:transform}
@@ -208,6 +215,11 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .arc-c .cr{display:flex;align-items:center;justify-content:center;width:100%;height:62%}
 .arc-c .cr img,.arc-c .cr svg{display:block;max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:filter .5s}
 .arc-c .nm{font:600 18px/1.15 var(--serif);text-align:center}
+.arc-c::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),rgba(6,14,32,var(--sombra,0));transition:background .3s}
+.arc-c::after{content:"";position:absolute;inset:7px;border:1px solid rgba(212,168,75,.14);border-radius:6px;pointer-events:none;transition:border-color .5s}
+.arc-c.ativo::after{border-color:rgba(212,168,75,.38)}
+.arc-c .no,.arc-c .an{display:none}
+.arco-feixe,.arco-piso{display:none}
 .arc-c .qt{font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .arc-c.ativo{border-color:rgba(212,168,75,.65);box-shadow:0 30px 70px -24px rgba(0,0,0,.7),0 0 0 1px rgba(212,168,75,.25)}
 .arc-c.ativo .qt{color:var(--gold)}
@@ -233,6 +245,23 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
   .arc-c{gap:20px;padding:26px 18px}
   .arc-c .nm{font-size:24px}
   .arco-det h3{font-size:44px}
+}
+@media (min-width:1100px){
+  .arco{--arco-h:600px;--arco-p:1400px;--cw:300px;--ch:410px;margin-top:40px}
+  .arc-c{gap:16px;padding:40px 24px 30px;justify-content:flex-start;border-radius:14px;-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+  .arc-c::after{inset:9px;border-radius:9px}
+  .arc-c .cr{height:200px;flex:none}
+  .arc-c .cr img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+  .arc-c .no{display:block;position:absolute;top:22px;left:24px;font:600 10px/1 var(--sans);letter-spacing:.2em;color:var(--gold);opacity:.8}
+  .arc-c .nm{margin-top:6px;font-size:28px}
+  .arc-c .an{display:block;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);width:78%;text-align:center;font:600 11.5px/1 var(--sans);letter-spacing:.14em;color:var(--gold-2)}
+  .arc-c.ativo{border-color:rgba(232,199,122,.85);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 70px -10px rgba(212,168,75,.35),0 0 0 1px rgba(212,168,75,.35)}
+  .arco-luz{width:900px;height:640px;top:46%;background:radial-gradient(closest-side,rgba(232,199,122,.30),rgba(212,168,75,.10) 50%,transparent)}
+  .arco-feixe{display:block;position:absolute;left:50%;top:-6%;width:2px;height:112%;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(232,199,122,.85) 30%,rgba(232,199,122,.85) 70%,transparent);box-shadow:0 0 18px 4px rgba(212,168,75,.35);pointer-events:none;opacity:.55}
+  .arco-piso{display:block;position:absolute;left:50%;bottom:-2%;width:1100px;height:140px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(212,168,75,.16),transparent);border-top:1px solid transparent;pointer-events:none}
+  .arco-piso::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,75,.55),transparent)}
+  .arco-det{margin-top:28px}
+  .arco-det h3{font-size:52px}
   .arco-det .full{font-size:15px}
 }
 /* ---------- aprovações ---------- */
@@ -750,6 +779,8 @@ textarea.inp{min-height:118px;resize:vertical}
   </div>
   <div class="arco rv" id="arco" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Escolas em que fui aprovado. Use as setas para trocar.">
     <div class="arco-luz" aria-hidden="true"></div>
+    <div class="arco-feixe" aria-hidden="true"></div>
+    <div class="arco-piso" aria-hidden="true"></div>
     <div class="arco-palco" id="arco-palco"></div>
   </div>
   <div class="wrap arco-info">
@@ -1247,7 +1278,9 @@ const PERGUNTAS = {
     palco.innerHTML = LISTA.map((a, i) =>
       '<button type="button" class="arc-c" data-i="' + i + '" data-c="' + esc(a.concurso) + '" aria-label="' + esc(a.concurso) + '" tabindex="-1">' +
       '<span class="cr">' + (a.brasao ? '<img src="' + esc(a.brasao) + '" alt="" draggable="false">' : escudo(a)) + "</span>" +
-      '<span class="nm">' + esc(a.concurso) + '</span><span class="qt">' + a.anos.length + "× " + plural(a.anos.length) + "</span></button>").join("");
+      '<span class="no">Nº ' + String(i + 1).padStart(2, "0") + "</span>" +
+      '<span class="nm">' + esc(a.concurso) + '</span><span class="qt">' + a.anos.length + "× " + plural(a.anos.length) + "</span>" +
+      '<span class="an">' + a.anos.slice().sort().join(" · ") + "</span></button>").join("");
     const cards = $$(".arc-c", palco);
     $$("img", palco).forEach(img => img.addEventListener("error", () => { img.outerHTML = escudo(LISTA[+img.closest(".arc-c").dataset.i]); }, { once: true }));
     $("#arco-tot").textContent = String(N).padStart(2, "0");
@@ -1255,7 +1288,8 @@ const PERGUNTAS = {
     let pos = 0, alvo = 0, ativo = -1, raf = 0, R = 700, PASSO = 20, CW = 228;
     const mede = () => {
       const lg = innerWidth >= 700;
-      R = lg ? 720 : 400; PASSO = lg ? 19 : 25; CW = lg ? 228 : 160;
+      const xl = innerWidth >= 1100;
+      R = xl ? 980 : lg ? 720 : 400; PASSO = xl ? 17 : lg ? 19 : 25; CW = xl ? 300 : lg ? 228 : 160;
     };
     const mod = (v, n) => ((v % n) + n) % n;
     const detalhe = i => {
@@ -1275,8 +1309,7 @@ const PERGUNTAS = {
         c.style.opacity = clamp(1 - (ad - 3) / .9, 0, 1).toFixed(3);
         c.style.zIndex = String(100 - Math.round(ad * 10));
         c.style.visibility = ad > 3.95 ? "hidden" : "";
-        const im = c.querySelector(".cr > *");
-        if (im) im.style.filter = ad < .5 ? "none" : "grayscale(" + Math.min(1, ad * .9).toFixed(2) + ") brightness(" + (1 - Math.min(.45, ad * .14)).toFixed(2) + ")";
+        c.style.setProperty("--sombra", Math.min(.16, ad * .05).toFixed(3));
       });
       const k = mod(Math.round(pos), N);
       if (k !== ativo) { ativo = k; cards.forEach((c, i) => c.classList.toggle("ativo", i === k)); detalhe(k); }
@@ -1365,7 +1398,8 @@ const PERGUNTAS = {
     // 7. faixa fixa no topo
     const st = $("#strip");
     st.hidden = false;
-    st.innerHTML = "<b>" + (M.vagas === 1 ? "Resta 1 vaga de mentoria" : M.vagas + " vagas de mentoria") + "</b> · primeiras vagas a " + brl(FD.preco) + "/mês até " + prazoCurto + (M.vagas === 1 ? " ou até ela acabar" : " ou até as vagas acabarem");
+    st.innerHTML = '<span class="longa"><b>' + (M.vagas === 1 ? "Resta 1 vaga de mentoria" : M.vagas + " vagas de mentoria") + "</b> · primeiras vagas a " + brl(FD.preco) + "/mês até " + prazoCurto + (M.vagas === 1 ? " ou até ela acabar" : " ou até as vagas acabarem") + "</span>" +
+      '<span class="curta"><b>' + (M.vagas === 1 ? "Última vaga" : M.vagas + " vagas") + "</b> · " + brl(FD.preco) + "/mês até " + prazoCurto + "</span>";
     document.body.classList.add("has-strip");
     const ajusta = () => document.documentElement.style.setProperty("--strip-h", st.offsetHeight + "px");
     ajusta(); window.addEventListener("resize", ajusta);
