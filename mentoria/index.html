@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mentoria e aula particular para concursos militares · Bobeda</title>
-<meta name="description" content="Mentoria individual e aula particular de matemática com o Bobeda, 11 aprovações em concursos militares. Plano de estudos pra sua prova e acompanhamento de perto.">
+<meta name="description" content="Mentoria individual e aula particular de matemática com o Bobeda, 17 aprovações em 8 concursos militares. Plano de estudos pra sua prova e acompanhamento de perto.">
 <meta name="theme-color" content="#0F1F3D">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -87,6 +87,13 @@ p{margin:0}
 .nav-ig{font:500 12.5px/1 var(--sans);color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center}
 .nav .nav-cta{display:none}
 
+/* ---------- faixa das primeiras vagas ---------- */
+.strip{position:fixed;top:0;left:0;right:0;z-index:66;display:block;padding:7px 14px;background:var(--gold);color:var(--navy);font:500 12px/1.4 var(--sans);text-align:center;text-decoration:none}
+.strip b{font-weight:700}
+.strip:hover{background:var(--gold-2)}
+body.has-strip .nav,body.has-strip .progress{top:var(--strip-h,32px)}
+body.has-strip .hero{padding-top:var(--strip-h,32px)}
+
 /* ---------- botões ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:4px;border:1px solid var(--gold);background:transparent;color:var(--gold-2);font:600 15.5px/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;will-change:transform}
 .btn svg{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
@@ -130,6 +137,7 @@ p{margin:0}
 .hero h1{font-size:clamp(34px,9.6vw,46px);line-height:1.04;letter-spacing:-.025em;margin:10px 0 16px}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--gold-2)}
 .hero .sub{font-size:16.5px;color:var(--muted);max-width:30em}
+.destaque{margin:-4px 0 14px;font:600 14px/1.4 var(--sans);color:var(--gold);letter-spacing:.01em}
 .ctas{margin-top:28px;display:grid;gap:8px}
 .ctas .btn{width:100%}
 .link-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font:500 14px/1 var(--sans);color:var(--muted);text-decoration:none}
@@ -225,6 +233,17 @@ p{margin:0}
 .price .cur{font-size:19px;margin-top:7px;font-weight:600;letter-spacing:0}
 .price .per{align-self:flex-end;margin:0 0 7px 6px;font:500 15px/1 var(--sans);color:var(--muted);letter-spacing:0}
 .price-note{font-size:13px;color:var(--muted);min-height:20px}
+.price-old{margin:22px 0 -16px;font:500 15px/1 var(--sans);color:var(--muted)}
+.price-old s{text-decoration-thickness:1.5px}
+.prazo{margin-top:12px;padding:10px 12px;border:1px solid rgba(212,168,75,.35);border-radius:4px;background:rgba(212,168,75,.06);font:500 12.5px/1.45 var(--sans);color:var(--gold-2)}
+.porque{margin-top:12px;font:italic 500 14px/1.55 var(--serif);color:var(--muted)}
+.meta-why{margin:-8px 0 18px;font-size:12px;line-height:1.5;color:var(--muted)}
+.meta.last span{color:var(--gold-2);font-weight:600}
+.espera{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+.garantia{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;max-width:1000px;margin:30px auto 0;padding:22px 20px;border-radius:8px;background:var(--paper);color:var(--ink)}
+.garantia svg{width:42px;height:42px;color:var(--gold-ink)}
+.garantia h3{font:600 19px/1.25 var(--serif);margin-bottom:6px}
+.garantia p{font-size:14.5px;line-height:1.55;color:var(--ink-muted)}
 .price-note b{color:var(--gold-2);font-weight:600}
 .check{list-style:none;margin:22px 0 0;padding:0}
 .check li{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:9px 0;font-size:14.5px;line-height:1.5}
@@ -461,6 +480,8 @@ textarea.inp{min-height:118px;resize:vertical}
   .card{padding:40px 34px 30px;display:flex;flex-direction:column}
   .card .btn{margin-top:auto}
   .card .meta{margin-top:auto}
+  .garantia{padding:26px 30px;grid-template-columns:52px 1fr;gap:22px;align-items:center}
+  .garantia svg{width:48px;height:48px}
   .offers-head{text-align:center;display:flex;flex-direction:column;align-items:center}
   .offers-head .eyebrow::before{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
   /* passos em 3 colunas */
@@ -507,6 +528,7 @@ textarea.inp{min-height:118px;resize:vertical}
 </head>
 <body>
 
+<a class="strip" id="strip" href="#ofertas" hidden></a>
 <div class="progress" aria-hidden="true"><i id="sp"></i></div>
 
 <header class="nav" id="nav">
@@ -535,8 +557,9 @@ textarea.inp{min-height:118px;resize:vertical}
     </div>
     <div class="hero-body" id="hero-body">
       <span class="badge in-hero" style="--d:.15s"><i aria-hidden="true"></i>Concursos militares · @brenobobeda</span>
-      <span class="note in-hero" style="--d:.3s"><span id="note-txt">11 aprovações militares</span><svg viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 2, 140 2, 258 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <span class="note in-hero" style="--d:.3s"><span id="note-txt">17 aprovações militares</span><svg viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 2, 140 2, 258 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       <h1 class="in-hero" style="--d:.42s">Mentoria e aula particular para <em>concursos militares</em></h1>
+      <p class="destaque in-hero" id="hero-destaque" style="--d:.5s"></p>
       <p class="sub in-hero" style="--d:.56s">Te ajudo a montar o plano certo pra sua prova e a destravar a matemática.</p>
       <div class="ctas in-hero" style="--d:.7s">
         <a class="btn btn-gold mag" href="#vaga" data-go="form">Quero uma vaga
@@ -553,8 +576,8 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec proof" aria-label="Resumo das aprovações">
   <div class="wrap">
     <div class="stats">
-      <div class="rv"><div class="stat-num"><span data-count="11" id="stat-aprov">11</span></div><div class="stat-lbl">aprovações em concursos militares</div></div>
-      <div class="rv" style="--d:.08s"><div class="stat-num"><span data-count="7" id="stat-conc">7</span></div><div class="stat-lbl">concursos diferentes</div></div>
+      <div class="rv"><div class="stat-num"><span data-count="17" id="stat-aprov">17</span></div><div class="stat-lbl">aprovações em concursos militares</div></div>
+      <div class="rv" style="--d:.08s"><div class="stat-num"><span data-count="8" id="stat-conc">8</span></div><div class="stat-lbl">concursos diferentes</div></div>
       <div class="rv" style="--d:.16s"><div class="stat-num">24h</div><div class="stat-lbl">pra te responder no WhatsApp</div></div>
       <div class="rv" style="--d:.24s"><div class="stat-num">1:1</div><div class="stat-lbl">acompanhamento individual</div></div>
     </div>
@@ -568,7 +591,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <div class="traj-side">
       <p class="eyebrow rv"><b>01</b> Trajetória</p>
       <h2 class="h2 split rv">Eu já estive do outro lado <em>dessa prova</em></h2>
-      <p class="lead rv" style="--d:.15s">Em 2019 eu não entendia as questões da primeira fase da prova que eu queria. Em 2023 eu passei. No meio, teve reprovação, resultado ruim e muita dúvida.</p>
+      <p class="lead rv" style="--d:.15s">Em 2019 eu caí perdido no mundo dos concursos militares. Fui me adaptando, testando e criando o meu jeito de estudar. Em 2023 eu passei no IME.</p>
       <div class="yearbig" aria-hidden="true"><span id="yb">2019</span></div>
       <p class="yearlbl" aria-hidden="true" id="yl"></p>
     </div>
@@ -622,8 +645,11 @@ textarea.inp{min-height:118px;resize:vertical}
         <span class="tag" id="m-tag">Mais completo</span>
         <h3 id="t-mentoria">Mentoria individual</h3>
         <p class="for">Para concursos militares</p>
+        <p class="price-old" id="m-old" hidden></p>
         <p class="price" id="m-preco"></p>
-        <p class="price-note">Mês a mês, sem fidelidade</p>
+        <p class="price-note" id="m-nota">Mês a mês, sem fidelidade</p>
+        <p class="prazo" id="m-prazo" hidden></p>
+        <p class="porque" id="m-porque" hidden></p>
         <ul class="check">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Encontro individual por vídeo toda semana</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Plano de estudos montado a partir da sua prova-alvo (o que mais cai e o que vale mais ponto)</li>
@@ -631,8 +657,10 @@ textarea.inp{min-height:118px;resize:vertical}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Tira-dúvida de questões de matemática incluso</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Materiais interativos exclusivos para mentorados</li>
         </ul>
-        <p class="meta"><i aria-hidden="true"></i><span id="m-vagas"></span></p>
+        <p class="meta" id="m-meta"><i aria-hidden="true"></i><span id="m-vagas"></span></p>
+        <p class="meta-why" id="m-why"></p>
         <a class="btn btn-gold btn-block" href="#vaga" data-interesse="Mentoria" id="m-btn">Quero a mentoria</a>
+        <p class="espera" id="m-espera" hidden>Quando abrir vaga, quem está na lista fica sabendo primeiro.</p>
       </article>
 
       <article class="card tilt rv" style="--d:.12s" id="card-aula" aria-labelledby="t-aula">
@@ -645,6 +673,14 @@ textarea.inp{min-height:118px;resize:vertical}
         <p class="meta"><i aria-hidden="true"></i><span id="a-vagas"></span></p>
         <a class="btn btn-line btn-block" href="#vaga" data-interesse="Aula particular" id="a-btn">Quero aula particular</a>
       </article>
+    </div>
+
+    <div class="garantia rv">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 4 7 10v12c0 11 7.3 18.6 17 22 9.7-3.4 17-11 17-22V10L24 4z"/><path d="M16.5 24.5l5.5 5.5 10-11"/></svg>
+      <div>
+        <h3>Garantia do primeiro encontro</h3>
+        <p>Se depois do primeiro encontro você achar que a mentoria não é pra você, eu devolvo 100% do valor no Pix.</p>
+      </div>
     </div>
 
     <p class="help rv">Não sabe qual escolher? Marca <b>“Não sei ainda”</b> no formulário que a gente decide junto.</p>
@@ -820,36 +856,55 @@ const CONFIG = {
   FOTO_GALA: "foto-gala.webp",             // foto do ano de 2023 na trajetória
   FOTO_CONTATO: "foto-contato.webp",       // fotinho redonda do formulário
 
-  mentoria: { preco: 450, vagas: 2 },      // vagas: 0 → card mostra "Vagas esgotadas" e o botão vira "Entrar na lista de espera"
+  mentoria: { preco: 450, vagas: 2, vagasTotal: 2 },   // vagas: quantas restam (1 → "Resta 1 vaga"; 0 → lista de espera). vagasTotal: o limite que você aceita
+  // Primeiras vagas (nome interno: turma fundadora). Some sozinho depois do prazo ou quando as vagas acabam.
+  fundador: {
+    ativo: true,
+    preco: 350,                               // R$/mês
+    meses: 3,                                 // vale nos 3 primeiros meses
+    prazo: "2026-12-18T23:59:00-03:00"        // horário de Brasília
+  },
   aula: {
     vagas: 2,
     avulsa: 100,
     pacotes: [ { aulas: 4, total: 360 }, { aulas: 8, total: 640 } ]   // preço por aula calculado no JS
-  }
+  },
+
+  APROVACOES_TOTAL: 17,
+  CONCURSOS_TOTAL: 8,
+  DESTAQUE_HERO: "EFOMM 3 anos seguidos · 31º na 1ª lista em 2023",
+  // Cada concurso com os anos de aprovação. principal: true = cartão em destaque
+  APROVACOES: [
+    { concurso: "EFOMM",         anos: [2021, 2022, 2023], destaque: "31º na 1ª lista (2023)" },
+    { concurso: "AFA",           anos: [2021, 2022, 2023] },
+    { concurso: "Colégio Naval", anos: [2019, 2020, 2021], destaque: "24º na 1ª lista (2021)" },
+    { concurso: "EPCAR",         anos: [2019, 2020, 2021] },
+    { concurso: "Escola Naval",  anos: [2022, 2023] },
+    { concurso: "EEAR",          anos: [2021] },
+    { concurso: "EsPCEx",        anos: [2021] },
+    { concurso: "IME",           anos: [2023], principal: true }
+  ]
 };
 
-// Trajetória (do carrossel "Todo mundo vê a aprovação"). As aprovações de cada ano viram chips
-// e o total aparece nos números do topo.
+// Trajetória (do carrossel "Todo mundo vê a aprovação"). Os chips de cada ano saem de CONFIG.APROVACOES.
 const TRAJETORIA = [
   { ano: "2019", titulo: "Começou meio sem querer",
     texto: "No 9º ano, uns amigos foram pra uma turma militar com o objetivo de passar no Colégio Naval. Eu fui junto. Descobri que resolver questão podia ser quase um jogo e evoluí rápido. Passei nos exames, mas não fui classificado. Foi minha primeira grande vitória e meu primeiro grande baque.",
-    aprovacoes: [] },
+    },
   { ano: "2020", titulo: "Eu me perdi",
     texto: "Sem aula presencial, não soube me adaptar. Já mirava as provas mais difíceis, mas fui fazer praticamente sem preparação. Fui muito mal. Ali eu percebi o quanto ainda estava longe.",
-    aprovacoes: [] },
+    },
   { ano: "2021", titulo: "Voltei a estudar de verdade",
     texto: "Voltei a ter bons resultados e vieram as primeiras aprovações. Mas na prova que eu mais queria, fui muito mal de novo.",
-    aprovacoes: ["EEAR", "EFOMM", "EsPCEx", "Colégio Naval"] },
+    },
   { ano: "2022", titulo: "O que parecia longe ficou perto",
     texto: "Pela primeira vez disputei de verdade uma vaga na prova que eu mais queria: cheguei à segunda fase e fiquei de fora por pouco em Química. Foi aí que eu vi o que me atrapalhava: teoria demais, exercício de menos, vergonha de perguntar e comparação com quem estudava havia muito mais tempo.",
-    aprovacoes: ["AFA", "EFOMM", "Escola Naval"] },
+    },
   { ano: "2023", titulo: "A aprovação que eu buscava",
-    texto: "No meu primeiro ano de cursinho, veio a aprovação que eu mais queria. Três anos antes, eu nem entendia as questões da primeira fase.",
-    aprovacoes: ["IME", "AFA", "Escola Naval", "EFOMM"], fotos: true }
+    texto: "No meu primeiro ano de cursinho, veio a aprovação que eu mais queria: passei no IME.",
+    fotos: true }
 ];
 
-// Letreiro de aprovações (faixa que corre embaixo dos números)
-const APROVACOES = ["IME", "AFA", "Escola Naval", "EFOMM", "EsPCEx", "EEAR", "Colégio Naval"];
 
 // Depoimentos: a seção só aparece quando tiver pelo menos um
 // Ex.: { nome: "Lucas", concurso: "Aprovado na EsPCEx 2026", texto: "..." }
@@ -862,7 +917,7 @@ const FAQ = [
   { p: "Não sei qual das duas escolher. E agora?",
     r: "Marca \"Não sei ainda\" no formulário. Na primeira conversa eu pergunto em que pé você está, qual prova vai fazer e quanto tempo falta até ela. Depois te digo com sinceridade qual das duas faz mais sentido pra você, mesmo que seja a mais barata." },
   { p: "Estou começando do zero. Serve pra mim?",
-    r: "Serve. Em 2019 eu também não entendia as questões da primeira fase.\n\nComeçar com um plano te livra do erro que mais me atrasou: muita teoria, pouco exercício e nenhuma noção do que a prova cobra de verdade. A gente começa pelo que mais cai na sua prova e vai subindo o nível no seu ritmo." },
+    r: "Serve. Em 2019 eu também caí perdido no mundo dos concursos militares.\n\nComeçar com um plano te livra do erro que mais me atrasou: muita teoria, pouco exercício e nenhuma noção do que a prova cobra de verdade. A gente começa pelo que mais cai na sua prova e vai subindo o nível no seu ritmo." },
   { p: "Como é a primeira conversa?",
     r: "Depois que você envia a mensagem, eu te respondo em até 24h. Pergunto qual prova você vai fazer, há quanto tempo estuda e onde mais trava. Se fizer sentido começar, a gente já combina o horário. Se eu achar que não sou a melhor opção pra você agora, eu falo." },
   { p: "As aulas e encontros são online?",
@@ -871,6 +926,14 @@ const FAQ = [
     r: "Atendo no fim da tarde, à noite e no fim de semana, pra encaixar com escola, cursinho ou trabalho. A gente combina um horário fixo na semana, que vira parte da sua rotina de estudo." },
   { p: "Como funciona o WhatsApp na mentoria?",
     r: "É o seu canal direto comigo entre um encontro e outro. Você manda dúvida de questão, foto da sua resolução, como foi o simulado ou que a semana apertou, e eu respondo em até 24h.\n\nQuem lê e responde sou eu, sem assistente. Assim dá pra ajustar o plano durante a semana, sem esperar o próximo encontro." },
+  { p: "Já faço cursinho. A mentoria serve pra mim?",
+    r: "Serve se você assiste aula mas não sabe se tá no caminho certo, ou trava sempre no mesmo tipo de questão. A mentoria organiza o que você já estuda; ela não substitui as aulas do cursinho." },
+  { p: "Por que as primeiras vagas são mais baratas?", so: "fundador",
+    r: "Porque são os meus primeiros mentorados. Em troca, peço que você me conte depois, com sinceridade, como foi." },
+  { p: `O que acontece depois dos ${CONFIG.fundador.meses} meses?`, so: "fundador",
+    r: `A mentoria passa a ser R$${CONFIG.mentoria.preco} por mês. Continua mês a mês, dá pra parar quando quiser.` },
+  { p: "Como funciona a garantia?",
+    r: "Fez o primeiro encontro e achou que não é pra você? Me avisa e eu devolvo 100% no Pix." },
   { p: "Como é o pagamento?",
     r: `Por Pix. A mentoria é paga por mês: R$${CONFIG.mentoria.preco}. Na aula particular, a aula avulsa sai por R$${CONFIG.aula.avulsa}, e os pacotes saem mais em conta: ` +
        CONFIG.aula.pacotes.map(k => `${k.aulas} aulas por R$${k.total} (R$${Math.round(k.total / k.aulas)} cada)`).join(" e ") + ". O pacote é pago antes da primeira aula." },
@@ -919,6 +982,16 @@ const PERGUNTAS = {
   const fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   const M = CONFIG.mentoria, A = CONFIG.aula;
   const mFull = !(M.vagas > 0), aFull = !(A.vagas > 0);
+  // primeiras vagas: só com ativo, antes do prazo e com vaga sobrando
+  const FD = CONFIG.fundador || {};
+  const prazoMs = Date.parse(FD.prazo);
+  const fundadorAtivo = !!FD.ativo && !isNaN(prazoMs) && Date.now() < prazoMs && !mFull;
+  const fmtBR = o => isNaN(prazoMs) ? "" : new Intl.DateTimeFormat("pt-BR", Object.assign({ timeZone: "America/Sao_Paulo" }, o)).format(new Date(prazoMs));
+  const prazoDia = fmtBR({ weekday: "long" }).split("-")[0];
+  const prazoMes = fmtBR({ month: "short" }).replace(".", "");
+  const prazoLongo = prazoDia + ", " + fmtBR({ day: "2-digit" }) + "/" + prazoMes + ", às " + fmtBR({ hour: "2-digit", hourCycle: "h23" }) + "h" + fmtBR({ minute: "2-digit" }).padStart(2, "0");
+  const prazoCurto = fmtBR({ weekday: "short" }).replace(".", "") + " " + fmtBR({ day: "2-digit" }) + "/" + prazoMes;
+  const vagasFrase = M.vagas === 1 ? "ou até a última vaga acabar" : "ou até as " + M.vagas + " vagas acabarem";
 
   /* ---------- links e fotos ---------- */
   $("#ig-top").href = $("#ig-foot").href = CONFIG.INSTAGRAM;
@@ -938,13 +1011,15 @@ const PERGUNTAS = {
   });
   if (!isPh(CONFIG.FOTO_FUNDO_FRASE)) $("#quote-bg").style.backgroundImage = "url('" + CONFIG.FOTO_FUNDO_FRASE + "')";
 
-  /* ---------- trajetória ---------- */
-  const totalAprov = TRAJETORIA.reduce((s, t) => s + (t.aprovacoes || []).length + (t.extras || 0), 0);
-  const concursos = new Set(); TRAJETORIA.forEach(t => (t.aprovacoes || []).forEach(a => concursos.add(a)));
-  const totalConc = concursos.size + TRAJETORIA.reduce((s, t) => s + (t.extras || 0), 0);
+  /* ---------- números das aprovações ---------- */
+  const totalAprov = CONFIG.APROVACOES_TOTAL, totalConc = CONFIG.CONCURSOS_TOTAL;
+  const APS = CONFIG.APROVACOES.slice().sort((a, b) => (b.principal ? 1 : 0) - (a.principal ? 1 : 0) || b.anos.length - a.anos.length);
   $("#stat-aprov").dataset.count = totalAprov; $("#stat-aprov").textContent = totalAprov;
   $("#stat-conc").dataset.count = totalConc; $("#stat-conc").textContent = totalConc;
   $("#note-txt").textContent = totalAprov + " aprovações militares";
+  $("#hero-destaque").textContent = CONFIG.DESTAQUE_HERO || "";
+  $("#hero-destaque").hidden = !CONFIG.DESTAQUE_HERO;
+  TRAJETORIA.forEach(t => { t.aprovacoes = APS.filter(a => a.anos.indexOf(+t.ano) >= 0).map(a => a.concurso); });
 
   const tl = $("#tl");
   TRAJETORIA.forEach((t, i) => {
@@ -963,7 +1038,7 @@ const PERGUNTAS = {
   $("#yl").textContent = TRAJETORIA[0].titulo;
 
   /* ---------- letreiro ---------- */
-  const lista = "<ul>" + APROVACOES.map(a => "<li>" + esc(a) + "</li>").join("") + "</ul>";
+  const lista = "<ul>" + APS.map(a => "<li>" + esc(a.concurso) + "</li>").join("") + "</ul>";
   $("#track").innerHTML = lista + lista + lista + lista;
 
   /* ---------- vagas ---------- */
@@ -972,13 +1047,37 @@ const PERGUNTAS = {
   const vagasTxt = n => n === 1 ? "1 vaga" : n + " vagas";
 
   /* ---------- cartão mentoria ---------- */
-  $("#m-preco").innerHTML = '<span class="cur">R$</span>' + num(M.preco) + '<span class="per">/mês</span>';
+  const precoHTML = v => '<span class="cur">R$</span>' + num(v) + '<span class="per">/mês</span>';
+  $("#m-preco").innerHTML = precoHTML(fundadorAtivo ? FD.preco : M.preco);
+  $("#m-why").textContent = "Só " + (M.vagasTotal || M.vagas) + " porque eu estudo no IME em tempo integral e quero acompanhar cada um de perto.";
   if (mFull) {
     $("#card-mentoria").classList.add("full");
-    $("#m-tag").textContent = "Vagas esgotadas";
-    $("#m-vagas").textContent = "Vagas esgotadas · entre na lista de espera e eu te aviso quando abrir";
+    $("#m-tag").textContent = "Vagas preenchidas";
+    $("#m-vagas").textContent = "Vagas preenchidas";
     $("#m-btn").textContent = "Entrar na lista de espera";
-  } else $("#m-vagas").textContent = vagasTxt(M.vagas);
+    $("#m-espera").hidden = false;
+  } else {
+    $("#m-vagas").textContent = M.vagas === 1 ? "Resta 1 vaga" : vagasTxt(M.vagas);
+    if (M.vagas === 1) $("#m-meta").classList.add("last");
+  }
+  if (fundadorAtivo) {
+    $("#m-tag").textContent = "Primeiras vagas";
+    $("#m-old").hidden = false;
+    $("#m-old").innerHTML = "<s>" + brl(M.preco) + "/mês</s>";
+    $("#m-nota").textContent = "nos " + FD.meses + " primeiros meses · depois " + brl(M.preco);
+    $("#m-prazo").hidden = false;
+    $("#m-prazo").textContent = "Até " + prazoLongo + ", " + vagasFrase + ".";
+    $("#m-porque").hidden = false;
+    $("#m-porque").textContent = "Como são os meus primeiros mentorados, até " + prazoDia + " fica mais em conta. Em troca, só peço que você me conte depois, com sinceridade, como foi.";
+    $("#m-btn").textContent = M.vagas === 1 ? "Quero a última vaga" : "Quero uma das vagas";
+    // 7. faixa fixa no topo
+    const st = $("#strip");
+    st.hidden = false;
+    st.innerHTML = "<b>" + (M.vagas === 1 ? "Resta 1 vaga de mentoria" : M.vagas + " vagas de mentoria") + "</b> · primeiras vagas a " + brl(FD.preco) + "/mês até " + prazoCurto + (M.vagas === 1 ? " ou até ela acabar" : " ou até as vagas acabarem");
+    document.body.classList.add("has-strip");
+    const ajusta = () => document.documentElement.style.setProperty("--strip-h", st.offsetHeight + "px");
+    ajusta(); window.addEventListener("resize", ajusta);
+  }
 
   /* ---------- cartão aula (seletor de pacote) ---------- */
   const opcoes = [{ aulas: 1, total: A.avulsa }].concat(A.pacotes || []);
@@ -1024,7 +1123,7 @@ const PERGUNTAS = {
       '<blockquote class="quote"><p>“' + esc(d.texto) + '”</p><footer><b>' + esc(d.nome) + "</b>" +
       (d.concurso ? " · " + esc(d.concurso) : "") + "</footer></blockquote>").join("");
   }
-  $("#faq").innerHTML = FAQ.map(f => "<details><summary>" + esc(f.p) + "</summary>" + String(f.r).split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("") + "</details>").join("");
+  $("#faq").innerHTML = FAQ.filter(f => f.so !== "fundador" || fundadorAtivo).map(f => "<details><summary>" + esc(f.p) + "</summary>" + String(f.r).split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("") + "</details>").join("");
 
   /* =====================================================================
      EFEITOS
@@ -1073,7 +1172,7 @@ const PERGUNTAS = {
     const cio = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
     }), { threshold: 0.6 });
-    $$("[data-count]").forEach(el => { el.textContent = "0"; cio.observe(el); });
+    $$("[data-count]").forEach(el => cio.observe(el));   // o número final já está no HTML; a contagem é só enfeite
   } else {
     toReveal.forEach(el => el.classList.add("in"));
   }
@@ -1299,7 +1398,7 @@ const PERGUNTAS = {
     if (i > 0) vai(lista[i - 1], true);
   }
   function rotuloInteresse() {
-    if (F.interesse === "Mentoria" && mFull) return "Mentoria (lista de espera)";
+    if (F.interesse === "Mentoria" && mFull) return "Lista de espera – mentoria";
     if (F.interesse === "Aula particular" && aFull) return "Aula particular (lista de espera)";
     return F.interesse;
   }
@@ -1400,7 +1499,9 @@ const PERGUNTAS = {
   /* ---------- envio ---------- */
   function mensagem() {
     return [
-      "Oi, Bobeda! Vim pelo site.",
+      (F.interesse === "Mentoria" && mFull) ? "Oi, Bobeda! Quero entrar na lista de espera da mentoria."
+        : (fundadorAtivo && (F.interesse === "Mentoria" || F.interesse === "Não sei ainda")) ? "Oi, Bobeda! Vim pelo site e quero saber da mentoria (primeiras vagas)."
+        : "Oi, Bobeda! Vim pelo site.",
       "Nome: " + F.nome.trim() + " (" + (F.quem === "Sou o aluno" ? "sou o aluno" : "sou responsável") + ")",
       "Quero: " + rotuloInteresse(),
       (F.prova.indexOf(", ") >= 0 ? "Provas: " : "Prova: ") + F.prova,
@@ -1442,7 +1543,8 @@ const PERGUNTAS = {
         data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
         quem: F.quem, nome: F.nome.trim(), whatsapp: F.whats, interesse: rotuloInteresse(),
         prova: F.prova, quando: F.quando, tempo: (F.tempo || "—") + (F.jafez ? " · já fez a prova: " + F.jafez.toLowerCase() : ""),
-        dificuldade: F.dificuldade.trim() || "—", origem: origem || "direto"
+        dificuldade: F.dificuldade.trim() || "—", origem: origem || "direto",
+        oferta: fundadorAtivo ? "fundador" : "normal"
       };
       try {
         await Promise.race([
