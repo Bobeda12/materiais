@@ -78,7 +78,6 @@ p{margin:0}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .nav.solid{background:var(--navy-3);border-color:var(--line);box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
 .brand{font:600 14px/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;min-height:44px;display:flex;align-items:center}
-.brand span{color:var(--gold)}
 .links{display:none;gap:30px}
 .links a{font:500 13px/1 var(--sans);color:var(--muted);text-decoration:none;position:relative;padding:8px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
@@ -88,9 +87,12 @@ p{margin:0}
 .nav .nav-cta{display:none}
 
 /* ---------- faixa das primeiras vagas ---------- */
-.strip{position:fixed;top:0;left:0;right:0;z-index:66;display:block;padding:7px 14px;background:var(--gold);color:var(--navy);font:500 12px/1.4 var(--sans);text-align:center;text-decoration:none}
+.strip{position:fixed;top:0;left:0;right:0;z-index:66;display:block;overflow:hidden;padding:8px 14px;background:linear-gradient(90deg,#B98A2E,#E8C77A 50%,#B98A2E);color:var(--navy-3);font:500 12px/1.4 var(--sans);text-align:center;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.strip::before{content:"";position:absolute;top:0;bottom:0;left:-30%;width:25%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:faixa 6s ease-in-out infinite}
+@keyframes faixa{0%,60%{left:-30%}100%{left:130%}}
 .strip b{font-weight:700}
-.strip:hover{background:var(--gold-2)}
+.strip::after{content:" →";font-weight:700}
+.strip:hover{filter:brightness(1.06)}
 body.has-strip .nav,body.has-strip .progress{top:var(--strip-h,32px)}
 body.has-strip .hero{padding-top:var(--strip-h,32px)}
 
@@ -137,7 +139,8 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .hero h1{font-size:clamp(34px,9.6vw,46px);line-height:1.04;letter-spacing:-.025em;margin:10px 0 16px}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--gold-2)}
 .hero .sub{font-size:16.5px;color:var(--muted);max-width:30em}
-.destaque{margin:-4px 0 14px;font:600 14px/1.4 var(--sans);color:var(--gold);letter-spacing:.01em}
+.destaque{display:inline-flex;align-items:center;gap:9px;margin:-4px 0 16px;padding:7px 14px 7px 9px;border-radius:999px;background:linear-gradient(90deg,rgba(212,168,75,.2),rgba(212,168,75,.05));box-shadow:inset 0 0 0 1px rgba(212,168,75,.45);font:600 13px/1.35 var(--sans);color:var(--gold-2);letter-spacing:.01em}
+.destaque::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C4,#E8C77A 45%,#B9862A);box-shadow:0 0 10px rgba(232,199,122,.6)}
 .ctas{margin-top:28px;display:grid;gap:8px}
 .ctas .btn{width:100%}
 .link-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font:500 14px/1 var(--sans);color:var(--muted);text-decoration:none}
@@ -172,37 +175,88 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 
 /* ---------- quanto tempo até a prova ---------- */
 .tempo-sec{border-bottom:1px solid var(--ink-line)}
-.tempo-sec .h2{max-width:14ch}
-.tempo-box{margin-top:28px;padding:22px 20px 18px;border:1px solid var(--ink-line);border-radius:8px;background:#fff}
-.tempo-lbl{display:block;margin-bottom:8px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted)}
-.tempo-sel{position:relative;max-width:260px}
-.tempo-sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--gold-ink);border-bottom:2px solid var(--gold-ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.tempo-sel select{width:100%;min-height:48px;padding:0 44px 0 14px;border:1px solid var(--ink-line);border-radius:4px;background:var(--paper);color:var(--ink);font:600 17px/1 var(--sans);-webkit-appearance:none;appearance:none;cursor:pointer}
-.tempo-sel select:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
-.tempo-num{margin-top:18px;font-family:var(--serif);color:var(--gold-ink);line-height:1}
-.tempo-num b{font-size:clamp(64px,20vw,104px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.tempo-num span{font-size:24px;font-weight:600}
-.tempo-obs{margin-top:12px;font-size:12.5px;line-height:1.45;color:var(--ink-muted)}
-.tempo-txt{margin-top:26px;max-width:34em}
-.tempo-txt p{font-size:16.5px;line-height:1.6;color:var(--ink)}
-.tempo-txt p+p{margin-top:12px;font-weight:600}
-.tempo-txt .btn{margin-top:22px}
+.tp-grid{display:grid;gap:26px;grid-template-areas:"head" "tp" "foot"}
+.tp-head{grid-area:head}.tp{grid-area:tp}.tp-foot{grid-area:foot}
+.tp-big{margin-top:0!important}
+.tempo-sec .h2{max-width:13ch}
+.tp-big{margin-top:18px;max-width:24em;font:500 italic 19px/1.5 var(--serif);color:var(--ink)}
+.tp-cta{margin-top:24px}
+.tp{position:relative;padding:22px 18px 20px;border-radius:10px;background:radial-gradient(120% 70% at 80% 0%,rgba(212,168,75,.16),transparent 55%),var(--navy);color:var(--paper);box-shadow:0 40px 80px -40px rgba(10,22,48,.7),0 0 0 1px rgba(212,168,75,.35)}
+.tp::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,168,75,.14);border-radius:7px;pointer-events:none}
+.tp-ask{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+.tp-ping{position:relative;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.tp-ping::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:ping 1.8s ease-out infinite}
+.tp-provas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.tp-provas button{min-height:54px;padding:8px 4px;border:1px solid rgba(212,168,75,.35);border-radius:6px;background:rgba(255,255,255,.03);cursor:pointer;transition:background .25s,border-color .25s,transform .2s;line-height:1.15}
+.tp-provas button b{display:block;font:700 13px/1.15 var(--sans);color:var(--paper)}
+.tp-provas button small{display:block;margin-top:4px;font:500 10.5px/1 var(--sans);color:var(--muted)}
+.tp-provas button:hover{border-color:var(--gold);background:rgba(212,168,75,.08)}
+.tp-provas button:active{transform:scale(.97)}
+.tp-provas button[aria-checked="true"]{background:var(--gold);border-color:var(--gold);box-shadow:0 10px 24px -10px rgba(212,168,75,.7)}
+.tp-provas button[aria-checked="true"] b,.tp-provas button[aria-checked="true"] small{color:var(--navy)}
+.tp-res{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.tp-num{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);line-height:.9}
+.tp-num b{font-size:clamp(84px,26vw,128px);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF1C4,#E8C77A 40%,#B9862A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-aprox{font-size:30px;color:var(--gold)}
+#tempo-uni{font-size:24px;font-weight:600;color:var(--gold-2)}
+.tp-ate{margin-top:8px;font-size:14px;color:var(--muted)}
+.tp-ate b{color:var(--paper);font-weight:600}
+.tp-weeks{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.tp-weeks i{width:11px;height:11px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(212,168,75,.35);position:relative;transition:background .35s,box-shadow .35s,opacity .35s}
+.js .tp-weeks.on i{animation:pop .45s var(--ease) both;animation-delay:calc(var(--i) * 18ms)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.tp-q{margin-top:18px;font:500 15px/1.55 var(--sans);color:var(--paper)}
+.tempo-obs{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.45;color:rgba(246,244,239,.55)}
 
-/* ---------- aprovações ---------- */
+/* ---------- aprovações (vitrine de troféus) ---------- */
+.aprov-sec{background:var(--navy-3);color:var(--paper);overflow:hidden}
+.aprov-sec::before{background-image:var(--noise-light);opacity:.05}
+.aprov-spot{position:absolute;left:50%;top:-10%;width:140%;height:70%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 0%,rgba(232,199,122,.22),rgba(212,168,75,.06) 55%,transparent 75%);pointer-events:none;z-index:-1}
+.aprov-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.aprov-head .eyebrow::before{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
 .aprov-sec .h2{max-width:16ch}
 .hand{display:inline-block;margin-top:10px;font:700 28px/1 var(--hand);color:var(--gold);transform:rotate(-3deg)}
-.aprov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
-.ap{position:relative;min-width:0;padding:16px 14px 14px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--navy-2)}
-.ap.main{grid-column:1/-1;border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,168,75,.25),0 24px 50px -28px rgba(0,0,0,.6);padding:20px 18px 18px}
-.ap-lbl{margin-bottom:8px;font:600 10px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.ap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.ap h3{font:600 19px/1.15 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
-.ap.main h3{font-size:34px}
-.ap-x{flex:none;font:700 24px/1 var(--serif);color:var(--gold)}
-.ap-anos{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:12px 0 0;padding:0}
-.ap-anos li{padding:3px 7px;border:1px solid var(--line);border-radius:2px;font:600 11px/1.2 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
-.ap.main .ap-anos li{border-color:rgba(212,168,75,.5);color:var(--gold-2)}
-.ap-dest{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:600 12px/1.35 var(--sans);color:var(--gold-2)}
+.mrow{margin:34px auto 0;max-width:760px;padding:18px 14px 14px;border:1px solid rgba(212,168,75,.22);border-radius:10px;background:rgba(255,255,255,.02)}
+.mrow-dots{display:flex;justify-content:space-between;gap:8px}
+.mr-y{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1 1 auto}
+.mr-y span{font:600 10.5px/1 var(--sans);letter-spacing:.08em;color:var(--muted)}
+.mr-d{display:flex;gap:3px;justify-content:center}
+.mr-d i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(212,168,75,.25);transition:background .5s,box-shadow .5s,transform .5s var(--ease),opacity .3s;transition-delay:calc(var(--i) * 80ms)}
+.mrow.lit .mr-d i{background:radial-gradient(circle at 35% 30%,#FFF1C4,#E8C77A 45%,#B9862A);box-shadow:0 0 10px rgba(232,199,122,.55);transform:scale(1.05)}
+.mrow.foco .mr-d i{transition-delay:0s;opacity:.22}
+.mrow.foco .mr-d i.hl{opacity:1;transform:scale(1.35);box-shadow:0 0 14px rgba(255,225,150,.9)}
+.mrow-cap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.mrow-cap b{font:700 22px/1 var(--serif);color:var(--gold-2);margin-right:4px;font-variant-numeric:tabular-nums}
+.aprov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px;perspective:1200px}
+.ap{position:relative;min-width:0;display:flex;flex-direction:column;border:1px solid rgba(212,168,75,.22);border-radius:10px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#0B1834,#0E1C3A);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 40px -24px rgba(0,0,0,.8);transition:transform .5s var(--ease),border-color .3s,box-shadow .4s}
+.ap.ativo,.ap:focus-visible{border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(212,168,75,.45),0 24px 50px -20px rgba(212,168,75,.4)}
+.ap-case{position:relative;height:124px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(70% 90% at 50% 0%,rgba(255,236,190,.16),rgba(212,168,75,.04) 55%,transparent 80%),linear-gradient(180deg,#081329,#0D1B38);box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.ap-light{position:absolute;left:50%;top:-30%;width:70%;height:130%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,240,205,.18),transparent 75%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none;transition:opacity .4s}
+.ap-case .shield,.ap-case .crest{position:relative;z-index:1;height:84px;width:auto;filter:drop-shadow(0 0 14px rgba(232,199,122,.28)) drop-shadow(0 10px 12px rgba(0,0,0,.55));transition:transform .6s var(--ease),filter .4s}
+.ap-case .crest{object-fit:contain;max-width:78%}
+.ap:hover .ap-case .shield,.ap:hover .ap-case .crest,.ap.ativo .ap-case .shield,.ap.ativo .ap-case .crest{transform:translateY(-3px) scale(1.06);filter:drop-shadow(0 0 22px rgba(232,199,122,.55)) drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.ap-glass{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0 16%,transparent 16% 58%,rgba(255,255,255,.04) 58% 61%,transparent 61%)}
+.ap-glass::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,248,225,.22),transparent);transform:skewX(-18deg);animation:brilho 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.ap:hover .ap-glass::after{animation-duration:1.6s}
+@keyframes brilho{0%,72%{left:-60%}100%{left:140%}}
+.ap-shelf{position:absolute;left:0;right:0;bottom:0;height:10px;z-index:1;background:linear-gradient(180deg,rgba(212,168,75,.0),rgba(212,168,75,.18));border-bottom:1px solid rgba(212,168,75,.55)}
+.ap-plate{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 10px 18px;flex:1}
+.ap h3{font:600 19px/1.1 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
+.ap-full{margin-top:5px;font-size:10.5px;line-height:1.35;color:var(--muted)}
+.ap-count{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.ap-count>b{font:700 26px/1 var(--serif);background:linear-gradient(180deg,#FFF1C4,#D4A84B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-anos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;list-style:none;margin:0;padding:0}
+.ap-anos li{padding:3px 7px;border:1px solid rgba(212,168,75,.35);border-radius:2px;font:600 11px/1.2 var(--sans);color:var(--gold-2);font-variant-numeric:tabular-nums}
+.ap-dest{margin-top:10px;padding:6px 10px;border-radius:999px;background:rgba(212,168,75,.12);box-shadow:inset 0 0 0 1px rgba(212,168,75,.4);font:600 11px/1.3 var(--sans);color:var(--gold-2)}
+.ap.main{grid-column:1/-1;border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(212,168,75,.35),0 30px 70px -30px rgba(212,168,75,.45)}
+.ap.main .ap-case{height:200px;background:radial-gradient(70% 90% at 50% 0%,rgba(255,236,190,.26),rgba(212,168,75,.07) 55%,transparent 80%),linear-gradient(180deg,#081329,#0D1B38)}
+.ap.main .ap-case .shield,.ap.main .ap-case .crest{height:138px;animation:pulsoBrilho 3.6s ease-in-out infinite}
+@keyframes pulsoBrilho{50%{filter:drop-shadow(0 0 30px rgba(232,199,122,.6)) drop-shadow(0 10px 12px rgba(0,0,0,.55))}}
+.ap-lbl{margin-bottom:8px;font:600 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ap.main h3{font-size:44px}
+.ap.main .ap-full{font-size:12.5px}
+.aprov-grid .ap:nth-child(even):last-child{grid-column:1/-1}
 
 /* ---------- trajetória ---------- */
 .traj{display:grid;gap:40px}
@@ -267,17 +321,26 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .price .cur{font-size:19px;margin-top:7px;font-weight:600;letter-spacing:0}
 .price .per{align-self:flex-end;margin:0 0 7px 6px;font:500 15px/1 var(--sans);color:var(--muted);letter-spacing:0}
 .price-note{font-size:13px;color:var(--muted);min-height:20px}
-.price-old{margin:22px 0 -16px;font:500 15px/1 var(--sans);color:var(--muted)}
+.price-old{margin:24px 0 -16px;font:500 15px/1 var(--sans);color:var(--muted)}
+.price-old s{text-decoration-color:rgba(224,122,118,.85)}
 .price-old s{text-decoration-thickness:1.5px}
-.prazo{margin-top:12px;padding:10px 12px;border:1px solid rgba(212,168,75,.35);border-radius:4px;background:rgba(212,168,75,.06);font:500 12.5px/1.45 var(--sans);color:var(--gold-2)}
+.prazo{margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);border-radius:0 6px 6px 0;background:linear-gradient(90deg,rgba(212,168,75,.14),rgba(212,168,75,.03));font:500 13px/1.45 var(--sans);color:var(--paper)}
+.prazo-lbl{display:flex;align-items:center;gap:7px;margin-bottom:5px;font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}
+.prazo-lbl svg{width:14px;height:14px}
+.a-intro{margin-top:14px;font:italic 500 15px/1.5 var(--serif);color:var(--paper)}
 .porque{margin-top:12px;font:italic 500 14px/1.55 var(--serif);color:var(--muted)}
 .meta-why{margin:-8px 0 18px;font-size:12px;line-height:1.5;color:var(--muted)}
 .meta.last span{color:var(--gold-2);font-weight:600}
 .espera{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
-.garantia{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;max-width:1000px;margin:30px auto 0;padding:22px 20px;border-radius:8px;background:var(--paper);color:var(--ink)}
-.garantia svg{width:42px;height:42px;color:var(--gold-ink)}
-.garantia h3{font:600 19px/1.25 var(--serif);margin-bottom:6px}
+.garantia{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;align-items:center;max-width:1000px;margin:34px auto 0;padding:24px 20px;border-radius:10px;background:linear-gradient(135deg,#FBF9F4,var(--paper) 60%,var(--paper-2));color:var(--ink);box-shadow:0 30px 60px -34px rgba(0,0,0,.7)}
+.garantia::before{content:"";position:absolute;inset:6px;border:1px solid rgba(122,92,23,.28);border-radius:7px;pointer-events:none}
+.seal{width:92px;color:var(--gold-ink)}
+.seal svg{display:block;width:100%;height:auto}
+.seal-ring{transform-origin:60px 60px;animation:spin 40s linear infinite}
+.g-eyebrow{font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:8px}
+.garantia h3{font:600 21px/1.2 var(--serif);margin-bottom:6px}
 .garantia p{font-size:14.5px;line-height:1.55;color:var(--ink-muted)}
+.garantia p b{color:var(--ink);font-weight:600}
 .price-note b{color:var(--gold-2);font-weight:600}
 .check{list-style:none;margin:22px 0 0;padding:0}
 .check li{display:grid;grid-template-columns:18px 1fr;gap:12px;padding:9px 0;font-size:14.5px;line-height:1.5}
@@ -492,16 +555,26 @@ textarea.inp{min-height:118px;resize:vertical}
   .cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2s var(--ease) infinite}
   @keyframes cue{to{top:100%}}
   .stat-num{font-size:54px}
-  .aprov-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
-  #tempo .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
-  #tempo .h2{grid-column:1/-1}
-  .tempo-box{padding:28px 30px 24px}
-  .tempo-txt{margin-top:28px}
-  .ap{padding:22px 20px 18px}
-  .ap h3{font-size:23px}
-  .ap.main{grid-column:auto;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px 26px}
-  .ap.main h3{font-size:56px}
-  .ap-x{font-size:30px}
+  .aprov-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+  .aprov-grid .ap:nth-child(even):last-child{grid-column:auto}
+  .ap-case{height:150px}
+  .ap-case .shield,.ap-case .crest{height:100px}
+  .ap h3{font-size:24px}
+  .ap-full{font-size:11.5px}
+  .ap.main{grid-column:auto;grid-row:span 2}
+  .ap.main .ap-case{height:auto;flex:1;min-height:300px}
+  .ap.main .ap-case .shield,.ap.main .ap-case .crest{height:190px}
+  .ap.main .ap-plate{flex:none;padding-bottom:26px}
+  .ap.main h3{font-size:60px}
+  .mrow{padding:22px 30px 16px}
+  .mr-d i{width:16px;height:16px}
+  .mr-d{gap:5px}
+  .tp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head tp" "foot tp";column-gap:70px;row-gap:28px;align-items:end}
+  .tp-foot{align-self:start}
+  .tp{padding:30px 30px 26px}
+  .tp-big{font-size:22px}
+  .tp-provas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tp-weeks i{width:13px;height:13px}
   .track li{font-size:30px;gap:40px;padding-right:40px}
   /* trajetória com ano fixo */
   .traj{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:90px;align-items:start}
@@ -524,8 +597,10 @@ textarea.inp{min-height:118px;resize:vertical}
   .card{padding:40px 34px 30px;display:flex;flex-direction:column}
   .card .btn{margin-top:auto}
   .card .meta{margin-top:auto}
-  .garantia{padding:26px 30px;grid-template-columns:52px 1fr;gap:22px;align-items:center}
-  .garantia svg{width:48px;height:48px}
+  .garantia{padding:30px 40px;grid-template-columns:112px 1fr;justify-items:start;text-align:left;gap:34px}
+  .seal{width:112px}
+  .garantia h3{font-size:26px}
+  .garantia p{font-size:16px}
   .offers-head{text-align:center;display:flex;flex-direction:column;align-items:center}
   .offers-head .eyebrow::before{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
   /* passos em 3 colunas */
@@ -566,6 +641,7 @@ textarea.inp{min-height:118px;resize:vertical}
   .js .rv-img{clip-path:none!important}
   .js .rv-img img,.js .split .w>span{transform:none!important}
   .note path{stroke-dashoffset:0}
+  .ap-glass::after,.strip::before{display:none}
   .done .ring path{stroke-dashoffset:0}
 }
 </style>
@@ -577,7 +653,7 @@ textarea.inp{min-height:118px;resize:vertical}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#topo" aria-label="Bobeda, voltar ao topo">Bob<span>e</span>da</a>
+    <a class="brand" href="#topo" aria-label="Bobeda, voltar ao topo">Bobeda</a>
     <nav class="links" aria-label="Seções">
       <a href="#historia">Trajetória</a>
       <a href="#aprovacoes">Aprovações</a>
@@ -605,7 +681,7 @@ textarea.inp{min-height:118px;resize:vertical}
       <span class="note in-hero" style="--d:.3s"><span id="note-txt">17 aprovações militares</span><svg viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 2, 140 2, 258 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       <h1 class="in-hero" style="--d:.42s">Mentoria e aula particular para <em>concursos militares</em></h1>
       <p class="destaque in-hero" id="hero-destaque" style="--d:.5s"></p>
-      <p class="sub in-hero" style="--d:.56s">Te ajudo a montar o plano certo pra sua prova e a destravar a matemática.</p>
+      <p class="sub in-hero" style="--d:.56s">Foram 5 anos e 17 aprovações até eu chegar no IME. Hoje eu monto com você o plano que eu queria ter tido, e destravo a sua matemática.</p>
       <div class="ctas in-hero" style="--d:.7s">
         <a class="btn btn-gold mag" href="#vaga" data-go="form">Quero uma vaga
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -631,18 +707,26 @@ textarea.inp{min-height:118px;resize:vertical}
 
 <!-- ============ 01 TRAJETÓRIA ============ -->
 <section class="sec paper pad tempo-sec" id="tempo" hidden>
-  <div class="wrap">
-    <h2 class="h2 rv">Quanto tempo você tem até a sua prova?</h2>
-    <div class="tempo-box rv" style="--d:.1s">
-      <label class="tempo-lbl" for="tempo-sel">Sua prova</label>
-      <div class="tempo-sel"><select id="tempo-sel"></select></div>
-      <p class="tempo-num" aria-live="polite"><span>≈</span> <b id="tempo-sem"></b> <span id="tempo-uni">semanas</span></p>
-      <p class="tempo-obs">Estimativa pelo calendário de 2026. A data oficial sai no edital.</p>
+  <div class="wrap tp-grid">
+    <div class="tp-head">
+      <p class="eyebrow rv"><b>·</b> Sua prova</p>
+      <h2 class="h2 rv">Quanto tempo você tem até a <em>sua prova?</em></h2>
     </div>
-    <div class="tempo-txt rv" style="--d:.15s">
-      <p>Parece bastante. Agora desconta carnaval, semana de prova da escola, semana doente e semana desanimada.</p>
-      <p>Quem chega em janeiro sabendo o que estudar ganha um mês de quem passa janeiro descobrindo.</p>
-      <a class="btn btn-gold" href="#ofertas">Quero montar meu plano de 2027</a>
+    <div class="tp-foot">
+      <p class="tp-big rv" style="--d:.1s">Quem chega em janeiro sabendo o que estudar ganha um mês de quem passa janeiro descobrindo.</p>
+      <a class="btn btn-gold rv tp-cta" style="--d:.15s" href="#ofertas">Quero montar meu plano de 2027
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="tp rv" style="--d:.1s">
+      <p class="tp-ask"><span class="tp-ping" aria-hidden="true"></span>Toque na sua prova</p>
+      <div class="tp-provas" id="tp-provas" role="radiogroup" aria-label="Escolha a sua prova"></div>
+      <div class="tp-res">
+        <p class="tp-num" aria-live="polite"><span class="tp-aprox">≈</span><b id="tempo-sem">0</b><span id="tempo-uni">semanas</span></p>
+        <p class="tp-ate">até a <b id="tp-nome"></b> · <span id="tp-data"></span></p>
+        <div class="tp-weeks" id="tp-weeks" aria-hidden="true"></div>
+        <p class="tp-q">Parece bastante. Agora desconta carnaval, semana de prova da escola, semana doente e semana desanimada.</p>
+        <p class="tempo-obs">Estimativa pelo calendário de 2026. A data oficial sai no edital.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -663,11 +747,18 @@ textarea.inp{min-height:118px;resize:vertical}
 </section>
 
 <!-- ============ APROVAÇÕES ============ -->
-<section class="sec navy pad aprov-sec" id="aprovacoes">
+<section class="sec pad aprov-sec" id="aprovacoes">
+  <div class="aprov-spot" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow rv"><b>02</b> Aprovações</p>
-    <h2 class="h2 rv" id="aprov-titulo">17 aprovações em 8 concursos militares</h2>
-    <span class="hand rv" style="--d:.15s" aria-hidden="true">a lista inteira</span>
+    <div class="aprov-head">
+      <p class="eyebrow rv"><b>02</b> Aprovações</p>
+      <h2 class="h2 rv" id="aprov-titulo">17 aprovações em 8 concursos militares</h2>
+      <span class="hand rv" style="--d:.15s" aria-hidden="true">a lista inteira</span>
+    </div>
+    <div class="mrow rv" id="mrow" style="--d:.2s">
+      <div class="mrow-dots" id="mrow-dots"></div>
+      <p class="mrow-cap" aria-live="polite"><b id="mrow-n">17</b> <span id="mrow-txt">aprovações, ano a ano. Toque numa escola pra ver as dela.</span></p>
+    </div>
     <div class="aprov-grid" id="aprov-grid"></div>
   </div>
 </section>
@@ -679,7 +770,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <span class="qmark rv" aria-hidden="true">“</span>
     <p class="bigq split rv">Não confunda estar <em>longe</em> com estar <em>parado.</em></p>
     <p class="qsign rv" style="--d:.3s">Bobeda</p>
-    <p class="bridge rv" style="--d:.4s">Hoje eu uso o que aprendi nessas provas pra encurtar o caminho de quem está começando.</p>
+    <p class="bridge rv" style="--d:.4s">Eu errei quase tudo que dava pra errar antes de acertar. Hoje eu uso cada um desses erros pra encurtar o seu caminho.</p>
   </div>
 </section>
 
@@ -719,7 +810,10 @@ textarea.inp{min-height:118px;resize:vertical}
         <p class="price-old" id="m-old" hidden></p>
         <p class="price" id="m-preco"></p>
         <p class="price-note" id="m-nota">Mês a mês, sem fidelidade</p>
-        <p class="prazo" id="m-prazo" hidden></p>
+        <div class="prazo" id="m-prazo" hidden>
+          <span class="prazo-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Condição das primeiras vagas</span>
+          <span id="m-prazo-txt"></span>
+        </div>
         <p class="porque" id="m-porque" hidden></p>
         <ul class="check">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Encontro individual por vídeo toda semana</li>
@@ -741,16 +835,36 @@ textarea.inp{min-height:118px;resize:vertical}
         <div class="seg" id="a-seg" role="group" aria-label="Quantidade de aulas"></div>
         <p class="price" id="a-preco" aria-live="polite"></p>
         <p class="price-note" id="a-nota"></p>
-        <p class="meta"><i aria-hidden="true"></i><span id="a-vagas"></span></p>
+        <p class="a-intro">Uma hora só sua, focada no ponto exato em que você trava.</p>
+        <ul class="check">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Aula ao vivo por vídeo, só você e eu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Você escolhe o conteúdo: a matéria da prova, a lista do cursinho ou aquela questão que não sai</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Resolução passo a passo, com o raciocínio por trás de cada conta</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Concurso militar, ENEM, olimpíada, escola e faculdade (Cálculo, GA, Álgebra Linear)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem mensalidade: avulsa ou em pacote, você decide</li>
+        </ul>
+        <p class="meta"><i aria-hidden="true"></i><span>Horários abertos</span></p>
         <a class="btn btn-line btn-block" href="#vaga" data-interesse="Aula particular" id="a-btn">Quero aula particular</a>
       </article>
     </div>
 
     <div class="garantia rv">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 4 7 10v12c0 11 7.3 18.6 17 22 9.7-3.4 17-11 17-22V10L24 4z"/><path d="M16.5 24.5l5.5 5.5 10-11"/></svg>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="seal-c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width=".6" opacity=".5"/>
+          <g class="seal-ring"><text font-family="Poppins,sans-serif" font-weight="600" font-size="9.4" fill="currentColor"><textPath href="#seal-c" textLength="282" lengthAdjust="spacing">GARANTIA · PRIMEIRO ENCONTRO ·</textPath></text></g>
+          <circle cx="60" cy="60" r="34" fill="currentColor" opacity=".08"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="60" y="57" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="19" fill="currentColor">100%</text>
+          <text x="60" y="72" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.5" fill="currentColor">DE VOLTA</text>
+        </svg>
+      </div>
       <div>
+        <p class="g-eyebrow">Sem risco pra você</p>
         <h3>Garantia do primeiro encontro</h3>
-        <p>Se depois do primeiro encontro você achar que a mentoria não é pra você, eu devolvo 100% do valor no Pix.</p>
+        <p>Se depois do primeiro encontro você achar que a mentoria não é pra você, eu devolvo <b>100% do valor no Pix</b>.</p>
       </div>
     </div>
 
@@ -891,7 +1005,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <footer class="sec foot" id="foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
-      <span class="brand">Bob<span>e</span>da</span>
+      <span class="brand">Bobeda</span>
       <p>Matemática e concursos militares. Mentoria e aula particular, uma pessoa por vez.</p>
     </div>
     <nav class="foot-nav" aria-label="Rodapé">
@@ -935,51 +1049,59 @@ const CONFIG = {
     meses: 3,                                 // vale nos 3 primeiros meses
     prazo: "2026-12-18T23:59:00-03:00"        // horário de Brasília
   },
-  aula: {
-    vagas: 2,
+  aula: {                                  // sem limite de vagas
     avulsa: 100,
     pacotes: [ { aulas: 4, total: 360 }, { aulas: 8, total: 640 } ]   // preço por aula calculado no JS
   },
 
   // "Quanto tempo você tem até a sua prova?" (?prova=efomm já abre com a EFOMM). Provas com data passada somem.
+  // datas estimadas pelo calendário de 2026 (troque quando sair o edital)
   PROVAS_2027: [
-    { nome: "AFA",    data: "2027-07-04" },
-    { nome: "EFOMM",  data: "2027-07-25" },
-    { nome: "EsPCEx", data: "2027-09-12" }
+    { nome: "EEAR 1",        data: "2027-05-30" },
+    { nome: "EPCAR",         data: "2027-06-20" },
+    { nome: "AFA",           data: "2027-07-04" },
+    { nome: "ESA",           data: "2027-07-25" },
+    { nome: "EFOMM",         data: "2027-07-25" },
+    { nome: "Colégio Naval", data: "2027-07-31" },
+    { nome: "Escola Naval",  data: "2027-08-28" },
+    { nome: "EsPCEx",        data: "2027-09-12" },
+    { nome: "IME",           data: "2027-09-19" },
+    { nome: "ITA",           data: "2027-09-26" },
+    { nome: "EEAR 2",        data: "2027-11-21" }
   ],
 
   APROVACOES_TOTAL: 17,
   CONCURSOS_TOTAL: 8,
   DESTAQUE_HERO: "EFOMM 3 anos seguidos · 31º na 1ª lista em 2023",
-  // Cada concurso com os anos de aprovação. principal: true = cartão em destaque
+  // Cada concurso com os anos de aprovação. principal: true = cartão em destaque. brasao: imagem (sem ela aparece um escudo com a sigla)
   APROVACOES: [
-    { concurso: "EFOMM",         anos: [2021, 2022, 2023], destaque: "31º na 1ª lista (2023)" },
-    { concurso: "AFA",           anos: [2021, 2022, 2023] },
-    { concurso: "Colégio Naval", anos: [2019, 2020, 2021], destaque: "24º na 1ª lista (2021)" },
-    { concurso: "EPCAR",         anos: [2019, 2020, 2021] },
-    { concurso: "Escola Naval",  anos: [2022, 2023] },
-    { concurso: "EEAR",          anos: [2021] },
-    { concurso: "EsPCEx",        anos: [2021] },
-    { concurso: "IME",           anos: [2023], principal: true }
+    { concurso: "EFOMM",         anos: [2021, 2022, 2023], destaque: "31º na 1ª lista (2023)", brasao: "brasoes/efomm.webp" },
+    { concurso: "AFA",           anos: [2021, 2022, 2023], brasao: "brasoes/afa.webp" },
+    { concurso: "Colégio Naval", anos: [2019, 2020, 2021], destaque: "24º na 1ª lista (2021)", brasao: "brasoes/colegio-naval.webp" },
+    { concurso: "EPCAR",         anos: [2019, 2020, 2021], brasao: "brasoes/epcar.webp" },
+    { concurso: "Escola Naval",  anos: [2022, 2023], brasao: "brasoes/escola-naval.webp" },
+    { concurso: "EEAR",          anos: [2021], brasao: "brasoes/eear.webp" },
+    { concurso: "EsPCEx",        anos: [2021], brasao: "brasoes/espcex.webp" },
+    { concurso: "IME",           anos: [2023], principal: true, brasao: "brasoes/ime.webp" }
   ]
 };
 
 // Trajetória (do carrossel "Todo mundo vê a aprovação"). Os chips de cada ano saem de CONFIG.APROVACOES.
 const TRAJETORIA = [
   { ano: "2019", titulo: "Começou meio sem querer",
-    texto: "No 9º ano, uns amigos foram pra uma turma militar com o objetivo de passar no Colégio Naval. Eu fui junto. Descobri que resolver questão podia ser quase um jogo e evoluí rápido. Passei nos exames, mas não fui classificado. Foi minha primeira grande vitória e meu primeiro grande baque.",
+    texto: "No 9º ano, uns amigos entraram numa turma militar pra tentar o Colégio Naval. Eu fui junto, sem saber direito onde estava me metendo. Descobri que resolver questão podia ser quase um jogo e evoluí rápido. Passei nas provas, mas não fui classificado. Foi a primeira vez que eu vi a vaga passar perto e ficar com outro."
     },
-  { ano: "2020", titulo: "Eu me perdi",
-    texto: "Sem aula presencial, não soube me adaptar. Já mirava as provas mais difíceis, mas fui fazer praticamente sem preparação. Fui muito mal. Ali eu percebi o quanto ainda estava longe.",
+  { ano: "2020", titulo: "Tive que reaprender a estudar",
+    texto: "Eu tinha acabado de me acostumar com a rotina de sala de aula, com professor e turma do lado. Aí veio a pandemia, tudo virou tela, e eu tive que me adaptar de novo, sozinho, em casa. Mesmo assim, passei de novo no Colégio Naval e na EPCAR. E foi ali que o objetivo mudou: até então eu só queria o Colégio Naval. Em 2020 eu comecei a querer o IME."
     },
-  { ano: "2021", titulo: "Voltei a estudar de verdade",
-    texto: "Voltei a ter bons resultados e vieram as primeiras aprovações. Mas na prova que eu mais queria, fui muito mal de novo.",
+  { ano: "2021", titulo: "Fui mal, mas construí a base",
+    texto: "Na prova que eu mais queria, o IME, eu fui mal. Doeu. Mas foi o ano em que eu mais construí: muita questão, muita lista refeita, muita base. Essa base rendeu seis aprovações no mesmo ano e sustentou tudo o que veio depois."
     },
-  { ano: "2022", titulo: "O que parecia longe ficou perto",
-    texto: "Pela primeira vez disputei de verdade uma vaga na prova que eu mais queria: cheguei à segunda fase e fiquei de fora por pouco em Química. Foi aí que eu vi o que me atrapalhava: teoria demais, exercício de menos, vergonha de perguntar e comparação com quem estudava havia muito mais tempo.",
+  { ano: "2022", titulo: "Fiquei de fora por pouco",
+    texto: "Pela primeira vez eu disputei de verdade a vaga no IME. Passei pra segunda fase e fiquei de fora por pouco, em Química. Foi o ano mais duro de engolir e o que mais me ensinou. Vi com clareza o que me atrasava: teoria demais, exercício de menos, vergonha de perguntar e a mania de me comparar com quem estudava havia muito mais tempo."
     },
   { ano: "2023", titulo: "A aprovação que eu buscava",
-    texto: "No meu primeiro ano de cursinho, veio a aprovação que eu mais queria: passei no IME.",
+    texto: "No meu primeiro ano de cursinho, veio. Passei no IME, quatro anos depois de entrar numa turma militar só pra acompanhar uns amigos. No mesmo ano ainda vieram AFA, Escola Naval e EFOMM, com 31º na primeira lista.",
     fotos: true }
 ];
 
@@ -1059,7 +1181,7 @@ const PERGUNTAS = {
   const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
   const M = CONFIG.mentoria, A = CONFIG.aula;
-  const mFull = !(M.vagas > 0), aFull = !(A.vagas > 0);
+  const mFull = !(M.vagas > 0), aFull = false;   // aula particular: sem limite de vagas
   // primeiras vagas: só com ativo, antes do prazo e com vaga sobrando
   const FD = CONFIG.fundador || {};
   const prazoMs = Date.parse(FD.prazo);
@@ -1115,21 +1237,83 @@ const PERGUNTAS = {
   $$(".tl-photos img").forEach(img => img.addEventListener("error", () => img.closest("figure").remove(), { once: true }));
   $("#yl").textContent = TRAJETORIA[0].titulo;
 
-  /* ---------- aprovações (cartões) ---------- */
+  /* ---------- aprovações (vitrine) ---------- */
+  const NOME_LONGO = { "IME": "Instituto Militar de Engenharia", "AFA": "Academia da Força Aérea", "EFOMM": "Escola de Formação de Oficiais da Marinha Mercante",
+    "Escola Naval": "Marinha do Brasil", "Colégio Naval": "Marinha do Brasil", "EPCAR": "Escola Preparatória de Cadetes do Ar",
+    "EEAR": "Escola de Especialistas de Aeronáutica", "EsPCEx": "Escola Preparatória de Cadetes do Exército" };
+  const SIGLA = { "Escola Naval": "EN", "Colégio Naval": "CN" };
+  const escudo = a => {
+    const sg = SIGLA[a.concurso] || a.concurso, fs = sg.length <= 3 ? 26 : sg.length === 4 ? 21 : 17;
+    return '<svg class="shield" viewBox="0 0 100 116" aria-hidden="true">' +
+      '<path d="M50 3 L92 16 V54 C92 82 74 102 50 113 C26 102 8 82 8 54 V16 Z" fill="rgba(212,168,75,.08)" stroke="#D4A84B" stroke-width="2"/>' +
+      '<path d="M50 11 L84 21.5 V54 C84 77 70 93.5 50 103 C30 93.5 16 77 16 54 V21.5 Z" fill="none" stroke="rgba(212,168,75,.45)" stroke-width="1"/>' +
+      '<text x="50" y="' + (62 + (26 - fs) * .3).toFixed(1) + '" text-anchor="middle" font-family="Lora,Georgia,serif" font-weight="700" font-size="' + fs + '" fill="#E8C77A">' + esc(sg) + "</text></svg>";
+  };
   $("#aprov-titulo").textContent = totalAprov + " aprovações em " + totalConc + " concursos militares";
   $("#aprov-grid").innerHTML = APS.map((a, i) => {
     const anos = a.anos.slice().sort();
-    return '<article class="ap rv' + (a.principal ? " main" : "") + '" style="--d:' + (i * 0.05).toFixed(2) + 's">' +
-      '<div class="ap-top"><h3>' + esc(a.concurso) + "</h3>" +
-      (anos.length > 1 ? '<span class="ap-x" aria-label="' + anos.length + ' aprovações">' + anos.length + "x</span>" : "") + "</div>" +
-      '<ul class="ap-anos" aria-label="Anos">' + anos.map(y => "<li>" + y + "</li>").join("") + "</ul>" +
+    const crest = a.brasao ? '<img class="crest" src="' + esc(a.brasao) + '" alt="Brasão: ' + esc(a.concurso) + '" loading="lazy">' : escudo(a);
+    return '<article class="ap tilt rv' + (a.principal ? " main" : "") + '" tabindex="0" data-c="' + esc(a.concurso) + '" style="--d:' + (i * 0.06).toFixed(2) + 's">' +
+      '<div class="ap-case"><span class="ap-light" aria-hidden="true"></span>' + crest +
+      '<span class="ap-glass" aria-hidden="true"></span><span class="ap-shelf" aria-hidden="true"></span></div>' +
+      '<div class="ap-plate">' +
+      (a.principal ? '<p class="ap-lbl">A aprovação que eu buscava desde 2020</p>' : "") +
+      "<h3>" + esc(a.concurso) + "</h3>" +
+      '<p class="ap-full">' + esc(NOME_LONGO[a.concurso] || "") + "</p>" +
+      '<div class="ap-count">' + (anos.length > 1 ? '<b>' + anos.length + "x</b>" : "") +
+      '<ul class="ap-anos" aria-label="Anos">' + anos.map(y => "<li>" + y + "</li>").join("") + "</ul></div>" +
       (a.destaque ? '<p class="ap-dest">' + esc(a.destaque) + "</p>" : "") +
-      "</article>";
+      "</div></article>";
   }).join("");
+  $$("#aprov-grid img.crest").forEach(img => img.addEventListener("error", () => {
+    const a = CONFIG.APROVACOES.find(x => x.concurso === img.closest(".ap").dataset.c);
+    img.outerHTML = escudo(a);
+  }, { once: true }));
+
+  // fileira das 17 medalhas, ano a ano
+  const porAno = {};
+  CONFIG.APROVACOES.forEach(a => a.anos.forEach(y => { (porAno[y] = porAno[y] || []).push(a.concurso); }));
+  let mi = 0;
+  $("#mrow-dots").innerHTML = Object.keys(porAno).sort().map(y =>
+    '<div class="mr-y"><div class="mr-d">' + porAno[y].map(c => '<i style="--i:' + (mi++) + '" data-c="' + esc(c) + '" title="' + esc(c + " " + y) + '"></i>').join("") +
+    "</div><span>" + y + "</span></div>").join("");
+  const mrow = $("#mrow"), mN = $("#mrow-n"), mTxt = $("#mrow-txt"), mTxt0 = mTxt.textContent;
+  const totalMed = mi;
+  function acendeFileira() {
+    if (mrow.classList.contains("lit")) return;
+    mrow.classList.add("lit");
+    if (reduced) { mN.textContent = totalMed; return; }
+    const t0 = performance.now(), dur = totalMed * 80 + 300;
+    (function tk(t) { const k = Math.min(1, (t - t0) / dur); mN.textContent = Math.round(totalMed * k); if (k < 1) requestAnimationFrame(tk); })(t0);
+  }
+  if ("IntersectionObserver" in window && !reduced) {
+    mN.textContent = "0";
+    const mo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { acendeFileira(); mo.disconnect(); } }), { threshold: .5 });
+    mo.observe(mrow);
+  } else acendeFileira();
+  let fixo = null;
+  function destaca(c) {
+    mrow.classList.toggle("foco", !!c);
+    $$("#mrow-dots i").forEach(i => i.classList.toggle("hl", i.dataset.c === c));
+    $$("#aprov-grid .ap").forEach(el => el.classList.toggle("ativo", el.dataset.c === c));
+    if (!c) { mN.textContent = totalMed; mTxt.textContent = mTxt0; return; }
+    const a = CONFIG.APROVACOES.find(x => x.concurso === c), n = a.anos.length;
+    mN.textContent = n;
+    mTxt.textContent = (n === 1 ? "aprovação" : "aprovações") + " em " + c + ": " + a.anos.slice().sort().join(", ") + ".";
+  }
+  $$("#aprov-grid .ap").forEach(el => {
+    const c = el.dataset.c;
+    if (fine) {
+      el.addEventListener("pointerenter", () => destaca(c));
+      el.addEventListener("pointerleave", () => destaca(fixo));
+    }
+    el.addEventListener("click", () => { fixo = fixo === c ? null : c; destaca(fixo); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
+  });
 
   /* ---------- vagas ---------- */
-  const parts = [mFull ? "mentoria esgotada" : M.vagas + " de mentoria", aFull ? "aula particular esgotada" : A.vagas + " de aula particular"];
-  $("#vagas-hero").textContent = (mFull && aFull) ? "Vagas esgotadas no momento · lista de espera aberta" : "Vagas abertas: " + parts.join(" · ");
+  $("#vagas-hero").textContent = mFull ? "Mentoria com vagas preenchidas · lista de espera aberta · aula particular com horários abertos"
+    : (M.vagas === 1 ? "Resta 1 vaga de mentoria" : "Só " + M.vagas + " vagas de mentoria") + " · aula particular com horários abertos";
   const vagasTxt = n => n === 1 ? "1 vaga" : n + " vagas";
 
   /* ---------- cartão mentoria ---------- */
@@ -1152,7 +1336,7 @@ const PERGUNTAS = {
     $("#m-old").innerHTML = "<s>" + brl(M.preco) + "/mês</s>";
     $("#m-nota").textContent = "nos " + FD.meses + " primeiros meses · depois " + brl(M.preco);
     $("#m-prazo").hidden = false;
-    $("#m-prazo").textContent = "Até " + prazoLongo + ", " + vagasFrase + ".";
+    $("#m-prazo-txt").textContent = "Até " + prazoLongo + ", " + vagasFrase + ".";
     $("#m-porque").hidden = false;
     $("#m-porque").textContent = "Como são os meus primeiros mentorados, até " + prazoDia + " fica mais em conta. Em troca, só peço que você me conte depois, com sinceridade, como foi.";
     $("#m-btn").textContent = M.vagas === 1 ? "Quero a última vaga" : "Quero uma das vagas";
@@ -1166,23 +1350,41 @@ const PERGUNTAS = {
   }
 
   /* ---------- quanto tempo até a prova ---------- */
-  const hojeMs = Date.now();
+  const SEM = 7 * 864e5;
+  const norm = v => String(v || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const fmtProva = (ms, o) => new Intl.DateTimeFormat("pt-BR", Object.assign({ timeZone: "America/Sao_Paulo" }, o)).format(new Date(ms)).replace(".", "");
   const provas = (CONFIG.PROVAS_2027 || []).map(x => ({ nome: x.nome, ms: Date.parse(x.data + "T12:00:00-03:00") }))
-    .filter(x => !isNaN(x.ms) && x.ms > hojeMs);
+    .filter(x => !isNaN(x.ms) && x.ms > Date.now()).sort((a, b) => a.ms - b.ms);
   if (provas.length) {
-    const sel = $("#tempo-sel");
-    sel.innerHTML = provas.map((x, i) => '<option value="' + i + '">' + esc(x.nome) + "</option>").join("");
-    const pedida = (new URLSearchParams(location.search).get("prova") || "").toLowerCase();
-    const ini = provas.findIndex(x => x.nome.toLowerCase() === pedida);
-    sel.value = String(ini >= 0 ? ini : 0);
-    const mostra = () => {
-      const n = Math.floor((provas[+sel.value].ms - Date.now()) / (7 * 864e5));
-      $("#tempo-sem").textContent = n;
-      $("#tempo-uni").textContent = n === 1 ? "semana" : "semanas";
+    const pedida = norm(new URLSearchParams(location.search).get("prova"));
+    let sel = Math.max(0, provas.findIndex(x => norm(x.nome) === pedida)), nAtual = 0;
+    $("#tp-provas").innerHTML = provas.map((x, i) =>
+      '<button type="button" role="radio" aria-checked="' + (i === sel) + '" data-i="' + i + '"><b>' + esc(x.nome) + "</b><small>" +
+      fmtProva(x.ms, { day: "2-digit" }) + "/" + fmtProva(x.ms, { month: "short" }) + "</small></button>").join("");
+    const conta = (el, de, para) => {
+      if (reduced || de === para) { el.textContent = para; return; }
+      const t0 = performance.now();
+      (function tk(t) { const k = Math.min(1, (t - t0) / 550), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(de + (para - de) * e); if (k < 1) requestAnimationFrame(tk); })(t0);
     };
-    sel.addEventListener("change", mostra);
-    mostra();
+    const mostra = () => {
+      const x = provas[sel];
+      const n = Math.max(0, Math.floor((x.ms - Date.now()) / SEM));
+      $$("#tp-provas button").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.i === sel)));
+      conta($("#tempo-sem"), nAtual, n); nAtual = n;
+      $("#tempo-uni").textContent = n === 1 ? "semana" : "semanas";
+      $("#tp-nome").textContent = x.nome;
+      $("#tp-data").textContent = fmtProva(x.ms, { day: "2-digit", month: "long", year: "numeric" });
+      const w = $("#tp-weeks");
+      w.innerHTML = Array.from({ length: n }, (_, i) => '<i style="--i:' + i + '"></i>').join("");
+      w.classList.remove("on"); void w.offsetWidth; w.classList.add("on");
+    };
+    $("#tp-provas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { sel = +b.dataset.i; mostra(); } });
     $("#tempo").hidden = false;
+    if ("IntersectionObserver" in window && !reduced) {
+      $("#tempo-sem").textContent = "0";
+      const to = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mostra(); to.disconnect(); } }), { threshold: .3 });
+      to.observe($(".tp"));
+    } else mostra();
   }
 
   /* ---------- cartão aula (seletor de pacote) ---------- */
@@ -1215,12 +1417,6 @@ const PERGUNTAS = {
   showAula(0, false);
   window.addEventListener("resize", movePill);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-  if (aFull) {
-    $("#card-aula").classList.add("full");
-    $("#a-tag").hidden = false; $("#a-tag").textContent = "Vagas esgotadas";
-    $("#a-vagas").textContent = "Concurso militar, ENEM, olimpíada, escola ou faculdade · vagas esgotadas";
-    $("#a-btn").textContent = "Entrar na lista de espera";
-  } else $("#a-vagas").textContent = "Concurso militar, ENEM, olimpíada, escola ou faculdade · " + vagasTxt(A.vagas);
 
   /* ---------- depoimentos e faq ---------- */
   if (DEPOIMENTOS.length) {
