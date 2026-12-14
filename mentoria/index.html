@@ -219,6 +219,15 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .ap-anos{margin-top:6px;font:600 11.5px/1.3 var(--sans);letter-spacing:.08em;color:var(--gold-2);font-variant-numeric:tabular-nums}
 .ap-dest{margin-top:4px;font:italic 500 13.5px/1.4 var(--serif);color:var(--paper)}
 .ap-x{font:600 30px/1 var(--serif);color:var(--gold);letter-spacing:-.02em;text-align:right;min-width:2ch}
+.ap-ruler{display:none}
+.aprov-sec.pre .ap .crest,.aprov-sec.pre .ap .shield,.aprov-sec.pre .ap-main .crest,.aprov-sec.pre .ap-main .shield{filter:grayscale(1) sepia(.45) brightness(.8);opacity:.32;transition:filter .8s var(--ease),opacity .8s var(--ease),transform .8s var(--ease)}
+.aprov-sec.pre .ap>div,.aprov-sec.pre .ap-x,.aprov-sec.pre .ap-main>div{opacity:.38;transition:opacity .8s var(--ease)}
+.aprov-sec.pre .on .crest,.aprov-sec.pre .on .shield{filter:none;opacity:1}
+.aprov-sec.pre .on>div,.aprov-sec.pre .on .ap-x{opacity:1}
+.ap-anos span{transition:color .4s}
+.aprov-sec.pre .ap-anos span{color:var(--muted)}
+.aprov-sec.pre .ap-anos span.ok{color:var(--gold-2)}
+.aprov-sec.pre .ap-anos span.cur{color:var(--paper)}
 .ap-x small{display:block;margin-top:4px;font:600 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- trajetória ---------- */
@@ -531,6 +540,34 @@ textarea.inp{min-height:118px;resize:vertical}
   .ap-x small{margin:0}
   .ap.main{background:var(--navy-2);box-shadow:inset 0 0 0 1px rgba(212,168,75,.55)}
   .ap.main .ap-lbl{margin-bottom:-14px;margin-top:20px;font-size:9.5px}
+  .ap .crest,.ap .shield{transition:transform .5s var(--ease),filter .8s var(--ease),opacity .8s var(--ease)}
+  .ap.on:hover .crest,.ap.on:hover .shield{transform:translateY(-6px)}
+  .aprov-sec.seq{padding:0}
+  .aprov-sec.seq>.wrap{position:sticky;top:var(--ap-top,90px);height:calc(100vh - var(--ap-top,90px));display:flex;flex-direction:column;justify-content:center}
+  .aprov-sec.seq .h2{max-width:none;font-size:clamp(34px,3.4vw,48px)}
+  .aprov-sec.seq .hand{display:none}
+  .aprov-sec.seq .ap-ruler{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:end;margin-top:26px}
+  .apr-track{position:relative;padding-top:26px}
+  .apr-track ol{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between}
+  .apr-track li{position:relative;font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--muted);transition:color .4s;transform:translateX(-50%)}
+  .apr-track li:first-child{transform:none}.apr-track li:last-child{transform:none}
+  .apr-track li::before{content:"";position:absolute;left:50%;top:-26px;width:7px;height:7px;margin:-3px 0 0 -3.5px;background:var(--navy);border:1px solid var(--muted);transform:rotate(45deg);transition:background .4s,border-color .4s}
+  .apr-track li:first-child::before{left:0;margin-left:0}.apr-track li:last-child::before{left:auto;right:0;margin-left:0}
+  .apr-track li.ok{color:var(--paper)}.apr-track li.ok::before{background:var(--gold);border-color:var(--gold)}
+  .apr-track li.cur{color:var(--gold)}
+  .apr-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+  .apr-line i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--ease)}
+  .apr-cap{min-height:3.1em;font:italic 500 17px/1.45 var(--serif);color:var(--paper)}
+  .apr-cap b{display:block;margin-bottom:4px;font:600 10.5px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .aprov-sec.seq .ap-list{margin-top:30px}
+  .aprov-sec.seq .ap{padding:24px 18px 20px}
+  .aprov-sec.seq .ap .crest,.aprov-sec.seq .ap .shield{height:var(--crest-h,104px)}
+  .aprov-sec.seq .ap h3{margin-top:16px;font-size:23px}
+  .aprov-sec.seq .ap-x{margin-top:14px;padding-top:12px}
+  .aprov-sec.seq .ap.main .ap-lbl{opacity:0;transition:opacity .6s}
+  .aprov-sec.seq .ap.main.fim .ap-lbl{opacity:1}
+  .aprov-sec.seq .ap.main{box-shadow:inset 0 0 0 1px var(--line);background:transparent;transition:background .8s,box-shadow .8s}
+  .aprov-sec.seq .ap.main.fim{box-shadow:inset 0 0 0 1px rgba(212,168,75,.55);background:var(--navy-2)}
   .ap.main h3{color:var(--gold)}
   .tp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head tp" "foot tp";column-gap:80px;row-gap:28px;align-items:end}
   .tp-foot{align-self:start}
@@ -711,6 +748,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <p class="eyebrow rv"><b>02</b> Aprovações</p>
     <h2 class="h2 rv" id="aprov-titulo">17 aprovações em 8 concursos militares</h2>
     <span class="hand rv" style="--d:.15s" aria-hidden="true">a lista inteira</span>
+    <div class="ap-ruler" id="ap-ruler" aria-hidden="true"></div>
     <div id="ap-main"></div>
     <ul class="ap-list" id="aprov-grid"></ul>
   </div>
@@ -1191,7 +1229,7 @@ const PERGUNTAS = {
       '<text x="50" y="' + (62 + (26 - fs) * .3).toFixed(1) + '" text-anchor="middle" font-family="Lora,Georgia,serif" font-weight="700" font-size="' + fs + '" fill="#E8C77A">' + esc(sg) + "</text></svg>";
   };
   const crestHTML = a => a.brasao ? '<img class="crest" src="' + esc(a.brasao) + '" alt="Brasão: ' + esc(a.concurso) + '" loading="lazy">' : escudo(a);
-  const anosTxt = a => a.anos.slice().sort().join(" · ");
+  const anosTxt = a => a.anos.slice().sort().map(y => '<span data-y="' + y + '">' + y + "</span>").join(" · ");
   $("#aprov-titulo").innerHTML = totalAprov + " aprovações em <em>" + totalConc + " concursos militares</em>";
   const princ = APS.filter(a => a.principal), resto = APS.filter(a => !a.principal);
   $("#ap-main").innerHTML = princ.map(a =>
@@ -1209,6 +1247,92 @@ const PERGUNTAS = {
     '<p class="ap-anos">' + anosTxt(a) + "</p>" +
     (a.destaque ? '<p class="ap-dest">' + esc(a.destaque) + "</p>" : "") + "</div>" +
     '<p class="ap-x">' + a.anos.length + "×<small>" + (a.anos.length === 1 ? "aprovação" : "aprovações") + "</small></p></li>").join("");
+  /* sequência por ano: os brasões ganham cor conforme as aprovações vão acontecendo */
+  (function () {
+    const sec = $("#aprovacoes"), ANOS = [2019, 2020, 2021, 2022, 2023];
+    const itens = $$("#aprovacoes [data-c]"), dados = el => CONFIG.APROVACOES.find(x => x.concurso === el.dataset.c);
+    const titAno = {}; TRAJETORIA.forEach(t => { titAno[t.ano] = t.titulo; });
+    $("#ap-ruler").innerHTML = '<div class="apr-track"><div class="apr-line"><i></i></div><ol>' +
+      ANOS.map(y => '<li data-y="' + y + '">' + y + "</li>").join("") + '</ol></div><p class="apr-cap" id="apr-cap"></p>';
+    const titulo = (n, c) => { $("#aprov-titulo").innerHTML = n + (n === 1 ? " aprovação" : " aprovações") + " em <em>" + c + (c === 1 ? " concurso militar" : " concursos militares") + "</em>"; };
+    const plural = n => n === 1 ? "aprovação" : "aprovações";
+    const marcaCasa = (el, ate, cur) => {
+      const a = dados(el), n = a.anos.filter(v => v <= ate).length;
+      el.classList.toggle("on", n > 0);
+      const x = el.querySelector(".ap-x");
+      if (x) { const m = n || a.anos.length; x.firstChild.nodeValue = m + "×"; x.querySelector("small").textContent = plural(m); }
+      $$(".ap-anos span", el).forEach(sp => { const y = +sp.dataset.y; sp.classList.toggle("ok", y <= ate); sp.classList.toggle("cur", y === cur); });
+      return n;
+    };
+    let modo = "", estado = -1, io = null;
+    const pinta = k => {
+      if (k === estado) return; estado = k;
+      const ano = ANOS[Math.min(k, 4)];
+      let tot = 0, conc = 0, novos = 0;
+      CONFIG.APROVACOES.forEach(a => { const n = a.anos.filter(v => v <= ano).length; tot += n; if (n) conc++; if (a.anos.indexOf(ano) >= 0) novos++; });
+      itens.forEach(el => marcaCasa(el, ano, k < 5 ? ano : 0));
+      itens.forEach(el => el.classList.toggle("fim", k === 5 && el.classList.contains("main")));
+      titulo(tot, conc);
+      $$(".apr-track li").forEach((li, i) => { li.classList.toggle("ok", i <= Math.min(k, 4)); li.classList.toggle("cur", i === k); });
+      $(".apr-line i").style.transform = "scaleX(" + Math.min(k, 4) / 4 + ")";
+      $("#apr-cap").innerHTML = k < 5 ? "<b>" + ano + " · +" + novos + " " + plural(novos) + "</b>" + esc(titAno[ano] || "")
+        : "<b>2023 · o fim da espera</b>Quatro anos depois, o IME.";
+    };
+    const topo = () => { const n = $("#nav"); return n ? Math.round(n.getBoundingClientRect().bottom) : 80; };
+    let ultT = -1;
+    const rolar = () => {
+      if (modo !== "seq") return;
+      const t = topo();
+      if (t !== ultT) { ultT = t; sec.style.setProperty("--ap-top", t + "px"); ajusta(); }
+      const r = sec.getBoundingClientRect(), vis = innerHeight - t;
+      const p = clamp((t - r.top) / Math.max(1, sec.offsetHeight - vis), 0, 1);
+      pinta(Math.min(5, Math.floor(p * 6)));
+    };
+    // brasões do maior tamanho que ainda deixa o quadro inteiro na tela
+    const ajusta = () => {
+      if (modo !== "seq") return;
+      const t = topo(), w = $(".wrap", sec);
+      const cabe = () => $(".ap-list", sec).getBoundingClientRect().bottom - w.firstElementChild.getBoundingClientRect().top <= innerHeight - t - 48;
+      let ch = 124; sec.style.setProperty("--crest-h", ch + "px");
+      while (!cabe() && ch > 50) { ch -= 4; sec.style.setProperty("--crest-h", ch + "px"); }
+    };
+    const configura = () => {
+      const quer = reduced ? "" : (matchMedia("(min-width:960px)").matches && innerHeight >= 700 ? "seq" : "lista");
+      if (quer === modo) { if (modo === "seq") { sec.style.setProperty("--ap-top", topo() + "px"); ajusta(); rolar(); } return; }
+      modo = quer; estado = -1;
+      if (io) { io.disconnect(); io = null; }
+      sec.classList.toggle("seq", modo === "seq");
+      sec.classList.toggle("pre", !!modo);
+      sec.style.height = "";
+      if (modo === "seq") {
+        const t = topo();
+        sec.style.setProperty("--ap-top", t + "px");
+        sec.style.height = Math.round((innerHeight - t) + innerHeight * 2.6) + "px";
+        ajusta();
+        rolar();
+      } else if (modo === "lista") {
+        // celular: cada brasão ganha cor quando chega na tela; o título vai somando
+        itens.forEach(el => marcaCasa(el, 0, 0));
+        titulo(totalAprov, totalConc);
+        io = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          io.unobserve(el);
+          setTimeout(() => marcaCasa(el, 9999, 0), 150);
+        }), { rootMargin: "0px 0px -35% 0px" });
+        itens.forEach(el => io.observe(el));
+      } else {
+        itens.forEach(el => marcaCasa(el, 9999, 0));
+        titulo(totalAprov, totalConc);
+      }
+    };
+    configura();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+    window.addEventListener("load", ajusta);
+    window.addEventListener("scroll", rolar, { passive: true });
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(configura, 150); });
+  })();
+
   $$("#aprovacoes img.crest").forEach(img => img.addEventListener("error", () => {
     const a = CONFIG.APROVACOES.find(x => x.concurso === img.closest("[data-c]").dataset.c);
     img.outerHTML = escudo(a);
