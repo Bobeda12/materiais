@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Mentoria e aula particular para concursos militares · Bobeda">
-<meta property="og:description" content="11 aprovações em concursos militares. Mentoria individual e aula de matemática, com vagas limitadas.">
+<meta property="og:description" content="Mentoria individual pra concursos militares com o Bobeda, aluno do IME com 17 aprovações em 8 concursos militares. Só 2 vagas.">
 <meta property="og:image" content="https://bobeda12.github.io/materiais/mentoria/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -169,6 +169,22 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .track li{display:flex;align-items:center;gap:28px;padding-right:28px;font:500 italic 22px/1 var(--serif);color:rgba(246,244,239,.86);white-space:nowrap}
 .track li::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 @keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- aprovações ---------- */
+.aprov-sec .h2{max-width:16ch}
+.hand{display:inline-block;margin-top:10px;font:700 28px/1 var(--hand);color:var(--gold);transform:rotate(-3deg)}
+.aprov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.ap{position:relative;min-width:0;padding:16px 14px 14px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--navy-2)}
+.ap.main{grid-column:1/-1;border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,168,75,.25),0 24px 50px -28px rgba(0,0,0,.6);padding:20px 18px 18px}
+.ap-lbl{margin-bottom:8px;font:600 10px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ap h3{font:600 19px/1.15 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
+.ap.main h3{font-size:34px}
+.ap-x{flex:none;font:700 24px/1 var(--serif);color:var(--gold)}
+.ap-anos{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:12px 0 0;padding:0}
+.ap-anos li{padding:3px 7px;border:1px solid var(--line);border-radius:2px;font:600 11px/1.2 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.ap.main .ap-anos li{border-color:rgba(212,168,75,.5);color:var(--gold-2)}
+.ap-dest{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font:600 12px/1.35 var(--sans);color:var(--gold-2)}
 
 /* ---------- trajetória ---------- */
 .traj{display:grid;gap:40px}
@@ -458,6 +474,12 @@ textarea.inp{min-height:118px;resize:vertical}
   .cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2s var(--ease) infinite}
   @keyframes cue{to{top:100%}}
   .stat-num{font-size:54px}
+  .aprov-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+  .ap{padding:22px 20px 18px}
+  .ap h3{font-size:23px}
+  .ap.main{grid-column:auto;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px 26px}
+  .ap.main h3{font-size:56px}
+  .ap-x{font-size:30px}
   .track li{font-size:30px;gap:40px;padding-right:40px}
   /* trajetória com ano fixo */
   .traj{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:90px;align-items:start}
@@ -536,6 +558,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <a class="brand" href="#topo" aria-label="Bobeda, voltar ao topo">Bob<span>e</span>da</a>
     <nav class="links" aria-label="Seções">
       <a href="#historia">Trajetória</a>
+      <a href="#aprovacoes">Aprovações</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
@@ -582,7 +605,6 @@ textarea.inp{min-height:118px;resize:vertical}
       <div class="rv" style="--d:.24s"><div class="stat-num">1:1</div><div class="stat-lbl">acompanhamento individual</div></div>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 </section>
 
 <!-- ============ 01 TRAJETÓRIA ============ -->
@@ -601,6 +623,16 @@ textarea.inp{min-height:118px;resize:vertical}
   </div>
 </section>
 
+<!-- ============ APROVAÇÕES ============ -->
+<section class="sec navy pad aprov-sec" id="aprovacoes">
+  <div class="wrap">
+    <p class="eyebrow rv"><b>02</b> Aprovações</p>
+    <h2 class="h2 rv" id="aprov-titulo">17 aprovações em 8 concursos militares</h2>
+    <span class="hand rv" style="--d:.15s" aria-hidden="true">a lista inteira</span>
+    <div class="aprov-grid" id="aprov-grid"></div>
+  </div>
+</section>
+
 <!-- ============ CITAÇÃO ============ -->
 <section class="quote-band" aria-label="Frase">
   <div class="quote-bg" id="quote-bg" data-speed="0.18"></div>
@@ -615,7 +647,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <!-- ============ 02 PARA QUEM É ============ -->
 <section class="sec navy pad" id="para-quem">
   <div class="wrap">
-    <p class="eyebrow rv"><b>02</b> Para quem é</p>
+    <p class="eyebrow rv"><b>03</b> Para quem é</p>
     <h2 class="h2 split rv">É pra você <em>se…</em></h2>
     <div class="fit">
       <ul class="marks">
@@ -636,7 +668,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec navy pad" id="ofertas" style="border-top:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(212,168,75,.07),transparent 60%),var(--navy)">
   <div class="wrap">
     <div class="offers-head">
-      <p class="eyebrow rv"><b>03</b> Ofertas</p>
+      <p class="eyebrow rv"><b>04</b> Ofertas</p>
       <h2 class="h2 split rv">Duas formas de <em>trabalhar comigo</em></h2>
     </div>
 
@@ -690,7 +722,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <!-- ============ 04 COMO FUNCIONA ============ -->
 <section class="sec paper pad" id="como-funciona">
   <div class="wrap">
-    <p class="eyebrow rv"><b>04</b> Como funciona</p>
+    <p class="eyebrow rv"><b>05</b> Como funciona</p>
     <h2 class="h2 split rv">Três passos até a <em>primeira conversa</em></h2>
     <ol class="steps rv" id="steps">
       <span class="steps-line" aria-hidden="true"><i></i></span>
@@ -714,7 +746,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec paper pad" id="perguntas" style="border-top:1px solid var(--ink-line)">
   <div class="wrap faq-grid">
     <div class="faq-side">
-      <p class="eyebrow rv"><b>05</b> Perguntas frequentes</p>
+      <p class="eyebrow rv"><b>06</b> Perguntas frequentes</p>
       <h2 class="h2 split rv">Antes de você <em>perguntar</em></h2>
       <p class="rv" style="--d:.15s">Ficou alguma dúvida? Escreve no campo de dificuldade do formulário que eu respondo junto.</p>
     </div>
@@ -726,7 +758,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec navy pad" id="vaga" style="background:radial-gradient(70% 60% at 85% 50%,rgba(212,168,75,.08),transparent 60%),var(--navy)">
   <div class="wrap form-grid">
     <div class="form-side">
-      <p class="eyebrow rv"><b>06</b> Vaga</p>
+      <p class="eyebrow rv"><b>07</b> Vaga</p>
       <h2 class="h2 split rv">Garanta sua <em>vaga</em></h2>
       <p class="lead rv" style="--d:.15s">Respondo em até 24h no WhatsApp.</p>
       <ul class="promises">
@@ -1037,9 +1069,17 @@ const PERGUNTAS = {
   $$(".tl-photos img").forEach(img => img.addEventListener("error", () => img.closest("figure").remove(), { once: true }));
   $("#yl").textContent = TRAJETORIA[0].titulo;
 
-  /* ---------- letreiro ---------- */
-  const lista = "<ul>" + APS.map(a => "<li>" + esc(a.concurso) + "</li>").join("") + "</ul>";
-  $("#track").innerHTML = lista + lista + lista + lista;
+  /* ---------- aprovações (cartões) ---------- */
+  $("#aprov-titulo").textContent = totalAprov + " aprovações em " + totalConc + " concursos militares";
+  $("#aprov-grid").innerHTML = APS.map((a, i) => {
+    const anos = a.anos.slice().sort();
+    return '<article class="ap rv' + (a.principal ? " main" : "") + '" style="--d:' + (i * 0.05).toFixed(2) + 's">' +
+      '<div class="ap-top"><h3>' + esc(a.concurso) + "</h3>" +
+      (anos.length > 1 ? '<span class="ap-x" aria-label="' + anos.length + ' aprovações">' + anos.length + "x</span>" : "") + "</div>" +
+      '<ul class="ap-anos" aria-label="Anos">' + anos.map(y => "<li>" + y + "</li>").join("") + "</ul>" +
+      (a.destaque ? '<p class="ap-dest">' + esc(a.destaque) + "</p>" : "") +
+      "</article>";
+  }).join("");
 
   /* ---------- vagas ---------- */
   const parts = [mFull ? "mentoria esgotada" : M.vagas + " de mentoria", aFull ? "aula particular esgotada" : A.vagas + " de aula particular"];
