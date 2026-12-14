@@ -198,6 +198,43 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .tp-q{margin-top:18px;padding-left:16px;border-left:2px solid var(--gold);font-size:15px;line-height:1.55;color:var(--ink)}
 .tempo-obs{margin-top:16px;font-size:12px;line-height:1.45;color:var(--ink-muted)}
 
+/* ---------- aprovações: arco 3D ---------- */
+.aprov-sec{overflow:hidden}
+.arco{position:relative;margin-top:34px;height:var(--arco-h,300px);perspective:var(--arco-p,760px);perspective-origin:50% 45%;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.arco.arrasta{cursor:grabbing}
+.arco-palco{position:absolute;inset:0;transform-style:preserve-3d}
+.arco-luz{position:absolute;left:50%;top:50%;width:min(620px,120vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(212,168,75,.20),rgba(212,168,75,.06) 55%,transparent);pointer-events:none}
+.arc-c{position:absolute;left:50%;top:50%;width:var(--cw,160px);height:var(--ch,220px);margin:calc(var(--ch,220px) / -2) 0 0 calc(var(--cw,160px) / -2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 14px;border:1px solid var(--line);border-radius:10px;background:var(--navy-2);color:var(--paper);cursor:pointer;backface-visibility:hidden;will-change:transform,opacity;font:inherit;transition:border-color .5s,box-shadow .5s}
+.arc-c .cr{display:flex;align-items:center;justify-content:center;width:100%;height:62%}
+.arc-c .cr img,.arc-c .cr svg{display:block;max-width:86%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:filter .5s}
+.arc-c .nm{font:600 18px/1.15 var(--serif);text-align:center}
+.arc-c .qt{font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.arc-c.ativo{border-color:rgba(212,168,75,.65);box-shadow:0 30px 70px -24px rgba(0,0,0,.7),0 0 0 1px rgba(212,168,75,.25)}
+.arc-c.ativo .qt{color:var(--gold)}
+.arco-info{text-align:center}
+.arco-det{min-height:150px;margin-top:6px}
+.arco-det .lbl{font:600 10.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.arco-det h3{margin-top:8px;font:600 34px/1.1 var(--serif);letter-spacing:-.01em}
+.arco-det .full{margin-top:6px;font-size:14px;color:var(--muted)}
+.arco-det .anos{margin-top:12px;font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--gold-2)}
+.arco-det .dest{margin-top:8px;font:italic 500 15px/1.4 var(--serif);color:var(--paper)}
+.arco-det>div{animation:detIn .5s var(--ease)}
+@keyframes detIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.arco-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:20px}
+.arco-bt{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--paper);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.arco-bt:hover{border-color:var(--gold);color:var(--gold)}
+.arco-bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.arco-n{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--muted);font-variant-numeric:tabular-nums}
+.arco-n b{color:var(--gold);font-weight:600}
+.arco-n i{position:relative;width:64px;height:1px;background:var(--line);overflow:hidden}
+.arco-n i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
+@media (min-width:700px){
+  .arco{--arco-h:420px;--arco-p:1100px;--cw:228px;--ch:312px;margin-top:48px}
+  .arc-c{gap:20px;padding:26px 18px}
+  .arc-c .nm{font-size:24px}
+  .arco-det h3{font-size:44px}
+  .arco-det .full{font-size:15px}
+}
 /* ---------- aprovações ---------- */
 .aprov-sec{background:var(--navy);color:var(--paper)}
 .aprov-sec::before{background-image:var(--noise-light);opacity:.05}
@@ -219,15 +256,6 @@ body.has-strip .hero{padding-top:var(--strip-h,32px)}
 .ap-anos{margin-top:6px;font:600 11.5px/1.3 var(--sans);letter-spacing:.08em;color:var(--gold-2);font-variant-numeric:tabular-nums}
 .ap-dest{margin-top:4px;font:italic 500 13.5px/1.4 var(--serif);color:var(--paper)}
 .ap-x{font:600 30px/1 var(--serif);color:var(--gold);letter-spacing:-.02em;text-align:right;min-width:2ch}
-.ap-ruler{display:none}
-.aprov-sec.pre .ap .crest,.aprov-sec.pre .ap .shield,.aprov-sec.pre .ap-main .crest,.aprov-sec.pre .ap-main .shield{filter:grayscale(1) sepia(.45) brightness(.8);opacity:.32;transition:filter .8s var(--ease),opacity .8s var(--ease),transform .8s var(--ease)}
-.aprov-sec.pre .ap>div,.aprov-sec.pre .ap-x,.aprov-sec.pre .ap-main>div{opacity:.38;transition:opacity .8s var(--ease)}
-.aprov-sec.pre .on .crest,.aprov-sec.pre .on .shield{filter:none;opacity:1}
-.aprov-sec.pre .on>div,.aprov-sec.pre .on .ap-x{opacity:1}
-.ap-anos span{transition:color .4s}
-.aprov-sec.pre .ap-anos span{color:var(--muted)}
-.aprov-sec.pre .ap-anos span.ok{color:var(--gold-2)}
-.aprov-sec.pre .ap-anos span.cur{color:var(--paper)}
 .ap-x small{display:block;margin-top:4px;font:600 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- trajetória ---------- */
@@ -540,34 +568,6 @@ textarea.inp{min-height:118px;resize:vertical}
   .ap-x small{margin:0}
   .ap.main{background:var(--navy-2);box-shadow:inset 0 0 0 1px rgba(212,168,75,.55)}
   .ap.main .ap-lbl{margin-bottom:-14px;margin-top:20px;font-size:9.5px}
-  .ap .crest,.ap .shield{transition:transform .5s var(--ease),filter .8s var(--ease),opacity .8s var(--ease)}
-  .ap.on:hover .crest,.ap.on:hover .shield{transform:translateY(-6px)}
-  .aprov-sec.seq{padding:0}
-  .aprov-sec.seq>.wrap{position:sticky;top:var(--ap-top,90px);height:calc(100vh - var(--ap-top,90px));display:flex;flex-direction:column;justify-content:center}
-  .aprov-sec.seq .h2{max-width:none;font-size:clamp(34px,3.4vw,48px)}
-  .aprov-sec.seq .hand{display:none}
-  .aprov-sec.seq .ap-ruler{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:end;margin-top:26px}
-  .apr-track{position:relative;padding-top:26px}
-  .apr-track ol{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between}
-  .apr-track li{position:relative;font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--muted);transition:color .4s;transform:translateX(-50%)}
-  .apr-track li:first-child{transform:none}.apr-track li:last-child{transform:none}
-  .apr-track li::before{content:"";position:absolute;left:50%;top:-26px;width:7px;height:7px;margin:-3px 0 0 -3.5px;background:var(--navy);border:1px solid var(--muted);transform:rotate(45deg);transition:background .4s,border-color .4s}
-  .apr-track li:first-child::before{left:0;margin-left:0}.apr-track li:last-child::before{left:auto;right:0;margin-left:0}
-  .apr-track li.ok{color:var(--paper)}.apr-track li.ok::before{background:var(--gold);border-color:var(--gold)}
-  .apr-track li.cur{color:var(--gold)}
-  .apr-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
-  .apr-line i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--ease)}
-  .apr-cap{min-height:3.1em;font:italic 500 17px/1.45 var(--serif);color:var(--paper)}
-  .apr-cap b{display:block;margin-bottom:4px;font:600 10.5px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-  .aprov-sec.seq .ap-list{margin-top:30px}
-  .aprov-sec.seq .ap{padding:24px 18px 20px}
-  .aprov-sec.seq .ap .crest,.aprov-sec.seq .ap .shield{height:var(--crest-h,104px)}
-  .aprov-sec.seq .ap h3{margin-top:16px;font-size:23px}
-  .aprov-sec.seq .ap-x{margin-top:14px;padding-top:12px}
-  .aprov-sec.seq .ap.main .ap-lbl{opacity:0;transition:opacity .6s}
-  .aprov-sec.seq .ap.main.fim .ap-lbl{opacity:1}
-  .aprov-sec.seq .ap.main{box-shadow:inset 0 0 0 1px var(--line);background:transparent;transition:background .8s,box-shadow .8s}
-  .aprov-sec.seq .ap.main.fim{box-shadow:inset 0 0 0 1px rgba(212,168,75,.55);background:var(--navy-2)}
   .ap.main h3{color:var(--gold)}
   .tp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head tp" "foot tp";column-gap:80px;row-gap:28px;align-items:end}
   .tp-foot{align-self:start}
@@ -744,13 +744,21 @@ textarea.inp{min-height:118px;resize:vertical}
 
 <!-- ============ APROVAÇÕES ============ -->
 <section class="sec pad aprov-sec" id="aprovacoes">
-  <div class="wrap">
+  <div class="wrap offers-head">
     <p class="eyebrow rv"><b>02</b> Aprovações</p>
     <h2 class="h2 rv" id="aprov-titulo">17 aprovações em 8 concursos militares</h2>
-    <span class="hand rv" style="--d:.15s" aria-hidden="true">a lista inteira</span>
-    <div class="ap-ruler" id="ap-ruler" aria-hidden="true"></div>
-    <div id="ap-main"></div>
-    <ul class="ap-list" id="aprov-grid"></ul>
+  </div>
+  <div class="arco rv" id="arco" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Escolas em que fui aprovado. Use as setas para trocar.">
+    <div class="arco-luz" aria-hidden="true"></div>
+    <div class="arco-palco" id="arco-palco"></div>
+  </div>
+  <div class="wrap arco-info">
+    <div class="arco-det" id="arco-det" aria-live="polite"></div>
+    <div class="arco-ctl">
+      <button type="button" class="arco-bt" id="arco-ant" aria-label="Escola anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="arco-n"><b id="arco-i">01</b><i></i><span id="arco-tot">08</span></span>
+      <button type="button" class="arco-bt" id="arco-prox" aria-label="Próxima escola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -1229,114 +1237,101 @@ const PERGUNTAS = {
       '<text x="50" y="' + (62 + (26 - fs) * .3).toFixed(1) + '" text-anchor="middle" font-family="Lora,Georgia,serif" font-weight="700" font-size="' + fs + '" fill="#E8C77A">' + esc(sg) + "</text></svg>";
   };
   const crestHTML = a => a.brasao ? '<img class="crest" src="' + esc(a.brasao) + '" alt="Brasão: ' + esc(a.concurso) + '" loading="lazy">' : escudo(a);
-  const anosTxt = a => a.anos.slice().sort().map(y => '<span data-y="' + y + '">' + y + "</span>").join(" · ");
+  const anosTxt = a => a.anos.slice().sort().join(" · ");
   $("#aprov-titulo").innerHTML = totalAprov + " aprovações em <em>" + totalConc + " concursos militares</em>";
-  const princ = APS.filter(a => a.principal), resto = APS.filter(a => !a.principal);
-  $("#ap-main").innerHTML = princ.map(a =>
-    '<article class="ap-main rv" data-c="' + esc(a.concurso) + '">' + crestHTML(a) + "<div>" +
-    '<p class="ap-lbl">A aprovação que eu buscava desde 2020</p>' +
-    "<h3>" + esc(a.concurso) + "</h3>" +
-    '<p class="ap-full">' + esc(NOME_LONGO[a.concurso] || "") + "</p>" +
-    '<p class="ap-anos">' + anosTxt(a) + "</p>" +
-    (a.destaque ? '<p class="ap-dest">' + esc(a.destaque) + "</p>" : "") +
-    "</div></article>").join("");
-  $("#aprov-grid").innerHTML = princ.concat(resto).map((a, i) =>
-    '<li class="ap rv' + (a.principal ? " main" : "") + '" style="--d:' + (i % 4 * 0.06).toFixed(2) + 's" data-c="' + esc(a.concurso) + '">' + crestHTML(a) +
-    '<div>' + (a.principal ? '<p class="ap-lbl">A aprovação que eu buscava</p>' : "") + '<h3>' + esc(a.concurso) + "</h3>" +
-    '<p class="ap-full">' + esc(NOME_LONGO[a.concurso] || "") + "</p>" +
-    '<p class="ap-anos">' + anosTxt(a) + "</p>" +
-    (a.destaque ? '<p class="ap-dest">' + esc(a.destaque) + "</p>" : "") + "</div>" +
-    '<p class="ap-x">' + a.anos.length + "×<small>" + (a.anos.length === 1 ? "aprovação" : "aprovações") + "</small></p></li>").join("");
-  /* sequência por ano: os brasões ganham cor conforme as aprovações vão acontecendo */
+  /* arco 3D: as escolas giram num arco; a da frente fica colorida e iluminada */
   (function () {
-    const sec = $("#aprovacoes"), ANOS = [2019, 2020, 2021, 2022, 2023];
-    const itens = $$("#aprovacoes [data-c]"), dados = el => CONFIG.APROVACOES.find(x => x.concurso === el.dataset.c);
-    const titAno = {}; TRAJETORIA.forEach(t => { titAno[t.ano] = t.titulo; });
-    $("#ap-ruler").innerHTML = '<div class="apr-track"><div class="apr-line"><i></i></div><ol>' +
-      ANOS.map(y => '<li data-y="' + y + '">' + y + "</li>").join("") + '</ol></div><p class="apr-cap" id="apr-cap"></p>';
-    const titulo = (n, c) => { $("#aprov-titulo").innerHTML = n + (n === 1 ? " aprovação" : " aprovações") + " em <em>" + c + (c === 1 ? " concurso militar" : " concursos militares") + "</em>"; };
+    const LISTA = APS.filter(a => a.principal).concat(APS.filter(a => !a.principal)), N = LISTA.length;
+    const palco = $("#arco-palco"), arco = $("#arco");
     const plural = n => n === 1 ? "aprovação" : "aprovações";
-    const marcaCasa = (el, ate, cur) => {
-      const a = dados(el), n = a.anos.filter(v => v <= ate).length;
-      el.classList.toggle("on", n > 0);
-      const x = el.querySelector(".ap-x");
-      if (x) { const m = n || a.anos.length; x.firstChild.nodeValue = m + "×"; x.querySelector("small").textContent = plural(m); }
-      $$(".ap-anos span", el).forEach(sp => { const y = +sp.dataset.y; sp.classList.toggle("ok", y <= ate); sp.classList.toggle("cur", y === cur); });
-      return n;
-    };
-    let modo = "", estado = -1, io = null;
-    const pinta = k => {
-      if (k === estado) return; estado = k;
-      const ano = ANOS[Math.min(k, 4)];
-      let tot = 0, conc = 0, novos = 0;
-      CONFIG.APROVACOES.forEach(a => { const n = a.anos.filter(v => v <= ano).length; tot += n; if (n) conc++; if (a.anos.indexOf(ano) >= 0) novos++; });
-      itens.forEach(el => marcaCasa(el, ano, k < 5 ? ano : 0));
-      itens.forEach(el => el.classList.toggle("fim", k === 5 && el.classList.contains("main")));
-      titulo(tot, conc);
-      $$(".apr-track li").forEach((li, i) => { li.classList.toggle("ok", i <= Math.min(k, 4)); li.classList.toggle("cur", i === k); });
-      $(".apr-line i").style.transform = "scaleX(" + Math.min(k, 4) / 4 + ")";
-      $("#apr-cap").innerHTML = k < 5 ? "<b>" + ano + " · +" + novos + " " + plural(novos) + "</b>" + esc(titAno[ano] || "")
-        : "<b>2023 · o fim da espera</b>Quatro anos depois, o IME.";
-    };
-    const topo = () => { const n = $("#nav"); return n ? Math.round(n.getBoundingClientRect().bottom) : 80; };
-    let ultT = -1;
-    const rolar = () => {
-      if (modo !== "seq") return;
-      const t = topo();
-      if (t !== ultT) { ultT = t; sec.style.setProperty("--ap-top", t + "px"); ajusta(); }
-      const r = sec.getBoundingClientRect(), vis = innerHeight - t;
-      const p = clamp((t - r.top) / Math.max(1, sec.offsetHeight - vis), 0, 1);
-      pinta(Math.min(5, Math.floor(p * 6)));
-    };
-    // brasões do maior tamanho que ainda deixa o quadro inteiro na tela
-    const ajusta = () => {
-      if (modo !== "seq") return;
-      const t = topo(), w = $(".wrap", sec);
-      const cabe = () => $(".ap-list", sec).getBoundingClientRect().bottom - w.firstElementChild.getBoundingClientRect().top <= innerHeight - t - 48;
-      let ch = 124; sec.style.setProperty("--crest-h", ch + "px");
-      while (!cabe() && ch > 50) { ch -= 4; sec.style.setProperty("--crest-h", ch + "px"); }
-    };
-    const configura = () => {
-      const quer = reduced ? "" : (matchMedia("(min-width:960px)").matches && innerHeight >= 700 ? "seq" : "lista");
-      if (quer === modo) { if (modo === "seq") { sec.style.setProperty("--ap-top", topo() + "px"); ajusta(); rolar(); } return; }
-      modo = quer; estado = -1;
-      if (io) { io.disconnect(); io = null; }
-      sec.classList.toggle("seq", modo === "seq");
-      sec.classList.toggle("pre", !!modo);
-      sec.style.height = "";
-      if (modo === "seq") {
-        const t = topo();
-        sec.style.setProperty("--ap-top", t + "px");
-        sec.style.height = Math.round((innerHeight - t) + innerHeight * 2.6) + "px";
-        ajusta();
-        rolar();
-      } else if (modo === "lista") {
-        // celular: cada brasão ganha cor quando chega na tela; o título vai somando
-        itens.forEach(el => marcaCasa(el, 0, 0));
-        titulo(totalAprov, totalConc);
-        io = new IntersectionObserver(es => es.forEach(e => {
-          if (!e.isIntersecting) return;
-          const el = e.target;
-          io.unobserve(el);
-          setTimeout(() => marcaCasa(el, 9999, 0), 150);
-        }), { rootMargin: "0px 0px -35% 0px" });
-        itens.forEach(el => io.observe(el));
-      } else {
-        itens.forEach(el => marcaCasa(el, 9999, 0));
-        titulo(totalAprov, totalConc);
-      }
-    };
-    configura();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
-    window.addEventListener("load", ajusta);
-    window.addEventListener("scroll", rolar, { passive: true });
-    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(configura, 150); });
-  })();
+    palco.innerHTML = LISTA.map((a, i) =>
+      '<button type="button" class="arc-c" data-i="' + i + '" data-c="' + esc(a.concurso) + '" aria-label="' + esc(a.concurso) + '" tabindex="-1">' +
+      '<span class="cr">' + (a.brasao ? '<img src="' + esc(a.brasao) + '" alt="" draggable="false">' : escudo(a)) + "</span>" +
+      '<span class="nm">' + esc(a.concurso) + '</span><span class="qt">' + a.anos.length + "× " + plural(a.anos.length) + "</span></button>").join("");
+    const cards = $$(".arc-c", palco);
+    $$("img", palco).forEach(img => img.addEventListener("error", () => { img.outerHTML = escudo(LISTA[+img.closest(".arc-c").dataset.i]); }, { once: true }));
+    $("#arco-tot").textContent = String(N).padStart(2, "0");
 
-  $$("#aprovacoes img.crest").forEach(img => img.addEventListener("error", () => {
-    const a = CONFIG.APROVACOES.find(x => x.concurso === img.closest("[data-c]").dataset.c);
-    img.outerHTML = escudo(a);
-  }, { once: true }));
+    let pos = 0, alvo = 0, ativo = -1, raf = 0, R = 700, PASSO = 20, CW = 228;
+    const mede = () => {
+      const lg = innerWidth >= 700;
+      R = lg ? 720 : 400; PASSO = lg ? 19 : 25; CW = lg ? 228 : 160;
+    };
+    const mod = (v, n) => ((v % n) + n) % n;
+    const detalhe = i => {
+      const a = LISTA[i];
+      $("#arco-det").innerHTML = "<div>" + (a.principal ? '<p class="lbl">A aprovação que eu buscava</p>' : "") +
+        "<h3>" + esc(a.concurso) + '</h3><p class="full">' + esc(NOME_LONGO[a.concurso] || "") + "</p>" +
+        '<p class="anos">' + a.anos.slice().sort().join(" · ") + " · " + a.anos.length + " " + plural(a.anos.length) + "</p>" +
+        (a.destaque ? '<p class="dest">' + esc(a.destaque) + "</p>" : "") + "</div>";
+      $("#arco-i").textContent = String(i + 1).padStart(2, "0");
+    };
+    const desenha = () => {
+      cards.forEach((c, i) => {
+        let d = mod(i - pos + N / 2, N) - N / 2;
+        const ad = Math.abs(d), th = d * PASSO * Math.PI / 180;
+        const x = R * Math.sin(th), z = R * (1 - Math.cos(th)) * .55 - ad * 40;
+        c.style.transform = "translate3d(" + x.toFixed(1) + "px,0," + z.toFixed(1) + "px) rotateY(" + (-d * PASSO).toFixed(2) + "deg)";
+        c.style.opacity = clamp(1 - (ad - 3) / .9, 0, 1).toFixed(3);
+        c.style.zIndex = String(100 - Math.round(ad * 10));
+        c.style.visibility = ad > 3.95 ? "hidden" : "";
+        const im = c.querySelector(".cr > *");
+        if (im) im.style.filter = ad < .5 ? "none" : "grayscale(" + Math.min(1, ad * .9).toFixed(2) + ") brightness(" + (1 - Math.min(.45, ad * .14)).toFixed(2) + ")";
+      });
+      const k = mod(Math.round(pos), N);
+      if (k !== ativo) { ativo = k; cards.forEach((c, i) => c.classList.toggle("ativo", i === k)); detalhe(k); }
+    };
+    const anima = () => {
+      raf = 0;
+      const dif = alvo - pos;
+      pos = Math.abs(dif) < .001 ? alvo : pos + dif * (reduced ? 1 : .085);
+      desenha();
+      if (pos !== alvo) raf = requestAnimationFrame(anima);
+    };
+    const vai = v => { alvo = v; if (!raf) raf = requestAnimationFrame(anima); reinicia(); };
+
+    // passa sozinho, com o fio dourado marcando o tempo
+    const TEMPO = 3800; let t0 = performance.now(), parado = false, vis = false;
+    const reinicia = () => { t0 = performance.now(); };
+    const relogio = now => {
+      const p = parado || !vis ? 0 : clamp((now - t0) / TEMPO, 0, 1);
+      $(".arco-n i").style.setProperty("--prog", p.toFixed(3));
+      if (p >= 1) vai(Math.round(alvo) + 1);
+      requestAnimationFrame(relogio);
+    };
+    if (!reduced) requestAnimationFrame(relogio);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; reinicia(); }, { threshold: .3 }).observe(arco);
+    arco.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") parado = true; });
+    arco.addEventListener("pointerleave", () => { parado = false; reinicia(); });
+
+    $("#arco-ant").addEventListener("click", () => vai(Math.round(alvo) - 1));
+    $("#arco-prox").addEventListener("click", () => vai(Math.round(alvo) + 1));
+    arco.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); vai(Math.round(alvo) - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); vai(Math.round(alvo) + 1); }
+    });
+
+    // arrastar (mouse ou dedo) e tocar num cartão do lado
+    let x0 = 0, p0 = 0, moveu = false, preso = false;
+    arco.addEventListener("pointerdown", e => { preso = true; moveu = false; x0 = e.clientX; p0 = alvo; parado = true; });
+    window.addEventListener("pointermove", e => {
+      if (!preso) return;
+      const dx = e.clientX - x0;
+      if (!moveu && Math.abs(dx) > 6) { moveu = true; arco.classList.add("arrasta"); }
+      if (moveu) { alvo = p0 - dx / (CW * 1.15); pos = alvo; desenha(); }
+    });
+    window.addEventListener("pointerup", e => {
+      if (!preso) return; preso = false; arco.classList.remove("arrasta");
+      if (e.pointerType !== "mouse") parado = false;
+      if (moveu) { vai(Math.round(alvo)); return; }
+      const c = e.target.closest && e.target.closest(".arc-c");
+      if (c) { let d = mod(+c.dataset.i - alvo + N / 2, N) - N / 2; vai(Math.round(alvo + d)); }
+      else reinicia();
+    });
+
+    mede(); desenha();
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { mede(); desenha(); }, 120); });
+  })();
 
   /* ---------- vagas ---------- */
   $("#vagas-hero").textContent = mFull ? "Mentoria com vagas preenchidas · lista de espera aberta · aula particular com horários abertos"
