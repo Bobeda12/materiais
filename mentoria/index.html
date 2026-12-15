@@ -542,6 +542,71 @@ textarea.inp{min-height:118px;resize:vertical}
 .float.show{transform:none;pointer-events:auto}
 .float .btn{display:flex;width:100%;max-width:488px;margin:0 auto}
 
+
+/* ---------- a plataforma ---------- */
+.plat{border-top:1px solid var(--ink-line)}
+.plat-grid{display:grid;grid-template-areas:"head" "show" "leg" "abas" "reel" "fecho"}
+.plat-head{grid-area:head}
+.plat .h2{max-width:15ch}
+.plat .hand{margin-top:14px;color:#A27820;font-size:27px}
+.plat-txt{margin-top:18px;max-width:34em;font-size:16px;color:var(--ink-muted)}
+.plat-show{grid-area:show;position:relative;width:min(272px,74vw);margin:48px auto 0;perspective:1500px}
+.plat-show::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,31,61,.28),transparent);filter:blur(4px);z-index:-1}
+.fone{position:relative;padding:9px;border-radius:42px;background:var(--navy-3);transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(15,31,61,.6),0 50px 70px -36px rgba(15,31,61,.6),0 22px 34px -22px rgba(15,31,61,.45);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fone::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:54px;border-radius:0 3px 3px 0;background:var(--navy-2)}
+.tela{position:relative;aspect-ratio:375/812;border-radius:33px;overflow:hidden;background:var(--paper);transform:translateZ(0)}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;-webkit-user-drag:none}
+.tela img:first-child{opacity:1}
+.js .tela img{opacity:0;transform:translateX(16%);transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.js .tela img.on{opacity:1;transform:none;z-index:2}
+.js .tela img.sai{opacity:0;transform:translateX(-10%);z-index:1}
+.selo{position:absolute;top:30px;left:-16px;z-index:5;padding:7px 10px 6px;border-radius:3px;background:var(--gold);color:var(--navy-3);font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transform:translateZ(40px);box-shadow:0 10px 20px -10px rgba(15,31,61,.55);pointer-events:none}
+.plat-leg{grid-area:leg;display:none;min-height:3.1em;max-width:26em;margin:40px auto 0;text-align:center;font:500 15px/1.5 var(--sans);color:var(--ink)}
+.js .plat-leg{display:block}
+.plat-abas{grid-area:abas;list-style:none;margin:28px 0 0;padding:0}
+.plat-abas li{border-top:1px solid var(--ink-line)}
+.plat-abas li:last-child{border-bottom:1px solid var(--ink-line)}
+.plat-abas button{position:relative;display:block;width:100%;padding:14px 0;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.plat-abas b{display:block;font:600 15px/1.3 var(--sans)}
+.plat-abas span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.plat-abas i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
+.js .plat-abas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.js .plat-abas li{border:0!important}
+.js .plat-abas button{display:inline-flex;align-items:center;min-height:44px;width:auto;padding:10px 16px;border:1px solid var(--ink-line);border-radius:999px;overflow:hidden;transition:background .3s,color .3s,border-color .3s}
+.js .plat-abas b{font-size:13.5px}
+.js .plat-abas span{display:none}
+.js .plat-abas i{left:16px;right:16px;bottom:6px;height:1.5px}
+.js .plat-abas button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.plat-reel{grid-area:reel;justify-self:center;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:500 14px/1 var(--sans);color:var(--gold-ink);text-underline-offset:4px}
+.plat-fecho{grid-area:fecho;margin-top:40px;padding:4px 0 4px 18px;border-left:2px solid var(--gold);font:500 italic 19px/1.45 var(--serif);color:var(--ink);max-width:30em}
+@media (min-width:960px){
+  .plat-grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head show" "abas show" "reel show" "fecho show";grid-template-rows:auto auto auto 1fr;column-gap:90px}
+  .plat .h2{max-width:14ch}
+  .plat-show{width:330px;margin:0;align-self:center;justify-self:end}
+  .plat-show::after{bottom:-34px}
+  .fone{border-radius:48px;padding:10px}
+  .tela{border-radius:38px}
+  .selo{left:-26px;top:40px;font-size:9.5px}
+  .js .plat-leg{display:none}
+  .js .plat-abas{display:block;margin-top:36px}
+  .js .plat-abas li{border-top:1px solid var(--ink-line)!important}
+  .js .plat-abas li:last-child{border-bottom:1px solid var(--ink-line)!important}
+  .js .plat-abas button{display:block;width:100%;min-height:0;padding:15px 0 15px 22px;border:0;border-radius:0;overflow:visible;opacity:.55;transition:opacity .3s}
+  .js .plat-abas button:hover{opacity:.85}
+  .js .plat-abas button::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .4s var(--ease)}
+  .js .plat-abas b{font-size:16px}
+  .js .plat-abas span{display:block}
+  .js .plat-abas i{left:0;right:0;bottom:-1px;height:2px}
+  .js .plat-abas button[aria-pressed="true"]{background:none;color:var(--ink);opacity:1}
+  .js .plat-abas button[aria-pressed="true"]::before{transform:none}
+  .plat-reel{justify-self:start}
+  .plat-fecho{align-self:start}
+}
+.destaques{display:flex;flex-wrap:wrap;gap:6px 22px;margin:-2px 0 16px}
+.destaques .destaque{margin:0;text-decoration:none}
+a.destaque:hover{color:var(--paper)}
+
 /* ---------- aparição na rolagem ---------- */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -692,6 +757,7 @@ textarea.inp{min-height:118px;resize:vertical}
     <nav class="links" aria-label="Seções">
       <a href="#historia">Trajetória</a>
       <a href="#aprovacoes">Aprovações</a>
+      <a href="#plataforma">Plataforma</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#perguntas">Perguntas</a>
@@ -715,12 +781,12 @@ textarea.inp{min-height:118px;resize:vertical}
       <span class="badge in-hero" style="--d:.15s"><i aria-hidden="true"></i>Concursos militares · @brenobobeda</span>
       <span class="note in-hero" style="--d:.3s"><span id="note-txt">17 aprovações militares</span><svg viewBox="0 0 260 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 60 2, 140 2, 258 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       <h1 class="in-hero" style="--d:.42s">Mentoria e aula particular para <em>concursos militares</em></h1>
-      <p class="destaque in-hero" id="hero-destaque" style="--d:.5s"></p>
-      <p class="sub in-hero" style="--d:.56s">Foram 5 anos e 17 aprovações até eu chegar no IME. Hoje eu monto com você o plano que eu queria ter tido, e destravo a sua matemática.</p>
+      <div class="destaques in-hero" style="--d:.5s"><p class="destaque" id="hero-destaque"></p><a class="destaque" href="#plataforma">Plataforma própria</a></div>
+      <p class="sub in-hero" style="--d:.56s"><span class="n-aprov">17</span> aprovações em <span class="n-conc">8</span> concursos militares e hoje aluno do IME. Eu monto o seu plano, acompanho de perto toda semana, e você estuda dentro de uma plataforma que eu mesmo fiz.</p>
       <div class="ctas in-hero" style="--d:.7s">
         <a class="btn btn-gold mag" href="#vaga" data-go="form">Quero uma vaga
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="link-sec" href="#ofertas">Ver como funciona ↓</a>
+        <a class="link-sec" href="#plataforma">Ver como funciona ↓</a>
       </div>
       <p class="vagas in-hero" style="--d:.84s"><i aria-hidden="true"></i><span id="vagas-hero">Vagas abertas</span></p>
     </div>
@@ -802,6 +868,42 @@ textarea.inp{min-height:118px;resize:vertical}
   </div>
 </section>
 
+<!-- ============ 03 A PLATAFORMA ============ -->
+<section class="sec paper pad plat" id="plataforma">
+  <div class="wrap plat-grid">
+    <div class="plat-head">
+      <p class="eyebrow rv"><b>03</b> A plataforma</p>
+      <h2 class="h2 split rv">Seu estudo dentro de uma plataforma <em>feita por mim</em></h2>
+      <p class="hand rv" style="--d:.2s">estudo computação no IME, então fiz do meu jeito</p>
+      <p class="plat-txt rv" style="--d:.1s">Juntei o que eu aprendi em <span class="n-aprov">17</span> aprovações com o que eu estudo de computação. O resultado é a plataforma que cada aluno da mentoria usa todo dia. Eu acompanho tudo do outro lado.</p>
+    </div>
+    <div class="plat-show rv" style="--d:.1s">
+      <div class="fone" id="fone">
+        <div class="tela" id="tela">
+          <img src="img/plataforma-hoje.webp" alt="Tela Hoje da plataforma: quantas semanas faltam pra EsPCEx e a lista do que estudar hoje" width="750" height="1624" class="on">
+          <img src="img/plataforma-questao.webp" alt="Questão de geometria respondida, com a resolução aberta embaixo" width="750" height="1624" loading="lazy">
+          <img src="img/plataforma-caderno.webp" alt="Caderno de erros com as questões pra revisar hoje, separadas por assunto" width="750" height="1624" loading="lazy">
+          <img src="img/plataforma-simulado.webp" alt="Gráfico das notas dos simulados subindo, com a linha da nota de corte" width="750" height="1624" loading="lazy">
+          <img src="img/plataforma-edital.webp" alt="Assuntos de matemática ordenados pelo que mais cai na prova, com o acerto do aluno em cada um" width="750" height="1624" loading="lazy">
+          <img src="img/plataforma-mentor.webp" alt="Painel do mentor com os alunos marcados em verde, amarelo e vermelho" width="750" height="1624" loading="lazy">
+        </div>
+        <span class="selo">dados de demonstração</span>
+      </div>
+    </div>
+    <p class="plat-leg" id="plat-leg" aria-live="polite">Abriu, já sabe o que fazer hoje.</p>
+    <ol class="plat-abas" id="plat-abas" aria-label="Telas da plataforma">
+      <li><button type="button" data-i="0" aria-pressed="true"><b>Hoje</b><span>Abriu, já sabe o que fazer hoje.</span><i aria-hidden="true"></i></button></li>
+      <li><button type="button" data-i="1" aria-pressed="false"><b>Questões</b><span>Questões escolhidas pelos seus erros e pelo que mais cai na sua prova, com resolução.</span><i aria-hidden="true"></i></button></li>
+      <li><button type="button" data-i="2" aria-pressed="false"><b>Caderno de erros</b><span>Errou? A questão volta em 1, 3, 7 e 15 dias, até você acertar.</span><i aria-hidden="true"></i></button></li>
+      <li><button type="button" data-i="3" aria-pressed="false"><b>Simulado</b><span>Simulado semanal com o tempo da prova e a sua nota do lado da nota de corte.</span><i aria-hidden="true"></i></button></li>
+      <li><button type="button" data-i="4" aria-pressed="false"><b>O que mais cai</b><span>O peso de cada assunto na sua prova do lado do quanto você acerta.</span><i aria-hidden="true"></i></button></li>
+      <li><button type="button" data-i="5" aria-pressed="false"><b>Do meu lado</b><span>Eu vejo quem sumiu e onde tá errando, e chego no encontro com a pauta pronta.</span><i aria-hidden="true"></i></button></li>
+    </ol>
+    <a class="plat-reel" id="plat-reel" href="#" rel="noopener" hidden>Ver o vídeo da plataforma ↗</a>
+    <p class="plat-fecho rv">A plataforma aponta. Quem redireciona sou eu, toda semana, com a experiência de quem já fez essas provas.</p>
+  </div>
+</section>
+
 <!-- ============ CITAÇÃO ============ -->
 <section class="quote-band" aria-label="Frase">
   <div class="quote-bg" id="quote-bg" data-speed="0.18"></div>
@@ -816,7 +918,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <!-- ============ 02 PARA QUEM É ============ -->
 <section class="sec navy pad" id="para-quem">
   <div class="wrap">
-    <p class="eyebrow rv"><b>03</b> Para quem é</p>
+    <p class="eyebrow rv"><b>04</b> Para quem é</p>
     <h2 class="h2 split rv">É pra você <em>se…</em></h2>
     <div class="fit">
       <ul class="marks">
@@ -837,7 +939,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec navy pad" id="ofertas" style="border-top:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(212,168,75,.07),transparent 60%),var(--navy)">
   <div class="wrap">
     <div class="offers-head">
-      <p class="eyebrow rv"><b>04</b> Ofertas</p>
+      <p class="eyebrow rv"><b>05</b> Ofertas</p>
       <h2 class="h2 split rv">Duas formas de <em>trabalhar comigo</em></h2>
     </div>
 
@@ -856,6 +958,7 @@ textarea.inp{min-height:118px;resize:vertical}
         <p class="porque" id="m-porque" hidden></p>
         <ul class="check">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Encontro individual por vídeo toda semana</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Acesso à plataforma:</b> questões do dia, caderno de erros, simulado semanal e seu progresso</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Plano de estudos montado a partir da sua prova-alvo (o que mais cai e o que vale mais ponto)</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Acompanhamento direto comigo no WhatsApp</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Tira-dúvida de questões de matemática incluso</li>
@@ -903,7 +1006,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <!-- ============ 04 COMO FUNCIONA ============ -->
 <section class="sec paper pad" id="como-funciona">
   <div class="wrap">
-    <p class="eyebrow rv"><b>05</b> Como funciona</p>
+    <p class="eyebrow rv"><b>06</b> Como funciona</p>
     <h2 class="h2 split rv">Três passos até a <em>primeira conversa</em></h2>
     <ol class="steps rv" id="steps">
       <span class="steps-line" aria-hidden="true"><i></i></span>
@@ -927,7 +1030,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec paper pad" id="perguntas" style="border-top:1px solid var(--ink-line)">
   <div class="wrap faq-grid">
     <div class="faq-side">
-      <p class="eyebrow rv"><b>06</b> Perguntas frequentes</p>
+      <p class="eyebrow rv"><b>07</b> Perguntas frequentes</p>
       <h2 class="h2 split rv">Antes de você <em>perguntar</em></h2>
       <p class="rv" style="--d:.15s">Ficou alguma dúvida? Escreve no campo de dificuldade do formulário que eu respondo junto.</p>
     </div>
@@ -939,7 +1042,7 @@ textarea.inp{min-height:118px;resize:vertical}
 <section class="sec navy pad" id="vaga" style="background:radial-gradient(70% 60% at 85% 50%,rgba(212,168,75,.08),transparent 60%),var(--navy)">
   <div class="wrap form-grid">
     <div class="form-side">
-      <p class="eyebrow rv"><b>07</b> Vaga</p>
+      <p class="eyebrow rv"><b>08</b> Vaga</p>
       <h2 class="h2 split rv">Garanta sua <em>vaga</em></h2>
       <p class="lead rv" style="--d:.15s">Respondo em até 24h no WhatsApp.</p>
       <ul class="promises">
@@ -1037,7 +1140,7 @@ textarea.inp{min-height:118px;resize:vertical}
       <p>Matemática e concursos militares. Mentoria e aula particular, uma pessoa por vez.</p>
     </div>
     <nav class="foot-nav" aria-label="Rodapé">
-      <a href="#historia">Trajetória</a><a href="#ofertas">Ofertas</a><a href="#como-funciona">Como funciona</a><a href="#perguntas">Perguntas</a><a href="#vaga">Quero uma vaga</a>
+      <a href="#historia">Trajetória</a><a href="#plataforma">Plataforma</a><a href="#ofertas">Ofertas</a><a href="#como-funciona">Como funciona</a><a href="#perguntas">Perguntas</a><a href="#vaga">Quero uma vaga</a>
     </nav>
     <div class="foot-soc">
       <a id="ig-foot" href="https://www.instagram.com/brenobobeda/" rel="noopener" aria-label="Instagram @brenobobeda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>Instagram</a>
@@ -1097,6 +1200,8 @@ const CONFIG = {
     { nome: "ITA",           data: "2027-09-26" },
     { nome: "EEAR 2",        data: "2027-11-21" }
   ],
+
+  REEL_PLATAFORMA: "",                     // link do reel da plataforma no Instagram. Vazio: o link não aparece
 
   APROVACOES_TOTAL: 17,
   CONCURSOS_TOTAL: 8,
@@ -1239,12 +1344,17 @@ const PERGUNTAS = {
   });
   if (!isPh(CONFIG.FOTO_FUNDO_FRASE)) $("#quote-bg").style.backgroundImage = "url('" + CONFIG.FOTO_FUNDO_FRASE + "')";
 
+  /* ---------- perguntas (geradas antes de tudo, pra aparecer mesmo se um efeito falhar) ---------- */
+  $("#faq").innerHTML = FAQ.filter(f => f.so !== "fundador" || fundadorAtivo).map(f => "<details><summary>" + esc(f.p) + "</summary>" + String(f.r).split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("") + "</details>").join("");
+
   /* ---------- números das aprovações ---------- */
   const totalAprov = CONFIG.APROVACOES_TOTAL, totalConc = CONFIG.CONCURSOS_TOTAL;
   const APS = CONFIG.APROVACOES.slice().sort((a, b) => (b.principal ? 1 : 0) - (a.principal ? 1 : 0) || b.anos.length - a.anos.length);
   $("#stat-aprov").dataset.count = totalAprov; $("#stat-aprov").textContent = totalAprov;
   $("#stat-conc").dataset.count = totalConc; $("#stat-conc").textContent = totalConc;
   $("#note-txt").textContent = totalAprov + " aprovações militares";
+  $$(".n-aprov").forEach(el => { el.textContent = totalAprov; });
+  $$(".n-conc").forEach(el => { el.textContent = totalConc; });
   $("#hero-destaque").textContent = CONFIG.DESTAQUE_HERO || "";
   $("#hero-destaque").hidden = !CONFIG.DESTAQUE_HERO;
   TRAJETORIA.forEach(t => { t.aprovacoes = APS.filter(a => a.anos.indexOf(+t.ano) >= 0).map(a => a.concurso); });
@@ -1280,7 +1390,7 @@ const PERGUNTAS = {
   const anosTxt = a => a.anos.slice().sort().join(" · ");
   $("#aprov-titulo").innerHTML = totalAprov + " aprovações em <em>" + totalConc + " concursos militares</em>";
   /* arco 3D: as escolas giram num arco; a da frente fica colorida e iluminada */
-  (function () {
+  try { (function () {
     const LISTA = APS.filter(a => a.principal).concat(APS.filter(a => !a.principal)), N = LISTA.length;
     const palco = $("#arco-palco"), arco = $("#arco");
     const plural = n => n === 1 ? "aprovação" : "aprovações";
@@ -1371,7 +1481,60 @@ const PERGUNTAS = {
 
     mede(); desenha();
     let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { mede(); desenha(); }, 120); });
-  })();
+  })(); } catch (e) { console.error(e); }
+
+  /* ---------- a plataforma: celular com as telas ---------- */
+  try { (function () {
+    const abas = $$("#plat-abas button"), imgs = $$("#tela img"), leg = $("#plat-leg"), fone = $("#fone"), show = $(".plat-show");
+    if (!abas.length || abas.length !== imgs.length) return;
+    const reel = $("#plat-reel");
+    if (!isPh(CONFIG.REEL_PLATAFORMA)) { reel.href = CONFIG.REEL_PLATAFORMA; reel.hidden = false; }
+    const TEMPO = 4000;
+    let at = 0, auto = !reduced, vis = false, t0 = performance.now(), loop = 0;
+    const mostra = i => {
+      i = (i + abas.length) % abas.length;
+      if (i === at) return;
+      imgs.forEach((im, k) => { im.classList.toggle("sai", k === at); im.classList.toggle("on", k === i); });
+      abas.forEach((b, k) => { b.setAttribute("aria-pressed", String(k === i)); b.style.setProperty("--prog", 0); });
+      leg.textContent = $("span", abas[i]).textContent;
+      at = i; t0 = performance.now();
+    };
+    const para = () => { auto = false; abas.forEach(b => b.style.setProperty("--prog", 0)); };
+    $("#plat-abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { para(); mostra(+b.dataset.i); } });
+    // deslizar o dedo na tela troca também
+    let sx = null;
+    fone.addEventListener("pointerdown", e => { sx = e.clientX; });
+    window.addEventListener("pointerup", e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { para(); mostra(at + (dx < 0 ? 1 : -1)); }
+    });
+    // inclinação 3D: acompanha a rolagem (e o mouse no computador)
+    let ry = 0, rx = 0, mx = 0, my = 0;
+    if (fine) show.closest("section").addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+    const quadro = now => {
+      loop = 0;
+      if (!vis) return;
+      if (auto) {
+        const p = clamp((now - t0) / TEMPO, 0, 1);
+        abas[at].style.setProperty("--prog", p.toFixed(3));
+        if (p >= 1) mostra(at + 1);
+      }
+      if (!reduced) {
+        const r = show.getBoundingClientRect();
+        const t = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1) - .5;
+        const ary = -t * 26 - 6 + mx * 10, arx = t * 8 + 2 - my * 6;
+        ry += (ary - ry) * .08; rx += (arx - rx) * .08;
+        fone.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        fone.style.setProperty("--rx", rx.toFixed(2) + "deg");
+      }
+      loop = requestAnimationFrame(quadro);
+    };
+    new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis) { t0 = performance.now() - (abas[at].style.getPropertyValue("--prog") || 0) * TEMPO; if (!loop) loop = requestAnimationFrame(quadro); }
+    }, { threshold: .25 }).observe(show);
+  })(); } catch (e) { console.error(e); }
 
   /* ---------- vagas ---------- */
   $("#vagas-hero").textContent = mFull ? "Mentoria com vagas preenchidas · lista de espera aberta · aula particular com horários abertos"
@@ -1485,7 +1648,6 @@ const PERGUNTAS = {
       '<blockquote class="quote"><p>“' + esc(d.texto) + '”</p><footer><b>' + esc(d.nome) + "</b>" +
       (d.concurso ? " · " + esc(d.concurso) : "") + "</footer></blockquote>").join("");
   }
-  $("#faq").innerHTML = FAQ.filter(f => f.so !== "fundador" || fundadorAtivo).map(f => "<details><summary>" + esc(f.p) + "</summary>" + String(f.r).split("\n\n").map(t => "<p>" + esc(t) + "</p>").join("") + "</details>").join("");
 
   /* =====================================================================
      EFEITOS
