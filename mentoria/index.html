@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mentoria e aula particular para concursos militares · Bobeda</title>
-<meta name="description" content="Mentoria individual e aula particular de matemática com o Bobeda, 17 aprovações em 8 concursos militares. Plano de estudos pra sua prova e acompanhamento de perto.">
+<meta name="description" content="Mentoria individual e aula particular de matemática com o Bobeda, 17 aprovações em 8 concursos militares. Plano de estudos pra sua prova, acompanhamento de perto e uma plataforma própria pra você estudar.">
 <meta name="theme-color" content="#0F1F3D">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Mentoria e aula particular para concursos militares · Bobeda">
-<meta property="og:description" content="Mentoria individual pra concursos militares com o Bobeda, aluno do IME com 17 aprovações em 8 concursos militares. Só 2 vagas.">
-<meta property="og:image" content="https://bobeda12.github.io/materiais/mentoria/og.png">
+<meta property="og:description" content="Mentoria individual pra concursos militares com o Bobeda, aluno do IME com 17 aprovações. Plano, encontro semanal e uma plataforma própria pra você estudar. Só 2 vagas.">
+<meta property="og:image" content="https://bobeda12.github.io/materiais/mentoria/og-plataforma.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://bobeda12.github.io/materiais/mentoria/">
@@ -698,11 +698,11 @@ a.destaque:hover{color:var(--paper)}
   .offers-head{text-align:center;display:flex;flex-direction:column;align-items:center}
   .offers-head .eyebrow::before{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
   /* passos em 3 colunas */
-  .steps{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:36px;margin-top:64px}
   .steps li{display:block;border:0!important;padding:0;position:relative;z-index:1}
   .steps .n{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--paper);border:1px solid rgba(122,92,23,.4);font-size:40px;margin-bottom:26px}
   .steps h3{font-size:19px}
-  .steps-line{display:block;position:absolute;left:42px;right:calc(33.33% - 42px);top:42px;height:1px;background:var(--ink-line);z-index:0}
+  .steps-line{display:block;position:absolute;left:42px;right:calc(25% - 69px);top:42px;height:1px;background:var(--ink-line);z-index:0}
   .steps-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold-ink),var(--gold));transform-origin:0 50%;transform:scaleX(0);transition:transform .15s linear}
   .steps li.on .n{border-color:var(--gold-ink);box-shadow:0 0 0 7px rgba(212,168,75,.16);background:#fff}
   /* faq */
@@ -1007,12 +1007,13 @@ a.destaque:hover{color:var(--paper)}
 <section class="sec paper pad" id="como-funciona">
   <div class="wrap">
     <p class="eyebrow rv"><b>06</b> Como funciona</p>
-    <h2 class="h2 split rv">Três passos até a <em>primeira conversa</em></h2>
+    <h2 class="h2 split rv">Quatro passos até o <em>primeiro encontro</em></h2>
     <ol class="steps rv" id="steps">
       <span class="steps-line" aria-hidden="true"><i></i></span>
       <li><span class="n" aria-hidden="true">1</span><div><h3>Você preenche o formulário</h3><p>Leva 1 minuto.</p></div></li>
       <li><span class="n" aria-hidden="true">2</span><div><h3>Seu WhatsApp abre com uma mensagem pronta pra mim</h3><p>É só enviar.</p></div></li>
       <li><span class="n" aria-hidden="true">3</span><div><h3>Eu te respondo em até 24h</h3><p>E a gente vê se faz sentido começar.</p></div></li>
+      <li><span class="n" aria-hidden="true">4</span><div><h3>Começou</h3><p>Você recebe o acesso à plataforma e a gente marca o primeiro encontro.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1259,6 +1260,14 @@ const FAQ = [
     r: "Atendo no fim da tarde, à noite e no fim de semana, pra encaixar com escola, cursinho ou trabalho. A gente combina um horário fixo na semana, que vira parte da sua rotina de estudo." },
   { p: "Como funciona o WhatsApp na mentoria?",
     r: "É o seu canal direto comigo entre um encontro e outro. Você manda dúvida de questão, foto da sua resolução, como foi o simulado ou que a semana apertou, e eu respondo em até 24h.\n\nQuem lê e responde sou eu, sem assistente. Assim dá pra ajustar o plano durante a semana, sem esperar o próximo encontro." },
+  { p: "Como é a plataforma?",
+    r: "É um site que funciona no celular e no computador, com login seu. Lá ficam as questões do dia, o caderno de erros, o simulado semanal, sua agenda e o seu progresso. Dá pra colocar na tela inicial do celular como app." },
+  { p: "A plataforma substitui o encontro?",
+    r: "Não. Ela mostra o que tá acontecendo no seu estudo. No encontro a gente decide o que fazer com isso." },
+  { p: "Tem questão do meu concurso?",
+    r: "O banco começou pela EsPCEx e está crescendo pros outros concursos. No primeiro contato eu te digo como está o do seu." },
+  { p: "Meus dados ficam seguros?",
+    r: "Só você e eu vemos o seu estudo. Não peço CPF nem endereço." },
   { p: "Já faço cursinho. A mentoria serve pra mim?",
     r: "Serve se você assiste aula mas não sabe se tá no caminho certo, ou trava sempre no mesmo tipo de questão. A mentoria organiza o que você já estuda; ela não substitui as aulas do cursinho." },
   { p: "Por que as primeiras vagas são mais baratas?", so: "fundador",
