@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Binômio de Newton · Material do vídeo · @brenobobeda</title>
+<meta name="description" content="De onde vem o 6 de (a+b)⁴: binômio de Newton do zero, com fichas, triângulo de Pascal e 5 questões de concurso militar (EsPCEx, EFOMM, Marinha) com gabarito comentado.">
+<meta name="theme-color" content="#0F1F3D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Binômio de Newton · do zero às questões">
+<meta property="og:description" content="Os bizus do vídeo e 5 questões de concurso militar, da mais fácil pra mais difícil, com gabarito comentado.">
+<meta property="og:image" content="https://bobeda12.github.io/materiais/binomio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bobeda12.github.io/materiais/binomio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --ink2:#3a3a3a; --mute:#6b6b6b;
+  --paper:#fffdf8; --card:#ffffff; --line:#eadfc6;
+  --gold:#c9a24a; --gold2:#e8c874; --gold3:#a67c1f; --goldbg:#fbf5e6;
+  --navy:#0F1F3D; --black:#0F1F3D;
+  --ok:#1f7a4d; --okbg:#e8f6ee; --bad:#b3261e; --badbg:#fdecea;
+  --blue:#1d4f91; --bluebg:#eaf1fb;
+  --zebra:#fcf9f1;
+  --tka:#D4AE55; --tkb:#F4F1EA; --tkfg:#0F1F3D; --tkline:#d8ccb0;
+  --fh:'Barlow Condensed','Arial Narrow',sans-serif; --fb:'Barlow',system-ui,sans-serif; --btnfg:#0F1F3D;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#ece6d6; --ink2:#cfd5e2; --mute:#9eabc4;
+  --paper:#0F1F3D; --card:#1A2D52; --line:#2f4775;
+  --goldbg:#2a3550; --gold3:#d9b257; --black:#0a1630;
+  --ok:#3fb47c; --okbg:#10322a; --bad:#ff7b72; --badbg:#3d1d2a;
+  --blue:#8ab4f8; --bluebg:#18305a; --zebra:#1f355e; --btnfg:#ece6d6; --tkline:transparent;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body{margin:0;font-family:var(--fb);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(1200px 500px at 110% -10%, rgba(232,200,116,.22), transparent 60%),radial-gradient(900px 500px at -20% 110%, rgba(232,200,116,.14), transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+/* topo */
+header.top{background:radial-gradient(700px 260px at 85% 0%, rgba(232,200,116,.16), transparent 70%),linear-gradient(180deg,#16294f,#0F1F3D);color:#fff;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(232,200,116,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,200,116,.07) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 90%);mask-image:linear-gradient(110deg,transparent 35%,#000 90%)}
+.top .wrap{position:relative;z-index:1;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:30px}
+.top .brand{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(232,200,116,.2)}
+.top .brand b{font-family:var(--fh);font-size:30px;font-weight:700;letter-spacing:.5px;color:var(--gold2)}
+.top .brand span{font-family:var(--fh);font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#b9c3d8}
+.top .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#0F1F3D;background:var(--gold2);padding:4px 11px;border-radius:4px}
+.top h1{font-family:var(--fh);font-weight:700;letter-spacing:.6px;margin:12px 0 0;font-size:clamp(34px,7.5vw,58px);line-height:1;text-transform:uppercase}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.top .meta li{font-size:13px;font-weight:600;color:#e6e9f0;border:1px solid rgba(232,200,116,.35);background:rgba(255,255,255,.05);padding:5px 11px;border-radius:4px}
+.top .meta b{color:var(--gold2)}
+.goldbar{height:3px;background:linear-gradient(90deg,transparent,var(--gold3) 15%,var(--gold2) 50%,var(--gold3) 85%,transparent)}
+/* nav */
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(15,31,61,.96);backdrop-filter:blur(6px);border-bottom:1px solid #2a3c62}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;scrollbar-width:none;align-items:center;scroll-padding:0 60px}
+nav.jump .wrap::-webkit-scrollbar{display:none}
+nav.jump a.cur{box-shadow:0 0 0 3px var(--gold2);transform:scale(1.06)}
+nav.jump .prog{height:3px;background:#22345a}
+nav.jump .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .4s}
+nav.jump a{flex:0 0 auto;color:#fff;text-decoration:none;font-family:var(--fh);font-weight:700;font-size:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--gold);transition:.15s;position:relative}
+nav.jump a.wide{width:auto;padding:0 14px;font-family:var(--fb);font-weight:700;font-size:13px}
+nav.jump a:hover{background:var(--gold);color:#000}
+nav.jump a.done-ok{background:var(--ok);border-color:var(--ok)}
+nav.jump a.done-bad{background:var(--bad);border-color:var(--bad)}
+h2.sec{font-family:var(--fh);font-weight:700;font-size:28px;letter-spacing:.4px;margin:38px 0 12px;display:flex;align-items:center;gap:12px;scroll-margin-top:70px}
+h2.sec::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;box-shadow:0 2px 10px rgba(10,20,40,.06)}
+.lead{font-size:17px}
+/* escada */
+.ladder{display:grid;gap:8px;margin-top:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--goldbg);border:1px solid var(--line);text-decoration:none;color:inherit}
+.step:hover{border-color:var(--gold)}
+.step.ok .n{background:var(--ok);color:#fff}
+.step.bad .n{background:var(--bad);color:#fff}
+.step .n{font-family:var(--fh);font-weight:700;font-size:20px;width:40px;height:40px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step small{color:var(--mute);font-size:13px}
+.lvl{display:flex;gap:3px}
+.lvl i{width:9px;height:18px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--gold3)}
+/* cola */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:4px;padding:12px 14px;min-width:0}
+.tool h4{margin:0 0 6px;font-size:15px}
+.tool p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.tool .qs{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--gold3);margin-top:6px}
+.f{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:18px;background:var(--goldbg);border-radius:2px;padding:6px 10px;display:inline-block;margin:2px 0;max-width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+.bn{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
+.bn::before,.bn::after{font-size:2.1em;font-weight:300;line-height:1;transform:scaleX(.8)}
+.bn::before{content:"("} .bn::after{content:")"}
+.bn i{display:inline-flex;flex-direction:column;font-style:normal;text-align:center;line-height:1.05;font-size:.85em}
+.sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-size:.72em;margin:0 2px}
+.sum b{font-size:2em;font-weight:400;line-height:1}
+p.exm{margin-top:8px!important;padding-top:8px;border-top:1px dashed var(--line);font-size:14px!important}
+p.exm b:first-child{color:var(--gold3)}
+/* fichas */
+.tk{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:7px;font-family:var(--fh);font-weight:700;font-size:19px;line-height:1;color:var(--tkfg);background:var(--tka);box-shadow:0 2px 0 rgba(0,0,0,.28),0 3px 7px rgba(0,0,0,.16);vertical-align:middle;margin:2px 1px;white-space:nowrap}
+.tk.b{background:var(--tkb);border:1px solid var(--tkline)}
+.tk.sm{min-width:24px;height:24px;font-size:16px;border-radius:6px;padding:0 4px}
+.tk.off{opacity:.25;box-shadow:none}
+.tk.on{outline:3px solid var(--ok);outline-offset:2px}
+.chs{display:inline-flex;flex-wrap:nowrap;gap:2px;align-items:center}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin:10px 0}
+.chgrid .tk.sm{min-width:18px;height:22px;font-size:14px;padding:0 3px;margin:1px;border-radius:5px}
+@media (max-width:420px){.chgrid .it small{display:none}.chgrid .it{padding:5px 6px;justify-content:center}}
+.chgrid .it{background:var(--goldbg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;animation:pop .3s ease both}
+.chgrid .it small{color:var(--mute);font-size:12px;font-weight:700}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.groups .g{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card)}
+.groups .g h6{margin:0 0 6px;font-size:15px;font-family:var(--fh);letter-spacing:.3px}
+.groups .g h6 span{color:var(--gold3)}
+.groups .g .chs{display:flex;margin:3px 0}
+/* teoria */
+.tidx{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.tidx a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}
+.tidx a:hover{border-color:var(--gold)}
+.tidx a span{font-family:var(--fh);font-weight:700;width:28px;height:28px;flex:0 0 28px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center}
+section.bl{margin:22px 0;scroll-margin-top:66px}
+.bl>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.bl>header .num{font-family:var(--fh);font-weight:700;font-size:20px;width:42px;height:42px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:2px solid var(--gold);flex:0 0 auto}
+.bl>header h3{margin:0;font-size:19px;line-height:1.25;flex:1 1 200px}
+.selo{font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border:1.5px solid var(--gold);color:var(--gold3);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.prob{font-weight:700;font-size:17px;border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:0 0 12px}
+.prob small{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3)}
+.tag{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);font-weight:800;margin:16px 0 4px}
+.oque{background:var(--bluebg);border:1px solid #bcd1ef;border-radius:4px;padding:10px 12px;margin:10px 0;font-size:15px}
+@media (prefers-color-scheme:dark){.oque,.bizu{border-color:#34507f}.trap{border-color:#7a3a3a}}
+.oque b:first-child{color:var(--blue)}
+.big-f{display:block;text-align:center;font-size:20px;margin:10px 0;overflow-x:auto}
+.anot{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 6px;font-family:'Cambria Math','Times New Roman',serif;font-size:24px;margin:16px 0 6px;align-items:flex-start}
+.anot .w{display:inline-flex;flex-direction:column;align-items:center}
+.anot .w small{font-family:var(--fb);font-size:11.5px;font-weight:700;color:var(--gold3);line-height:1.1;margin-top:2px;text-align:center}
+.anot .hl{background:var(--goldbg);border:2px solid var(--gold);border-radius:6px;padding:0 6px}
+.anot .co{color:var(--bad);font-weight:700}
+.anot .ex{color:var(--blue);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:700}
+.legend .c1{color:var(--bad)} .legend .c2{color:var(--blue)} .legend .c3{color:var(--gold3)}
+/* teste rápido */
+.qt{margin-top:14px;border:2px dashed var(--gold);border-radius:6px;padding:12px}
+.qt .qq{margin:0 0 8px;font-weight:700}
+.qt .qq b{color:var(--gold3)}
+.qt .qq em{font-style:normal;font-size:12px;color:var(--mute);font-weight:600;margin-left:4px}
+.qo{display:flex;flex-wrap:wrap;gap:8px}
+.qo button{font:inherit;font-weight:700;min-height:44px;min-width:64px;padding:6px 14px;border-radius:4px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:1 1 auto}
+.qo button.ok{border-color:var(--ok);background:var(--okbg)}
+.qo button.bad{border-color:var(--bad);background:var(--badbg)}
+.qo button:disabled{cursor:default}
+.qx{display:none;margin:10px 0 0;font-size:15px}
+.qx.show{display:block;animation:pop .25s ease}
+.qx b{color:var(--ok)} .qx.no b{color:var(--bad)}
+/* ferramentas interativas */
+.lab{background:var(--goldbg);border:1px solid var(--gold);border-radius:6px;padding:12px;margin:12px 0}
+.lab h6{margin:0 0 8px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3)}
+.parens{display:flex;flex-wrap:nowrap;gap:4px;justify-content:center;font-family:'Cambria Math','Times New Roman',serif;font-size:20px;margin:6px 0}
+.parens .tk{margin:2px 3px}
+.parens .p{display:inline-flex;align-items:center;gap:2px}
+.out{text-align:center;font-weight:700;min-height:28px;margin:8px 0 0}
+.out .f{font-size:19px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.seg>span{font-weight:700;min-width:22px}
+.seg button{font:inherit;font-family:var(--fh);font-weight:700;font-size:18px;min-width:44px;height:44px;border-radius:4px;border:2px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--black);color:var(--gold2);border-color:var(--black)}
+.tot{font-weight:700;margin:6px 0}
+.pas{display:flex;flex-direction:column;align-items:center;gap:3px;margin:10px 0}
+.pas .row{display:flex;gap:2px;justify-content:center;align-items:center;position:relative}
+.pas .row>em{position:absolute;right:100%;margin-right:8px;font-size:12px;color:var(--mute);font-style:normal;white-space:nowrap;font-weight:700}
+.pas button{font:inherit;font-family:var(--fh);font-weight:700;font-size:18px;width:40px;height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0;animation:pop .35s ease both}
+.pas button.par{background:var(--gold2);color:#0F1F3D;border-color:var(--gold3)}
+.pas button.me{background:var(--black);color:var(--gold2);border-color:var(--gold)}
+.pas .row.hl button{background:var(--gold2);color:#0F1F3D;border-color:var(--gold3)}
+.pas.cola button{width:36px;height:42px;font-size:16px}
+.pas.cola .row{cursor:pointer}
+@media (max-width:480px){.pas .row>em{display:none}}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+/* placar */
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--fh);font-weight:700;font-size:34px}
+.score .big span{color:var(--gold3)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--black);background:var(--black);color:#fff;border-radius:4px;padding:8px 16px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--btnfg);border-color:var(--btnfg)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#000}
+/* questão */
+article.ex{margin:26px 0;scroll-margin-top:66px}
+.ex>header{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ex .num{font-family:var(--fh);font-weight:700;font-size:24px;width:50px;height:50px;border-radius:4px;background:var(--black);color:var(--gold2);display:grid;place-items:center;border:3px solid var(--gold);flex:0 0 auto}
+.ex h3{margin:0;font-size:19px;line-height:1.25}
+.ex .src{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 9px;border-radius:4px}
+.ex .vid{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--black);color:var(--gold2);border:1.5px solid var(--gold);padding:2px 8px;border-radius:4px}
+.ex .lvl{margin-left:auto}
+.enun{font-weight:600;text-align:left;overflow-x:auto}
+.enun .eq{display:block;text-align:center;margin:10px 0;font-family:'Cambria Math','Times New Roman',serif;font-size:18px;font-weight:400;line-height:2}
+.alts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.alts button{width:100%;text-align:left;font:inherit;font-weight:600;background:var(--card);border:2px solid var(--line);border-radius:4px;padding:12px 14px;min-height:52px;transition:border-color .15s,transform .1s;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink)}
+@media (hover:hover){.alts button:not(:disabled):hover{border-color:var(--gold)}}
+.alts button:not(:disabled):active{transform:scale(.99)}
+.alts .l{font-family:var(--fh);font-weight:700;width:30px;height:30px;flex:0 0 30px;border-radius:4px;display:grid;place-items:center;background:var(--goldbg);border:1.5px solid var(--gold)}
+.alts button.ok{border-color:var(--ok);background:var(--okbg)}
+.alts button.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alts button.bad{border-color:var(--bad);background:var(--badbg)}
+.alts button.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alts button:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:700;display:none}
+.fb.show{display:block}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:13px;padding:7px 14px}
+.hint{display:none;margin-top:10px}
+.hint.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.next{display:flex;justify-content:flex-end;margin-top:12px}
+.next a{font-weight:700;color:var(--gold3);text-decoration:none;padding:10px 4px}
+.next a:hover{text-decoration:underline}
+.done-banner{display:none;margin-top:12px}
+.done-banner.show{display:block}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:4px;border:2px solid var(--gold);background:var(--navy);color:var(--gold2);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop.show{opacity:1;pointer-events:auto}
+/* gabarito */
+details.gab{margin-top:14px;border:2px solid var(--black);border-radius:4px;overflow:hidden;background:var(--card)}
+details.gab>summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--black);color:#fff;font-family:var(--fh);font-weight:700;letter-spacing:.6px;font-size:18px;display:flex;align-items:center;gap:10px;min-height:44px}
+details.gab>summary::-webkit-details-marker{display:none}
+details.gab>summary::before{content:"▸";color:var(--gold2);transition:.2s}
+details.gab[open]>summary::before{transform:rotate(90deg)}
+.gb{padding:16px 18px}
+.gb h5{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold3);margin:18px 0 6px}
+.gb h5:first-child{margin-top:0}
+.gb ol.steps{padding-left:22px;margin:6px 0}
+.gb ol.steps li{margin:8px 0}
+.box{border-radius:4px;padding:12px 14px;margin:12px 0}
+.idea{background:var(--goldbg);border:1px solid var(--gold)}
+.idea b:first-child{color:var(--gold3)}
+.ans{background:var(--okbg);border:2px solid var(--ok);font-weight:700}
+.ans .big{font-family:var(--fh);font-weight:700;font-size:22px;color:var(--ok);letter-spacing:.4px}
+.trap{background:var(--badbg);border:1px solid #f1b8b2}
+.trap b:first-child{color:var(--bad)}
+.bizu{background:var(--bluebg);border:1px solid #bcd1ef}
+.bizu b:first-child{color:var(--blue)}
+.box.exm{background:var(--card);border:2px dashed var(--gold)}
+.box.exm b:first-child{color:var(--gold3)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:10px 0}
+.t th,.t td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.t th{background:var(--black);color:var(--gold2);font-weight:700}
+.t tr:nth-child(even) td{background:var(--zebra)}
+.t td.y{background:var(--okbg)!important;font-weight:700;color:var(--ok)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.resumo td:first-child{font-family:var(--fh);font-weight:700;font-size:17px}
+.resumo td{text-align:left}
+/* mentoria */
+.mento{margin:40px 0 10px;scroll-margin-top:66px;background:radial-gradient(600px 240px at 90% 0%, rgba(232,200,116,.18), transparent 70%),linear-gradient(180deg,#16294f,#0F1F3D);color:#fff;border:2px solid var(--gold);border-radius:6px;padding:26px 22px;text-align:center}
+.mento h2{font-family:var(--fh);font-weight:700;font-size:clamp(28px,6vw,40px);margin:0 0 10px;line-height:1.05;color:#fff}
+.mento p{margin:0 auto 18px;max-width:520px;color:#d9dfeb;font-size:17px}
+.mento .cta{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
+.mento a,.mento button{font:inherit;font-weight:700;text-decoration:none;border-radius:4px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;cursor:pointer}
+.mento .go{background:var(--gold2);color:#0F1F3D;border:2px solid var(--gold2);font-size:18px;min-height:56px;font-family:var(--fh);letter-spacing:.6px;text-transform:uppercase}
+.mento .go:hover{background:#f3d98f}
+.mento .sec2{background:transparent;color:#fff;border:2px solid rgba(232,200,116,.6)}
+.mento .sec2:hover{border-color:var(--gold2)}
+.mento .msg{min-height:22px;margin-top:8px;font-weight:700;color:var(--gold2);font-size:14px}
+footer{padding:30px 0 70px;color:var(--mute);font-size:13px;text-align:center}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .card{padding:14px}
+  .gb{padding:12px}
+  .step{grid-template-columns:40px 1fr}
+  .step .lvl{grid-column:2}
+  .ex .lvl{margin-left:0}
+  .ex h3{font-size:17px}
+  h2.sec{font-size:24px;margin-top:30px}
+  .f{font-size:16.5px}
+  .t{font-size:14px}
+  .t th,.t td{padding:6px 5px}
+  .score .big{font-size:30px}
+  .anot{font-size:17px;gap:2px 3px}
+  .anot .w small{font-size:10.5px}
+  .parens{font-size:17px;gap:0}
+  .lab{padding:10px}
+}
+@media (min-width:700px) and (max-width:1100px){body{font-size:17px}.alts{grid-template-columns:1fr 1fr}}
+@media print{nav.jump,.btn,.actions,#totop,.hint,.qo,.btnrow,.seg,.mento .cta{display:none!important} details.gab>.gb{display:block} details.gab{break-inside:avoid} article.ex,section.bl{break-inside:avoid-page} body::before{display:none} .qx{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>@brenobobeda</b><span>Matemática · Concursos militares</span></div>
+    <span class="eyebrow">Material do vídeo</span>
+    <h1>Binômio de Newton</h1>
+    <ul class="meta">
+      <li><b>5</b> questões</li>
+      <li>EsPCEx · EFOMM · Marinha</li>
+      <li>resolução passo a passo</li>
+    </ul>
+  </div>
+</header>
+<div class="goldbar"></div>
+
+<nav class="jump" aria-label="Ir para a seção">
+  <div class="wrap">
+    <a class="wide" href="#comece">Como usar</a>
+    <a class="wide" href="#teoria">Teoria</a>
+    <a class="wide" href="#cola">Cola</a>
+    <a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a>
+    <a class="wide" href="#resumo">Resumo</a>
+    <a class="wide" href="#mentoria">Mentoria</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= COMO USAR ================= -->
+<h2 class="sec" id="comece">Como usar</h2>
+<div class="card lead">
+  <p style="margin-top:0">No vídeo você viu de onde vem o 6 de (a+b)⁴. Aqui você aprende a matéria inteira do zero, na Teoria, e depois treina com 5 questões de concurso militar. Se você já sabe binômio, pode pular direto pra <a href="#cola">Cola</a>.</p>
+  <p>Na Teoria, cada bloco termina com um <b>teste rápido</b> de uma pergunta. Ele serve só pra você conferir se entendeu e não conta no placar.</p>
+  <p style="margin-bottom:0">Nas questões, tente <b>antes</b> de abrir o gabarito. Toque na alternativa que você marcaria: a página diz na hora se acertou e soma no placar. As barrinhas mostram a dificuldade (1 a 5). Se travar, toque em <b>💡 Ver só a dica</b>: aparece a ideia central e um exemplo menor, sem entregar a conta. Depois tente de novo.</p>
+</div>
+
+<div class="ladder">
+  <a class="step" href="#ex1"><span class="n">1</span><span><b>Soma de todos os coeficientes</b><small>EsPCEx 2022 · total de escolhas = 2ⁿ</small></span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex2"><span class="n">2</span><span><b>4º termo de (3x − 5)⁵</b><small>Marinha 2020 · posição k + 1, número e sinal junto com a letra</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></a>
+  <a class="step" href="#ex3"><span class="n">3</span><span><b>Termo independente</b><small>EFOMM 2019 · achar o k pelo expoente</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex4"><span class="n">4</span><span><b>999⁵ + 5·999⁴ + … + 1</b><small>EsPCEx 2017 · reconhecer a linha do Pascal</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></a>
+  <a class="step" href="#ex5"><span class="n">5</span><span><b>p(89) com o 2017 escondido</b><small>EsPCEx 2018 · linha do Pascal + ajustar a constante</small></span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></a>
+</div>
+
+<!-- ================= TEORIA ================= -->
+<h2 class="sec" id="teoria">Teoria do zero</h2>
+<div class="card">
+  <p style="margin-top:0">Oito blocos curtos, em ordem. Cada um começa com uma pergunta que você ainda não sabe responder e termina com um teste rápido. Se nunca viu binômio, comece pelo 1.</p>
+  <ol class="tidx">
+    <li><a href="#b1"><span>1</span>O que é um binômio</a></li>
+    <li><a href="#b2"><span>2</span>Multiplicar é escolher</a></li>
+    <li><a href="#b3"><span>3</span>Contar as escolhas: C(n, k)</a></li>
+    <li><a href="#b4"><span>4</span>O triângulo de Pascal</a></li>
+    <li><a href="#b5"><span>5</span>Termo geral e posição</a></li>
+    <li><a href="#b6"><span>6</span>Quando tem número e sinal</a></li>
+    <li><a href="#b7"><span>7</span>Termo independente</a></li>
+    <li><a href="#b8"><span>8</span>Dois atalhos de prova</a></li>
+  </ol>
+</div>
+
+<!-- Bloco 1 -->
+<section class="bl" id="b1">
+  <header><span class="num">1</span><h3>O que é um binômio (e as palavras da matéria)</h3><span class="selo">Usa nas questões 1 a 5</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>(a+b)⁴: o que esse 4 manda fazer?</p>
+    <p><b>Binômio</b> é uma soma de duas coisas, tipo a + b. O nome vem de “dois termos”. O número pequeno lá em cima diz quantas vezes você multiplica o parêntese por ele mesmo:</p>
+    <span class="f big-f">(a+b)⁴ = (a+b)·(a+b)·(a+b)·(a+b)</span>
+    <p><b>Desenvolver</b> o binômio é fazer essa multiplicação e escrever o resultado como uma soma, sem parêntese nenhum.</p>
+    <div class="oque"><b>📘 o que é termo:</b> cada parte da soma. Em a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴, o 6a²b² é um termo.</div>
+    <div class="oque"><b>📘 o que é coeficiente:</b> o número que vem na frente do termo. No 6a²b², o coeficiente é o 6. Quando não aparece número, o coeficiente é 1 (a⁴ = 1·a⁴).</div>
+    <div class="oque"><b>📘 o que é expoente:</b> o número pequeno em cima, que diz quantas vezes multiplicar. No a², o expoente é 2: a² = a·a.</div>
+    <p class="tag">Exemplo resolvido</p>
+    <p style="margin:0">(a+b)² = (a+b)·(a+b) = a·a + a·b + b·a + b·b. Como a·b e b·a dão a mesma coisa, junta os dois:</p>
+    <div class="anot" aria-label="a ao quadrado mais 2ab mais b ao quadrado">
+      <span>(a+b)² =</span>
+      <span class="w"><span>a<sup class="ex">2</sup></span><small>expoente 2</small></span><span>+</span>
+      <span class="w"><span class="hl"><span class="co">2</span>ab</span><small>termo<br><span style="color:var(--bad)">coeficiente 2</span></small></span><span>+</span>
+      <span class="w"><span>b²</span><small>termo</small></span>
+    </div>
+    <div class="legend"><span class="c3">▢ termo</span><span class="c1">vermelho = coeficiente</span><span class="c2">azul = expoente</span></div>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Em 10a³b², qual é o coeficiente? <em>não conta no placar</em></p>
+      <div class="qo"><button data-ok>10</button><button>3</button><button>2</button></div>
+      <p class="qx">O coeficiente é o número da frente: <b>10</b>. O 3 e o 2 são expoentes (a³ = a·a·a e b² = b·b).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 2 -->
+<section class="bl" id="b2">
+  <header><span class="num">2</span><h3>Multiplicar é escolher uma letra de cada parêntese</h3><span class="selo">Usa na questão 1</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Dá pra abrir (a+b)³ sem fazer distributiva três vezes?</p>
+    <div class="oque"><b>📘 distributiva:</b> multiplicar cada pedaço de um parêntese por cada pedaço do outro. (a+b)(c+d) = ac + ad + bc + bd.</div>
+    <p>Olhe o que a distributiva faz de verdade: de cada parêntese ela pega <b>uma letra</b>, a ou b, e multiplica as escolhas. O resultado final é a soma de <b>todas</b> as escolhas possíveis. Essa é a ideia do vídeo.</p>
+    <p>Cada escolha vira uma fileira de fichas. Por exemplo, a do 1º parêntese, b do 2º e a do 3º: <span class="chs"><span class="tk a">a</span><span class="tk b">b</span><span class="tk a">a</span></span> = a·b·a = a²b.</p>
+    <div class="lab" id="sorteio">
+      <h6>Sorteie uma escolha em (a+b)³</h6>
+      <div class="parens" id="sortP"></div>
+      <div class="out" id="sortOut">Toque no botão pra escolher uma letra de cada parêntese.</div>
+      <div class="btnrow"><button class="btn" type="button" id="sortBtn">Sortear uma escolha</button></div>
+    </div>
+    <p class="tag">Exemplo resolvido: as 8 escolhas de (a+b)³</p>
+    <p style="margin:0">Cada um dos 3 parênteses tem 2 opções, então são 2·2·2 = 8 escolhas. Agrupando as que dão o mesmo pedaço:</p>
+    <div class="groups" id="grp3"></div>
+    <span class="f big-f">(a+b)³ = a³ + 3a²b + 3ab² + b³</span>
+    <p style="margin:0"><b>Confira multiplicando:</b> (a+b)²·(a+b) = (a² + 2ab + b²)(a+b) = a³ + a²b + 2a²b + 2ab² + ab² + b³ = a³ + 3a²b + 3ab² + b³ ✔. Bate.</p>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Quantas escolhas tem (a+b)⁵ no total? <em>não conta no placar</em></p>
+      <div class="qo"><button>10</button><button>25</button><button data-ok>32</button></div>
+      <p class="qx"><b>32.</b> Cada um dos 5 parênteses tem 2 opções: 2·2·2·2·2 = 2⁵ = 32.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 3 -->
+<section class="bl" id="b3">
+  <header><span class="num">3</span><h3>Contar as escolhas: C(n, k)</h3><span class="selo">Usa nas questões 1, 2 e 3</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Em (a+b)⁴, por que o número da frente de a²b² é 6?</p>
+    <p>Pra sair a²b², você precisa de b em exatamente 2 dos 4 parênteses (e a nos outros 2). O 6 conta <b>de quantos jeitos dá pra escolher em quais parênteses vem o b</b>.</p>
+    <p>Essa conta tem nome: <b>combinação</b>, escrita C(n, k) e lida “escolher k entre n”. Aqui, n = 4 parênteses e k = 2 letras b.</p>
+    <div class="oque"><b>📘 o que é fatorial:</b> n! = n · (n − 1) · … · 2 · 1. Exemplo: 4! = 4·3·2·1 = 24. Por convenção, 0! = 1.</div>
+    <div class="oque"><b>📘 o que é combinação:</b> C(n, k) = <span class="fr"><span>n!</span><span>k! · (n − k)!</span></span><br>Por quê: n! embaralha tudo, e você divide pelos jeitos de embaralhar os a entre si e os b entre si, que dão a mesma escolha.</div>
+    <div class="oque"><b>📘 outra notação:</b> nas provas, C(n, k) também aparece como <span class="bn"><i><span>n</span><span>k</span></i></span>, o n em cima do k entre parênteses. Esse é o <b>número binomial</b> (ou coeficiente binomial). Mesma coisa.</div>
+    <p><b>Atalho de conta:</b> em cima, multiplique k números descendo a partir de n; embaixo, k!. C(5, 2) = <span class="fr"><span>5 · 4</span><span>2 · 1</span></span> = 10.</p>
+    <p class="tag">Exemplo resolvido: C(4, 2)</p>
+    <p style="margin:0">C(4, 2) = <span class="fr"><span>4!</span><span>2! · 2!</span></span> = <span class="fr"><span>24</span><span>2 · 2</span></span> = 6. As 6 escolhas, com o b em 2 dos 4 parênteses:</p>
+    <div class="chgrid" id="c42"></div>
+    <div class="lab">
+      <h6>Monte você: escolhas com k letras b em (a+b)ⁿ</h6>
+      <div class="seg" id="selN" role="group" aria-label="n"><span>n =</span></div>
+      <div class="seg" id="selK" role="group" aria-label="k"><span>k =</span></div>
+      <div class="tot" id="expTot"></div>
+      <div class="chgrid" id="expList"></div>
+    </div>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Quanto vale C(5, 2)? <em>não conta no placar</em></p>
+      <div class="qo"><button>7</button><button data-ok>10</button><button>20</button></div>
+      <p class="qx"><b>10.</b> C(5, 2) = (5·4) ÷ (2·1) = 20 ÷ 2 = 10. O 20 aparece quando você esquece de dividir pelo 2!.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 4 -->
+<section class="bl" id="b4">
+  <header><span class="num">4</span><h3>O triângulo de Pascal (de onde ele sai)</h3><span class="selo">Usa nas questões 4 e 5</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Dá pra achar esses números sem fazer conta de fatorial?</p>
+    <p>Empilhe os coeficientes de (a+b)⁰, (a+b)¹, (a+b)², … um embaixo do outro. Forma um triângulo, o <b>triângulo de Pascal</b>. Cada número é a soma dos dois que estão em cima dele.</p>
+    <p><b>Por que soma?</b> Olhe o <b>último parêntese</b>. Ou ele deu a, ou deu b. Então as escolhas com k letras b em n parênteses são:</p>
+    <ul style="margin:0 0 8px;padding-left:20px">
+      <li>as que já tinham k letras b nos n − 1 primeiros, e o último deu a;</li>
+      <li>mais as que tinham k − 1 letras b, e o último deu b.</li>
+    </ul>
+    <p style="margin:0">Na linha do (a+b)⁴, o 6 de a²b² é 3 + 3:</p>
+    <div class="groups" id="pr6"></div>
+    <div class="box idea" style="margin-top:6px"><b>Aviso:</b> a primeira linha (só o 1) é a <b>linha 0</b>, porque (a+b)⁰ = 1. A linha do (a+b)ⁿ é a linha n.</div>
+    <div class="lab">
+      <h6>Monte o triângulo linha por linha</h6>
+      <div class="pas" id="pasB"></div>
+      <div class="out" id="pasMsg">Toque num número pra ver os dois de cima que somam ele.</div>
+      <div class="btnrow"><button class="btn" type="button" id="pasNext">Montar a próxima linha</button><button class="btn ghost" type="button" id="pasReset">Recomeçar</button></div>
+    </div>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Qual é a linha do (a+b)⁵? <em>não conta no placar</em></p>
+      <div class="qo"><button>1 4 6 4 1</button><button data-ok>1 5 10 10 5 1</button><button>1 6 15 20 15 6 1</button></div>
+      <p class="qx"><b>1 5 10 10 5 1.</b> É a linha 5: tem 6 números. 1 4 6 4 1 é a linha 4, e a última opção é a linha 6.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 5 -->
+<section class="bl" id="b5">
+  <header><span class="num">5</span><h3>Termo geral e posição</h3><span class="selo">Usa na questão 2</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Como achar só o 4º termo de (a+b)⁷ sem escrever todos?</p>
+    <p>O termo com k letras b tem C(n, k) jeitos, k letras b e n − k letras a:</p>
+    <span class="f big-f">T<sub>k+1</sub> = C(n, k) · aⁿ⁻ᵏ · bᵏ</span>
+    <p>Escrevendo em ordem, com a potência de a descendo, o primeiro termo tem k = 0, o segundo k = 1, e assim vai. Então o termo de <b>posição k + 1</b> usa k. Por isso se escreve T<sub>k+1</sub> (T de termo).</p>
+    <div class="scroll"><table class="t"><tr><th>posição em (a+b)⁴</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>5º</th></tr><tr><td>k (quantos b)</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>termo</td><td>a⁴</td><td>4a³b</td><td>6a²b²</td><td>4ab³</td><td>b⁴</td></tr></table></div>
+    <p class="tag">Exemplo resolvido</p>
+    <p style="margin:0">4º termo de (a+b)⁷ → k = 3. Uma das escolhas: <span class="chs"><span class="tk a sm">a</span><span class="tk a sm">a</span><span class="tk a sm">a</span><span class="tk a sm">a</span><span class="tk b sm">b</span><span class="tk b sm">b</span><span class="tk b sm">b</span></span>. São C(7, 3) = <span class="fr"><span>7·6·5</span><span>3·2·1</span></span> = 35 jeitos. Termo: <b>35a⁴b³</b>.</p>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> O 3º termo usa qual k? <em>não conta no placar</em></p>
+      <div class="qo"><button>k = 3</button><button data-ok>k = 2</button><button>k = 4</button></div>
+      <p class="qx"><b>k = 2.</b> Posição = k + 1, então 3 = k + 1 e k = 2. O 1º termo usa k = 0.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 6 -->
+<section class="bl" id="b6">
+  <header><span class="num">6</span><h3>Quando tem número e sinal</h3><span class="selo">Usa na questão 2</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>E em (2x − 3)⁴? Onde entram o 2 e o −3?</p>
+    <p>O a e o b são o <b>bloco inteiro</b>: a = 2x e b = −3 (o sinal de menos vai junto). A contagem continua dando C(n, k). O 2x e o −3 entram elevados, cada um na sua potência:</p>
+    <span class="f big-f">T<sub>k+1</sub> = C(4, k) · (2x)⁴⁻ᵏ · (−3)ᵏ</span>
+    <p>Número negativo elevado a expoente <b>par</b> dá positivo; a expoente <b>ímpar</b> dá negativo.</p>
+    <div class="scroll"><table class="t"><tr><th>potência</th><th>(−3)¹</th><th>(−3)²</th><th>(−3)³</th><th>(−3)⁴</th></tr><tr><td>valor</td><td>−3</td><td>9</td><td>−27</td><td>81</td></tr></table></div>
+    <p class="tag">Exemplo resolvido: termo com x² em (2x − 3)⁴</p>
+    <p style="margin:0 0 6px">Pra sair x², o 2x tem que aparecer 2 vezes. Então o −3 aparece nas outras 2: k = 2. Uma das escolhas:</p>
+    <p style="text-align:center;margin:4px 0"><span class="chs"><span class="tk a">2x</span><span class="tk a">2x</span><span class="tk b">−3</span><span class="tk b">−3</span></span></p>
+    <ol class="steps" style="margin:6px 0;padding-left:22px">
+      <li>Jeitos de escolher: C(4, 2) = 6.</li>
+      <li>(2x)² = 2²·x² = 4x². O 2 também sobe ao quadrado.</li>
+      <li>(−3)² = 9.</li>
+      <li>6 · 4x² · 9 = <b>216x²</b>.</li>
+    </ol>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Qual o sinal de (−3)³? <em>não conta no placar</em></p>
+      <div class="qo"><button>positivo</button><button data-ok>negativo</button><button>depende</button></div>
+      <p class="qx"><b>Negativo:</b> (−3)·(−3)·(−3) = 9·(−3) = −27. Expoente ímpar, sinal de menos fica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 7 -->
+<section class="bl" id="b7">
+  <header><span class="num">7</span><h3>Potência pedida e termo independente</h3><span class="selo">Usa na questão 3</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Em (x + 1/x)⁶, existe termo sem x?</p>
+    <div class="oque"><b>📘 expoente negativo:</b> <span class="fr"><span>1</span><span>x</span></span> = x⁻¹ e <span class="fr"><span>1</span><span>x⁶</span></span> = x⁻⁶. E quando você multiplica potências de x, os expoentes somam: x²·x³ = x⁵ e x·x⁻¹ = x⁰ = 1.</div>
+    <div class="oque"><b>📘 termo independente (de x):</b> o termo que não tem x. Ou seja, o termo com x⁰.</div>
+    <p><b>Receita:</b> escreva o expoente de x do termo geral em função de k e iguale ao que a questão pede. Se o k der fração, ou ficar fora de 0 a n, esse termo não existe.</p>
+    <p class="tag">Exemplo resolvido: (x + 1/x)⁶</p>
+    <p style="margin:0">Escolhendo 1/x em k parênteses e x nos outros 6 − k, o expoente fica (6 − k) − k = 6 − 2k.</p>
+    <div class="scroll"><table class="t"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>expoente 6 − 2k</td><td>6</td><td>4</td><td>2</td><td class="y">0</td><td>−2</td><td>−4</td><td>−6</td></tr></table></div>
+    <p style="margin:0">6 − 2k = 0 → k = 3 → o termo é C(6, 3) = <span class="fr"><span>6·5·4</span><span>3·2·1</span></span> = <b>20</b>. Uma das escolhas: <span class="chs"><span class="tk a sm">x</span><span class="tk a sm">x</span><span class="tk a sm">x</span><span class="tk b sm">1/x</span><span class="tk b sm">1/x</span><span class="tk b sm">1/x</span></span>. Os x se cancelam.</p>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Em (x + 1/x)⁵, existe termo independente? <em>não conta no placar</em></p>
+      <div class="qo"><button>sim, é 10</button><button>sim, é 5</button><button data-ok>não existe</button></div>
+      <p class="qx"><b>Não existe.</b> O expoente é 5 − 2k. 5 − 2k = 0 → k = 2,5, que não é inteiro. Não dá pra escolher 1/x em “dois parênteses e meio”.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Bloco 8 -->
+<section class="bl" id="b8">
+  <header><span class="num">8</span><h3>Dois atalhos de prova</h3><span class="selo">Usa nas questões 1, 4 e 5</span></header>
+  <div class="card">
+    <p class="prob"><small>O problema</small>Tem jeito de resolver sem abrir o binômio?</p>
+    <p><b>1. Soma dos coeficientes:</b> troque as letras por 1. Em (a+b)ⁿ, fica (1 + 1)ⁿ = 2ⁿ. Faz sentido: somar todos os coeficientes é contar todas as escolhas, e cada parêntese tem 2 opções.</p>
+    <p style="margin-left:12px">Exemplo: (a+b)⁴ → 1 + 4 + 6 + 4 + 1 = 16 = 2⁴.</p>
+    <p><b>2. Binômio disfarçado:</b> se uma conta tem os números de uma linha do Pascal, junte tudo em (x + 1)ⁿ.</p>
+    <p style="margin-left:12px">Exemplo: 11⁴ = (10 + 1)⁴ = 1·10⁴ + 4·10³ + 6·10² + 4·10 + 1 = 14641. Os algarismos são a própria linha 1 4 6 4 1.</p>
+    <div class="qt" data-q>
+      <p class="qq"><b>Teste rápido:</b> Quanto é 1 + 5 + 10 + 10 + 5 + 1? <em>não conta no placar</em></p>
+      <div class="qo"><button>31</button><button data-ok>32</button><button>64</button></div>
+      <p class="qx"><b>32.</b> É a linha 5 inteira: 2⁵ = 32. O 64 seria a linha 6.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLA ================= -->
+<h2 class="sec" id="cola">Cola (pra consultar nas questões)</h2>
+<div class="tools">
+  <div class="tool"><h4>Uma letra de cada parêntese</h4><span class="f">(a+b)ⁿ = (a+b)(a+b)…(a+b), n vezes</span><p>Multiplicar é pegar uma letra de cada parêntese, a ou b, e juntar. Cada jeito de escolher vira um pedaço do resultado.</p><p class="exm"><b>Ex.:</b> em (a+b)⁴, escolher <span class="chs"><span class="tk a sm">a</span><span class="tk a sm">a</span><span class="tk b sm">b</span><span class="tk b sm">b</span></span> dá a²b². Escolher <span class="chs"><span class="tk a sm">a</span><span class="tk b sm">b</span><span class="tk a sm">a</span><span class="tk b sm">b</span></span> também dá a²b².</p></div>
+  <div class="tool"><h4>O número da frente conta escolhas</h4><span class="f">coeficiente de aⁿ⁻ᵏbᵏ = C(n, k)</span><p>É o número de jeitos de escolher em quais k parênteses vem o b. C(n, k) = n! ÷ (k! · (n − k)!).</p><span class="qs">Questões 1, 2 e 3</span><p class="exm"><b>Ex.:</b> em (a+b)⁴, o a²b² tem C(4, 2) = 6 jeitos: AABB, ABAB, ABBA, BAAB, BABA, BBAA. <a href="#b3">ver de novo na teoria</a></p></div>
+  <div class="tool"><h4>Termo geral e posição</h4><span class="f">T<sub>k+1</sub> = C(n, k) · aⁿ⁻ᵏ · bᵏ</span><p>O termo de posição k + 1 usa k. O 4º termo usa k = 3.</p><span class="qs">Questão 2</span><p class="exm"><b>Ex.:</b> 3º termo de (a+b)⁵ → k = 2 → C(5, 2)·a³b² = 10a³b².</p></div>
+  <div class="tool"><h4>Número e sinal vão junto com a letra</h4><span class="f">em (3x − 5)ⁿ: a = 3x e b = −5</span><p>A contagem dá o C(n, k). O 3 e o −5 entram elevados, cada um na sua potência. O sinal de menos vai junto.</p><span class="qs">Questão 2</span><p class="exm"><b>Ex.:</b> em (2x + 1)³, o termo com x² é C(3, 1)·(2x)²·1 = 3·4x² = 12x².</p></div>
+  <div class="tool"><h4>Termo independente e potência pedida</h4><span class="f">expoente de x em função de k = pedido</span><p>Termo independente de x = termo sem x = expoente 0.</p><span class="qs">Questão 3</span><p class="exm"><b>Ex.:</b> em (x + 1/x)⁴, o expoente é (4 − k) − k = 4 − 2k. Pra dar 0, k = 2 → C(4, 2) = 6.</p></div>
+  <div class="tool"><h4>Soma dos coeficientes</h4><span class="f">letras → 1: (1 + 1)ⁿ = 2ⁿ</span><p>Somar todos os números da frente é contar todas as escolhas. Cada parêntese tem 2 opções, então são 2ⁿ.</p><span class="qs">Questão 1</span><p class="exm"><b>Ex.:</b> 1 + 4 + 6 + 4 + 1 = 16 = 2⁴.</p></div>
+  <div class="tool" style="grid-column:1/-1"><h4>Reconhecer a linha do Pascal</h4><span class="f">1, 4, 6, 4, 1 → (x + 1)⁴ · 1, 5, 10, 10, 5, 1 → (x + 1)⁵</span><p>Se a conta tem os números de uma linha do Pascal, ela é um binômio disfarçado. Junte tudo numa potência.</p><span class="qs">Questões 4 e 5</span><div class="pas cola" id="pasC" aria-label="Triângulo de Pascal, linhas 0 a 6"></div><p class="out" id="pasCMsg" style="font-size:14px">Toque numa linha.</p><p class="exm"><b>Ex.:</b> 11⁴ = 14641 (1, 4, 6, 4, 1 com x = 10).</p></div>
+</div>
+
+<!-- ================= PLACAR ================= -->
+<h2 class="sec">Placar</h2>
+<div class="card score">
+  <div><div class="big"><span id="sc">0</span> / 5</div><small id="scmsg">Toque nas alternativas para responder. Suas respostas ficam salvas neste aparelho.</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="toggleAll" type="button">Abrir todos os gabaritos</button>
+    <button class="btn" id="reset" type="button">Zerar respostas</button>
+  </div>
+  <div class="box done-banner" id="donebanner" style="flex-basis:100%"></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<article class="ex" id="ex1" data-ans="a">
+  <header><span class="num">1</span><h3>Soma dos coeficientes binomiais</h3><span class="src">EsPCEx 2022</span><span class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">A soma dos 2023 coeficientes binomiais com numerador 2022,
+      <span class="eq"><span class="sum"><span>2022</span><b>∑</b><span>n=0</span></span><span class="bn"><i><span>2022</span><span>n</span></i></span> = <span class="bn"><i><span>2022</span><span>0</span></i></span> + <span class="bn"><i><span>2022</span><span>1</span></i></span> + <span class="bn"><i><span>2022</span><span>2</span></i></span> + ⋯ + <span class="bn"><i><span>2022</span><span>2021</span></i></span> + <span class="bn"><i><span>2022</span><span>2022</span></i></span>,</span>
+      equivale a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">4<sup>1011</sup>.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">2<sup>4044</sup>.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">2<sup>1011</sup>.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">(√2)<sup>2023</sup>.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">(√2)<sup>1011</sup>.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>A soma C(2022, 0) + C(2022, 1) + … + C(2022, 2022). (O <span class="bn"><i><span>2022</span><span>n</span></i></span> é o C(2022, n), e o ∑ quer dizer “some de n = 0 até n = 2022”.)</p>
+      <div class="box idea"><b>Ideia:</b> cada C(2022, k) conta as escolhas com k letras b em (a+b)²⁰²². Somando todos os k, você conta <b>todas</b> as escolhas. Cada um dos 2022 parênteses tem 2 opções.</div>
+      <div class="box exm"><b>Exemplo menor:</b> em (a+b)⁴: 1 + 4 + 6 + 4 + 1 = 16 = 2⁴.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Uma escolha de (a+b)²⁰²² é uma fileira de 2022 fichas, cada uma <span class="tk a sm">a</span> ou <span class="tk b sm">b</span>. Total de fileiras: 2·2·…·2 = 2²⁰²². Pelo atalho: a soma = (1 + 1)²⁰²² = <b>2²⁰²²</b>.</li>
+        <li>As alternativas vêm em outra base: 2²⁰²² = 2<sup>2·1011</sup> = (2²)¹⁰¹¹ = <b>4¹⁰¹¹</b>.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">A) 4¹⁰¹¹</span></div>
+      <div class="box trap"><b>Onde erram:</b> achar a resposta certa (2²⁰²²) e não reconhecer que ela está escrita como 4¹⁰¹¹. Ou marcar 2⁴⁰⁴⁴ por dobrar o expoente: 4¹⁰¹¹ = 2²⁰²², e 2⁴⁰⁴⁴ seria 4²⁰²².</div>
+      <div class="box bizu"><b>Bizu:</b> soma de todos os coeficientes: troca as letras por 1.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 2 ============ -->
+<article class="ex" id="ex2" data-ans="b">
+  <header><span class="num">2</span><h3>Quarto termo de (3x − 5)⁵</h3><span class="src">Marinha (DIRENS) 2020</span><span class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Marque a opção que apresenta o quarto termo do binômio (3x-5)<sup>5</sup>.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">-11550x<sup>2</sup></span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">-11250x<sup>2</sup></span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">-11050x<sup>2</sup></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">-10050x<sup>2</sup></span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">-10250x<sup>2</sup></span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O 4º termo do desenvolvimento, na ordem de (3x − 5)⁵: potências de x descendo (x⁵, x⁴, x³, …).</p>
+      <div class="box idea"><b>Ideia:</b> 4º termo → k = 3. Ou seja, o −5 aparece em 3 dos 5 parênteses e o 3x nos outros 2: <span class="chs"><span class="tk a sm">3x</span><span class="tk a sm">3x</span><span class="tk b sm">−5</span><span class="tk b sm">−5</span><span class="tk b sm">−5</span></span></div>
+      <div class="box exm"><b>Exemplo menor:</b> em (x − 2)³, o 3º termo é k = 2: C(3, 2)·x·(−2)² = 3·x·4 = 12x.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Jeitos de escolher onde vem o −5: C(5, 3) = <span class="fr"><span>5·4·3</span><span>3·2·1</span></span> = 10.</li>
+        <li>O 3x aparece 2 vezes: (3x)² = 9x².</li>
+        <li>O −5 aparece 3 vezes: (−5)³ = −125 (expoente ímpar, fica negativo).</li>
+        <li>10 · 9x² · (−125) = <b>−11250x²</b>.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">B) −11250x²</span></div>
+      <div class="box trap"><b>Onde erram:</b> usar k = 4 no 4º termo (a posição é k + 1, então k = 3). Esquecer o 3 do 3x dá −1250x², e não elevar o 3 ao quadrado dá −3750x². E perder o sinal de (−5)³ deixa tudo positivo.</div>
+      <div class="box bizu"><b>Bizu:</b> posição = k + 1, e o número e o sinal sobem junto com a letra.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 3 ============ -->
+<article class="ex" id="ex3" data-ans="c">
+  <header><span class="num">3</span><h3>Termo independente de x</h3><span class="src">EFOMM (CIAGA) 2019</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Assinale a alternativa que apresenta o termo independente de x na expansão binomial <span style="white-space:nowrap">(x<sup>2</sup> + <span class="fr"><span>1</span><span>x<sup>6</sup></span></span>)<sup>8</sup></span>.</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">1</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">8</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">28</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">56</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">70</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O termo sem x (com x⁰).</p>
+      <div class="box idea"><b>Ideia:</b> se você escolhe 1/x⁶ em k parênteses e x² nos outros 8 − k, o expoente de x fica 2(8 − k) − 6k = 16 − 8k. Sem x → expoente 0.</div>
+      <div class="box exm"><b>Exemplo menor:</b> em (x + 1/x)⁴: 4 − 2k = 0 → k = 2 → C(4, 2) = 6.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>16 − 8k = 0 → k = 2. Uma das escolhas: <span class="chs"><span class="tk a sm">x²</span><span class="tk a sm">x²</span><span class="tk a sm">x²</span><span class="tk a sm">x²</span><span class="tk a sm">x²</span><span class="tk a sm">x²</span><span class="tk b sm">1/x⁶</span><span class="tk b sm">1/x⁶</span></span> → x¹²·x⁻¹² = x⁰.</li>
+        <li>Jeitos: C(8, 2) = <span class="fr"><span>8·7</span><span>2·1</span></span> = 28.</li>
+        <li>Os números da frente de x² e de 1/x⁶ são 1, então o termo é 28.</li>
+      </ol>
+      <div class="scroll"><table class="t"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>expoente 16 − 8k</td><td>16</td><td>8</td><td class="y">0</td><td>−8</td><td>−16</td></tr></table></div>
+      <div class="box ans">Resposta: <span class="big">C) 28</span></div>
+      <div class="box trap"><b>Onde erram:</b> somar os expoentes em vez de subtrair (1/x⁶ é x⁻⁶). Ou marcar 70 = C(8, 4), achando que o termo do meio é sempre o independente. Isso só vale quando as duas partes têm o mesmo expoente com sinal trocado, como em (x + 1/x)ⁿ.</div>
+      <div class="box bizu"><b>Bizu:</b> potência pedida → monta o expoente em função de k e iguala.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 4 ============ -->
+<article class="ex" id="ex4" data-ans="c">
+  <header><span class="num">4</span><h3>999 disfarçado</h3><span class="src">EsPCEx 2017</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">O valor da expressão
+      <span class="eq">E = (999)<sup>5</sup> + 5 · (999)<sup>4</sup> + 10 · (999)<sup>3</sup> + 10 · (999)<sup>2</sup> + 5 · (999) + 1</span>
+      é igual a</div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">9 · 10<sup>3</sup></span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">9 · 10<sup>15</sup></span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">10<sup>15</sup></span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">999.999</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">999 · 10<sup>15</sup></span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor da expressão E.</p>
+      <div class="box idea"><b>Ideia:</b> 1, 5, 10, 10, 5, 1 é a linha do (x + 1)⁵. A conta inteira é (999 + 1)⁵.</div>
+      <div class="box exm"><b>Exemplo menor:</b> 9² + 2·9 + 1 = (9 + 1)² = 100. (Confere: 81 + 18 + 1 = 100.)</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>Reconhece a linha 5 do Pascal nos números da frente:
+          <table class="t"><tr><th>(x + 1)⁵</th><th>E</th></tr><tr><td>1·x⁵</td><td>999⁵</td></tr><tr><td>5·x⁴</td><td>5·999⁴</td></tr><tr><td>10·x³</td><td>10·999³</td></tr><tr><td>10·x²</td><td>10·999²</td></tr><tr><td>5·x</td><td>5·999</td></tr><tr><td>1</td><td>1</td></tr></table></li>
+        <li>Com x = 999: E = (999 + 1)⁵ = 1000⁵.</li>
+        <li>1000⁵ = (10³)⁵ = 10¹⁵.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">C) 10¹⁵</span></div>
+      <div class="box trap"><b>Onde erram:</b> tentar calcular 999⁵ na mão. Ninguém faz isso em prova, e a banca sabe.</div>
+      <div class="box bizu"><b>Bizu:</b> viu os números de uma linha do Pascal numa conta: é binômio disfarçado.</div>
+    </div></details>
+  </div>
+</article>
+
+<!-- ============ 5 ============ -->
+<article class="ex" id="ex5" data-ans="d">
+  <header><span class="num">5</span><h3>p(89) com o 2017 escondido</h3><span class="src">EsPCEx 2018</span><span class="vid">do vídeo</span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></header>
+  <div class="card">
+    <div class="enun">Determine o valor numérico do polinômio
+      <span class="eq">p(x) = x<sup>4</sup> + 4x<sup>3</sup> + 6x<sup>2</sup> + 4x + 2017 para x = 89.</span></div>
+    <ul class="alts"><li><button data-l="a"><span class="l">a</span><span class="tx">53 213 009.</span></button></li><li><button data-l="b"><span class="l">b</span><span class="tx">57 138 236.</span></button></li><li><button data-l="c"><span class="l">c</span><span class="tx">61 342 008.</span></button></li><li><button data-l="d"><span class="l">d</span><span class="tx">65 612 016.</span></button></li><li><button data-l="e"><span class="l">e</span><span class="tx">67 302 100.</span></button></li></ul>
+    <div class="fb"></div>
+    <details class="gab"><summary>Gabarito</summary><div class="gb">
+      <h5>O que pede</h5>
+      <p>O valor de p(x) para x = 89.</p>
+      <div class="box idea"><b>Ideia:</b> 1, 4, 6, 4 são a linha do (x + 1)⁴. Só falta o último 1, que está escondido dentro do 2017.</div>
+      <div class="box exm"><b>Exemplo menor:</b> x² + 2x + 5 = (x² + 2x + 1) + 4 = (x + 1)² + 4.</div>
+      <h5>Passo a passo</h5>
+      <ol class="steps">
+        <li>2017 = 1 + 2016.</li>
+        <li>p(x) = (x⁴ + 4x³ + 6x² + 4x + 1) + 2016 = (x + 1)⁴ + 2016.</li>
+        <li>p(89) = 90⁴ + 2016.</li>
+        <li>90⁴ = 9⁴ · 10⁴ = 6561 · 10 000 = 65 610 000.</li>
+        <li>65 610 000 + 2016 = <b>65 612 016</b>.</li>
+      </ol>
+      <div class="box ans">Resposta: <span class="big">D) 65 612 016</span></div>
+      <div class="box trap"><b>Onde erram:</b> esquecer o 2016 depois de montar o (x + 1)⁴. Dá 65 610 000, que não está nas alternativas, e a pessoa trava.</div>
+      <div class="box bizu"><b>Bizu:</b> quando quase bate com uma linha do Pascal, separa o que sobra.</div>
+    </div></details>
+  </div>
+</article>
+
+<h2 class="sec" id="resumo">Resumo das ideias</h2>
+<div class="card scroll">
+<table class="t resumo">
+  <tr><th>#</th><th>Resp.</th><th>Ideia que fica</th></tr>
+  <tr><td>1</td><td>A</td><td>Soma de todos os coeficientes = total de escolhas = 2ⁿ. Depois, ajuste a base: 2²⁰²² = 4¹⁰¹¹.</td></tr>
+  <tr><td>2</td><td>B</td><td>Posição k + 1: o 4º termo usa k = 3. Número e sinal sobem junto com a letra.</td></tr>
+  <tr><td>3</td><td>C</td><td>Monte o expoente de x em função de k e iguale a 0: 16 − 8k = 0 → k = 2 → C(8, 2) = 28.</td></tr>
+  <tr><td>4</td><td>C</td><td>1, 5, 10, 10, 5, 1 é a linha 5: a conta é (999 + 1)⁵ = 10¹⁵.</td></tr>
+  <tr><td>5</td><td>D</td><td>Quase uma linha do Pascal: 2017 = 1 + 2016, então p(x) = (x + 1)⁴ + 2016.</td></tr>
+</table>
+</div>
+
+<!-- ================= MENTORIA ================= -->
+<section class="mento" id="mentoria">
+  <h2>Gostou de estudar assim?</h2>
+  <p>É assim que eu acompanho meus alunos na mentoria: plano de estudo, encontro toda semana e dúvida respondida direto comigo.</p>
+  <div class="cta">
+    <a class="go" id="ctaMentoria" href="#">Conhecer a mentoria</a>
+    <a class="sec2" id="ctaInsta" href="#" rel="noopener">Seguir @brenobobeda</a>
+    <button class="sec2" id="ctaShare" type="button">Mandar pra um amigo</button>
+  </div>
+  <div class="msg" id="shareMsg" aria-live="polite"></div>
+</section>
+
+</main>
+<footer>Feito por @brenobobeda · Eng. de Computação no IME<br>Questões de concurso: EsPCEx 2022, 2018 e 2017, Marinha (DIRENS) 2020, EFOMM (CIAGA) 2019.</footer>
+<button id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* ===== troque aqui ===== */
+var CONFIG = {
+  LINK_MENTORIA: 'https://bobeda12.github.io/materiais/mentoria/',  // {{LINK_MENTORIA}}
+  LINK_INSTAGRAM: 'https://www.instagram.com/brenobobeda/',          // {{LINK_INSTAGRAM}}
+  URL_PAGINA: 'https://bobeda12.github.io/materiais/binomio/'        // {{URL_PAGINA}}
+};
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sup(n){return String(n).split('').map(function(c){return SUP[c]}).join('')}
+
+/* ---------- matemática ---------- */
+function binom(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function choices(n,k){/* todas as fileiras de n letras com k letras b, em ordem */
+  var out=[];(function go(s,b){if(s.length===n){if(b===k)out.push(s);return;}
+    if(n-s.length>k-b)go(s+'a',b); if(b<k)go(s+'b',b+1);})('',0);return out}
+function mono(na,nb){var s='';if(na)s+='a'+(na>1?sup(na):'');if(nb)s+='b'+(nb>1?sup(nb):'');return s||'1'}
+function chips(s,sm){return '<span class="chs">'+s.split('').map(function(c){return '<span class="tk '+c+(sm?' sm':'')+'">'+c+'</span>'}).join('')+'</span>'}
+window.binom=binom; window.choices=choices;
+
+/* ---------- CONFIG nos botões ---------- */
+$('#ctaMentoria').href=CONFIG.LINK_MENTORIA;
+$('#ctaInsta').href=CONFIG.LINK_INSTAGRAM;
+$('#ctaShare').addEventListener('click',function(){
+  var msg=$('#shareMsg'), url=CONFIG.URL_PAGINA;
+  function done(t){msg.textContent=t;setTimeout(function(){msg.textContent=''},2500)}
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok?'Link copiado':'Copie o link: '+url);}catch(e){done('Copie o link: '+url)}}
+  if(navigator.share){navigator.share({title:'Binômio de Newton',text:'Material do binômio com 5 questões de concurso:',url:url}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done('Link copiado')},fallback)}else fallback();
+});
+
+/* ---------- testes rápidos (não contam no placar) ---------- */
+$$('.qt').forEach(function(q){
+  var bs=$$('.qo button',q), x=$('.qx',q);
+  bs.forEach(function(b){b.type='button';b.addEventListener('click',function(){
+    var ok=b.hasAttribute('data-ok');
+    bs.forEach(function(o){o.disabled=true;if(o.hasAttribute('data-ok'))o.classList.add('ok')});
+    if(!ok)b.classList.add('bad');
+    x.classList.add('show');x.classList.toggle('no',!ok);
+    if(!x.dataset.pre){x.dataset.pre=1;x.insertAdjacentHTML('afterbegin',ok?'✔ Isso. ':'✘ Quase. ')}
+    else x.firstChild.textContent=ok?'✔ Isso. ':'✘ Quase. ';
+  })});
+});
+
+/* ---------- bloco 2: grupos e sorteio ---------- */
+(function(){
+  var g=$('#grp3'),h='';
+  for(var k=0;k<=3;k++){var l=choices(3,k);h+='<div class="g"><h6>'+mono(3-k,k)+' <span>aparece '+l.length+(l.length>1?' vezes':' vez')+'</span></h6>'+l.map(function(s){return chips(s,true)}).join('')+'</div>'}
+  g.innerHTML=h;
+  var P=$('#sortP');P.innerHTML=[0,1,2].map(function(i){return '<span class="p">(<span class="tk a sm" data-i="'+i+'">a</span>+<span class="tk b sm" data-i="'+i+'">b</span>)</span>'}).join('');
+  $('#sortBtn').addEventListener('click',function(){
+    var s='';for(var i=0;i<3;i++)s+=Math.random()<.5?'a':'b';
+    $$('.tk',P).forEach(function(t){var on=t.textContent===s[+t.dataset.i];t.classList.toggle('on',on);t.classList.toggle('off',!on)});
+    var nb=s.split('b').length-1;
+    $('#sortOut').innerHTML=chips(s)+' → '+s.split('').join('·')+' = <b>'+mono(3-nb,nb)+'</b><br><small>Esse pedaço sai de '+binom(3,nb)+(binom(3,nb)>1?' escolhas diferentes':' escolha só')+', por isso o número da frente dele é '+binom(3,nb)+'.</small>';
+  });
+})();
+
+/* ---------- bloco 3: C(4,2) e explorador ---------- */
+function listHTML(n,k){return choices(n,k).map(function(s,i){return '<div class="it" style="animation-delay:'+(i*35)+'ms">'+chips(s,true)+'<small>'+(i+1)+'</small></div>'}).join('')}
+$('#c42').innerHTML=listHTML(4,2);
+var N=4,K=2;
+function drawExp(){
+  $('#selN').innerHTML='<span>n =</span>'+[2,3,4,5,6].map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===N)+'">'+v+'</button>'}).join('');
+  var kb='<span>k =</span>';for(var v=0;v<=N;v++)kb+='<button type="button" data-v="'+v+'" aria-pressed="'+(v===K)+'">'+v+'</button>';
+  $('#selK').innerHTML=kb;
+  var c=binom(N,K);
+  $('#expTot').innerHTML='(a+b)'+sup(N)+', termo '+mono(N-K,K)+': C('+N+', '+K+') = <span class="fr"><span>'+N+'!</span><span>'+K+'! · '+(N-K)+'!</span></span> = <b>'+c+'</b> '+(c>1?'escolhas':'escolha');
+  $('#expList').innerHTML=listHTML(N,K);
+}
+$('#selN').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;N=+b.dataset.v;if(K>N)K=N;drawExp()});
+$('#selK').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;K=+b.dataset.v;drawExp()});
+drawExp();
+
+/* ---------- bloco 4: prova 6 = 3 + 3 e triângulo ---------- */
+(function(){
+  var A=choices(3,2).map(function(s){return s+'a'}), B=choices(3,1).map(function(s){return s+'b'});
+  $('#pr6').innerHTML='<div class="g"><h6>último deu a <span>· '+A.length+' = C(3, 2)</span></h6>'+A.map(function(s){return chips(s,true)}).join('')+'</div>'+
+    '<div class="g"><h6>último deu b <span>· '+B.length+' = C(3, 1)</span></h6>'+B.map(function(s){return chips(s,true)}).join('')+'</div>'+
+    '<div class="g"><h6>total <span>· 3 + 3 = 6 = C(4, 2)</span></h6><p style="margin:0;font-size:14px">Na linha 3 do triângulo (1 3 3 1), os dois 3 ficam bem em cima do 6 da linha 4.</p></div>';
+})();
+var shown=1, pas=$('#pasB');
+function drawPas(){
+  var h='';for(var n=0;n<shown;n++){h+='<div class="row" data-n="'+n+'"><em>linha '+n+'</em>';for(var k=0;k<=n;k++)h+='<button type="button" data-n="'+n+'" data-k="'+k+'" aria-label="linha '+n+', '+binom(n,k)+'">'+binom(n,k)+'</button>';h+='</div>'}
+  pas.innerHTML=h;$('#pasNext').disabled=shown>6;$('#pasNext').textContent=shown>6?'Pronto: linhas 0 a 6':'Montar a linha '+shown;
+}
+pas.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var n=+b.dataset.n,k=+b.dataset.k;
+  $$('button',pas).forEach(function(x){x.classList.remove('par','me')});b.classList.add('me');
+  if(k===0||k===n){$('#pasMsg').innerHTML='Linha '+n+': as pontas são sempre 1. Só existe um jeito: tudo a ou tudo b.';return;}
+  [k-1,k].forEach(function(j){var p=$('button[data-n="'+(n-1)+'"][data-k="'+j+'"]',pas);if(p)p.classList.add('par')});
+  $('#pasMsg').innerHTML='Linha '+n+': <b>'+binom(n,k)+' = '+binom(n-1,k-1)+' + '+binom(n-1,k)+'</b> · é o coeficiente de '+mono(n-k,k)+' em (a+b)'+sup(n);
+});
+$('#pasNext').addEventListener('click',function(){if(shown<=6){shown++;drawPas();var last=shown-1;$('#pasMsg').textContent='Linha '+last+' pronta: cada número do meio é a soma dos dois de cima.';}});
+$('#pasReset').addEventListener('click',function(){shown=1;drawPas();$('#pasMsg').textContent='Toque num número pra ver os dois de cima que somam ele.'});
+drawPas();
+
+/* ---------- cola: linhas do Pascal ---------- */
+(function(){
+  var c=$('#pasC'),h='';
+  for(var n=0;n<=6;n++){h+='<div class="row" data-n="'+n+'" role="button" tabindex="0" aria-label="linha '+n+'"><em>linha '+n+'</em>';for(var k=0;k<=n;k++)h+='<button type="button" tabindex="-1">'+binom(n,k)+'</button>';h+='</div>'}
+  c.innerHTML=h;
+  function pick(r){$$('.row',c).forEach(function(x){x.classList.toggle('hl',x===r)});var n=+r.dataset.n,row=[];for(var k=0;k<=n;k++)row.push(binom(n,k));
+    $('#pasCMsg').innerHTML='Linha '+n+': '+row.join(', ')+' → <b>(x + 1)'+sup(n)+'</b> · soma = 2'+sup(n)+' = '+Math.pow(2,n);}
+  c.addEventListener('click',function(e){var r=e.target.closest('.row');if(r)pick(r)});
+  c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('row')){e.preventDefault();pick(e.target)}});
+})();
+
+/* ---------- respostas (salvas no aparelho) ---------- */
+var KEY='binomio-respostas', arts=$$('article.ex'), TOTAL=arts.length;
+var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+function refreshScore(){
+  var ids=Object.keys(saved), n=ids.length, sc=ids.filter(function(id){return saved[id].ok}).length;
+  $('#sc').textContent=sc;
+  $('#scmsg').textContent=n?n+' de '+TOTAL+' respondidas · salvas neste aparelho':'Toque nas alternativas para responder. Suas respostas ficam salvas neste aparelho.';
+  $('#progbar').style.width=(100*n/TOTAL)+'%';
+  var ban=$('#donebanner');
+  if(n===TOTAL){
+    var erros=arts.filter(function(a){return !saved[a.id].ok}).map(function(a){return '<a href="#'+a.id+'">'+a.id.slice(2)+'</a>'});
+    ban.className='box done-banner show '+(sc>=4?'ans':sc>=3?'idea':'trap');
+    ban.innerHTML=sc===TOTAL?'<b>Gabaritou! 5/5.</b> Agora tente explicar a questão 5 pra alguém sem olhar o gabarito.':
+      '<b>Lista concluída: '+sc+'/'+TOTAL+'.</b> Revise primeiro as que errou: '+erros.join(', ')+'. Leia a “Ideia” e refaça sem olhar as contas.';
+  }else ban.className='box done-banner';
+}
+function paint(art,letter){
+  var ans=art.dataset.ans, ok=letter===ans, fb=$('.fb',art);
+  $$('.alts button',art).forEach(function(x){x.disabled=true;if(x.dataset.l===ans)x.classList.add('ok');if(x.dataset.l===letter&&!ok)x.classList.add('bad')});
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.textContent=ok?'✔ Acertou! Abra o gabarito pra conferir o raciocínio.':'✘ Não foi dessa vez. A correta está em verde. Abra o gabarito e veja onde a conta desviou.';
+  var a=$('nav.jump a[href="#'+art.id+'"]');if(a){a.classList.remove('done-ok','done-bad');a.classList.add(ok?'done-ok':'done-bad')}
+  var st=$('.ladder a[href="#'+art.id+'"]');if(st){st.classList.remove('ok','bad');st.classList.add(ok?'ok':'bad')}
+}
+arts.forEach(function(art,i){
+  var btns=$$('.alts button',art), gab=$('details.gab',art), idea=$('.box.idea',gab);
+  btns.forEach(function(b){b.type='button'});
+  var bar=document.createElement('div');bar.className='actions';$('.fb',art).after(bar);
+  var hint=document.createElement('div');hint.className='hint';hint.appendChild(idea.cloneNode(true));var exm=$('.box.exm',gab);if(exm)hint.appendChild(exm.cloneNode(true));
+  var hb=document.createElement('button');hb.type='button';hb.className='btn ghost';hb.textContent='💡 Ver só a dica';
+  hb.onclick=function(){var on=hint.classList.toggle('show');hb.textContent=on?'Esconder dica':'💡 Ver só a dica'};
+  bar.appendChild(hb);bar.after(hint);
+  var gb=document.createElement('button');gb.type='button';gb.className='btn ghost';gb.textContent='Abrir gabarito';
+  gb.onclick=function(){gab.open=!gab.open};gab.addEventListener('toggle',function(){gb.textContent=gab.open?'Fechar gabarito':'Abrir gabarito'});
+  bar.appendChild(gb);
+  var nx=arts[i+1], nd=document.createElement('div');nd.className='next';
+  nd.innerHTML=nx?'<a href="#'+nx.id+'">Próxima: questão '+(i+2)+' →</a>':'<a href="#resumo">Ver resumo das ideias →</a>';
+  $('.gb',gab).appendChild(nd);
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    if(saved[art.id])return;
+    saved[art.id]={l:b.dataset.l,ok:b.dataset.l===art.dataset.ans};persist();
+    paint(art,b.dataset.l);refreshScore();
+  })});
+  if(saved[art.id])paint(art,saved[art.id].l);
+});
+refreshScore();
+/* zerar: confirma com um segundo toque (sem confirm(), que o Instagram bloqueia) */
+var rs=$('#reset'),armed=null;
+rs.addEventListener('click',function(){
+  if(Object.keys(saved).length&&!armed){rs.textContent='Toque de novo pra apagar';armed=setTimeout(function(){armed=null;rs.textContent='Zerar respostas'},3000);return;}
+  clearTimeout(armed);armed=null;rs.textContent='Zerar respostas';
+  saved={};persist();
+  $$('.alts button').forEach(function(b){b.disabled=false;b.classList.remove('ok','bad')});
+  $$('.fb').forEach(function(f){f.className='fb'});
+  $$('nav.jump a').forEach(function(a){a.classList.remove('done-ok','done-bad')});
+  $$('.ladder a').forEach(function(a){a.classList.remove('ok','bad')});
+  refreshScore();
+});
+var tg=$('#toggleAll'),open=false;
+tg.addEventListener('click',function(){open=!open;$$('details.gab').forEach(function(d){d.open=open});tg.textContent=open?'Fechar todos os gabaritos':'Abrir todos os gabaritos'});
+
+/* ---------- seção atual no menu + voltar ao topo ---------- */
+var navWrap=$('nav.jump .wrap');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    $$('nav.jump a.cur').forEach(function(a){a.classList.remove('cur')});
+    var a=$('nav.jump a[href="#'+(e.target.dataset.nav||e.target.id)+'"]');
+    if(a){a.classList.add('cur');var r=a.getBoundingClientRect(),w=navWrap.getBoundingClientRect();
+      if(r.left<w.left+40||r.right>w.right-40)navWrap.scrollBy({left:r.left-w.left-w.width/2+r.width/2,behavior:'smooth'});}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  $$('.ladder,section.bl,.tools').forEach(function(x){x.dataset.nav=x.matches('.ladder')?'comece':x.matches('.tools')?'cola':'teoria'});
+  $$('#comece,.ladder,#teoria,section.bl,#cola,.tools,article.ex,#resumo,#mentoria').forEach(function(x){io.observe(x)});
+}
+var totop=$('#totop');
+addEventListener('scroll',function(){totop.classList.toggle('show',scrollY>900)},{passive:true});
+totop.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+addEventListener('beforeprint',function(){$$('details').forEach(function(d){d.dataset.was=d.open;d.open=true})});
+addEventListener('afterprint',function(){$$('details').forEach(function(d){d.open=d.dataset.was==='true'})});
+
+/* ---------- selfTest(): rode no console ---------- */
+window.selfTest=function(){
+  var errs=[];function ok(c,m){if(!c)errs.push(m)}
+  var P=[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1],[1,5,10,10,5,1],[1,6,15,20,15,6,1]];
+  P.forEach(function(row,n){row.forEach(function(v,k){ok(binom(n,k)===v,'binom('+n+','+k+') != '+v)})});
+  for(var n=2;n<=6;n++)for(var k=0;k<=n;k++){var l=choices(n,k);
+    ok(l.length===binom(n,k),'choices('+n+','+k+') tem '+l.length);
+    ok(new Set(l).size===l.length,'choices('+n+','+k+') repete');
+    ok(l.every(function(s){return s.length===n&&s.split('b').length-1===k}),'choices('+n+','+k+') formato');}
+  /* gabaritos */
+  var s=0n,c=1n;for(var j=0n;j<=2022n;j++){s+=c;c=c*(2022n-j)/(j+1n)}
+  ok(s===4n**1011n,'Q1: soma C(2022,k) != 4^1011');
+  ok(binom(5,3)*Math.pow(3,2)*Math.pow(-5,3)===-11250,'Q2: != -11250');
+  var kk=[0,1,2,3,4,5,6,7,8].filter(function(k){return 16-8*k===0});ok(kk.length===1&&kk[0]===2&&binom(8,2)===28,'Q3: k=2 e C(8,2)=28');
+  var x=999n;ok(x**5n+5n*x**4n+10n*x**3n+10n*x**2n+5n*x+1n===10n**15n,'Q4: != 10^15');
+  var y=89;ok(Math.pow(y,4)+4*Math.pow(y,3)+6*y*y+4*y+2017===65612016,'Q5: != 65612016');
+  /* data-ans */
+  var exp={ex1:'a',ex2:'b',ex3:'c',ex4:'c',ex5:'d'};
+  Object.keys(exp).forEach(function(id){var a=document.getElementById(id);ok(a&&a.dataset.ans===exp[id],'data-ans de '+id)});
+  /* placeholders */
+  ok(/^https:\/\//.test(CONFIG.LINK_MENTORIA)&&/^https:\/\//.test(CONFIG.LINK_INSTAGRAM)&&/^https:\/\//.test(CONFIG.URL_PAGINA),'CONFIG');
+  ok($('#ctaMentoria').href===CONFIG.LINK_MENTORIA&&$('#ctaInsta').href===CONFIG.LINK_INSTAGRAM,'botões usam CONFIG');
+  if(errs.length){console.error('selfTest FALHOU:',errs);return false}
+  console.log('selfTest OK: Pascal 0–6, escolhas n=2..6, 5 gabaritos, data-ans e CONFIG.');return true;
+};
+})();
+</script>
+</body>
+</html>
