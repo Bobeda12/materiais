@@ -545,24 +545,21 @@ textarea.inp{min-height:118px;resize:vertical}
 
 /* ---------- a plataforma ---------- */
 .plat{border-top:1px solid var(--ink-line)}
-.plat-grid{display:grid;grid-template-areas:"head" "show" "leg" "abas" "reel" "fecho"}
-.plat-head{grid-area:head}
 .plat .h2{max-width:15ch}
 .plat .hand{margin-top:14px;color:#A27820;font-size:27px}
 .plat-txt{margin-top:18px;max-width:34em;font-size:16px;color:var(--ink-muted)}
+.plat-grid{display:grid;grid-template-areas:"show" "leg" "abas"}
 .plat-show{grid-area:show;position:relative;width:min(272px,74vw);margin:48px auto 0;perspective:1500px}
 .plat-show::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,31,61,.28),transparent);filter:blur(4px);z-index:-1}
-.fone{position:relative;padding:9px;border-radius:42px;background:var(--navy-3);transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(15,31,61,.6),0 50px 70px -36px rgba(15,31,61,.6),0 22px 34px -22px rgba(15,31,61,.45);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fone{position:relative;padding:9px;border-radius:42px;background:var(--navy-3);transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(var(--fs,1));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(15,31,61,.6),0 50px 70px -36px rgba(15,31,61,.6),0 22px 34px -22px rgba(15,31,61,.45);user-select:none;-webkit-user-select:none}
 .fone::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:54px;border-radius:0 3px 3px 0;background:var(--navy-2)}
 .tela{position:relative;aspect-ratio:375/812;border-radius:33px;overflow:hidden;background:var(--paper);transform:translateZ(0)}
-.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;-webkit-user-drag:none}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;-webkit-user-drag:none;will-change:transform}
 .tela img:first-child{opacity:1}
-.js .tela img{opacity:0;transform:translateX(16%);transition:opacity .55s var(--ease),transform .7s var(--ease)}
-.js .tela img.on{opacity:1;transform:none;z-index:2}
-.js .tela img.sai{opacity:0;transform:translateX(-10%);z-index:1}
+.tela b.sombra{position:absolute;inset:0;z-index:1;background:var(--navy-3);opacity:0;pointer-events:none}
 .selo{position:absolute;top:30px;left:-16px;z-index:5;padding:7px 10px 6px;border-radius:3px;background:var(--gold);color:var(--navy-3);font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transform:translateZ(40px);box-shadow:0 10px 20px -10px rgba(15,31,61,.55);pointer-events:none}
-.plat-leg{grid-area:leg;display:none;min-height:3.1em;max-width:26em;margin:40px auto 0;text-align:center;font:500 15px/1.5 var(--sans);color:var(--ink)}
+.plat-leg{grid-area:leg;display:none;min-height:3.1em;max-width:26em;margin:34px auto 0;text-align:center;font:500 15px/1.5 var(--sans);color:var(--ink)}
 .js .plat-leg{display:block}
 .plat-abas{grid-area:abas;list-style:none;margin:28px 0 0;padding:0}
 .plat-abas li{border-top:1px solid var(--ink-line)}
@@ -571,37 +568,54 @@ textarea.inp{min-height:118px;resize:vertical}
 .plat-abas b{display:block;font:600 15px/1.3 var(--sans)}
 .plat-abas span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--ink-muted)}
 .plat-abas i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
-.js .plat-abas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-.js .plat-abas li{border:0!important}
-.js .plat-abas button{display:inline-flex;align-items:center;min-height:44px;width:auto;padding:10px 16px;border:1px solid var(--ink-line);border-radius:999px;overflow:hidden;transition:background .3s,color .3s,border-color .3s}
+.plat-pe{display:flex;flex-direction:column}
+.plat-reel{align-self:center;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:500 14px/1 var(--sans);color:var(--gold-ink);text-underline-offset:4px}
+.plat-fecho{margin-top:40px;padding:4px 0 4px 18px;border-left:2px solid var(--gold);font:500 italic 19px/1.45 var(--serif);color:var(--ink);max-width:30em}
+
+/* com JS: o celular fica parado na tela e as telas trocam com a rolagem */
+.js .plat{--topo:calc(var(--strip-h,0px) + 62px)}
+.js .plat-trilho{position:relative;height:calc(100vh - var(--topo) + 6 * 58vh)}
+.js .plat-palco{position:sticky;top:var(--topo);height:calc(100vh - var(--topo));display:flex;align-items:center;overflow:hidden}
+@supports (height:100svh){
+  .js .plat-trilho{height:calc(100svh - var(--topo) + 6 * 58svh)}
+  .js .plat-palco{height:calc(100svh - var(--topo))}
+}
+.js .plat-grid{width:100%}
+.js .plat-show{margin-top:0;width:min(270px,74vw,calc((100svh - var(--topo) - 170px) * .45))}
+.js .plat-leg{margin-top:26px;min-height:3em}
+.js .plat-abas{display:flex;flex-wrap:nowrap;gap:8px;margin:12px -22px 0;padding:2px 22px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.js .plat-abas::-webkit-scrollbar{display:none}
+.js .plat-abas li{flex:none;border:0!important}
+.js .plat-abas button{display:inline-flex;align-items:center;min-height:42px;width:auto;padding:9px 15px;border:1px solid var(--ink-line);border-radius:999px;overflow:hidden;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
 .js .plat-abas b{font-size:13.5px}
 .js .plat-abas span{display:none}
-.js .plat-abas i{left:16px;right:16px;bottom:6px;height:1.5px}
+.js .plat-abas i{left:15px;right:15px;bottom:6px;height:1.5px}
 .js .plat-abas button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-.plat-reel{grid-area:reel;justify-self:center;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:500 14px/1 var(--sans);color:var(--gold-ink);text-underline-offset:4px}
-.plat-fecho{grid-area:fecho;margin-top:40px;padding:4px 0 4px 18px;border-left:2px solid var(--gold);font:500 italic 19px/1.45 var(--serif);color:var(--ink);max-width:30em}
+.js .plat-pe .plat-fecho{margin-top:28px}
+
 @media (min-width:960px){
-  .plat-grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head show" "abas show" "reel show" "fecho show";grid-template-rows:auto auto auto 1fr;column-gap:90px}
-  .plat .h2{max-width:14ch}
-  .plat-show{width:330px;margin:0;align-self:center;justify-self:end}
+  .plat .h2{max-width:none}
+  .plat-grid{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"abas show";column-gap:90px;align-items:center}
+  .plat-show{width:330px;margin:0;justify-self:end}
   .plat-show::after{bottom:-34px}
   .fone{border-radius:48px;padding:10px}
   .tela{border-radius:38px}
   .selo{left:-26px;top:40px;font-size:9.5px}
+  .js .plat-show{width:min(330px,calc((100svh - var(--topo) - 90px) * .455))}
   .js .plat-leg{display:none}
-  .js .plat-abas{display:block;margin-top:36px}
+  .js .plat-abas{display:block;margin:0;padding:0;overflow:visible}
   .js .plat-abas li{border-top:1px solid var(--ink-line)!important}
   .js .plat-abas li:last-child{border-bottom:1px solid var(--ink-line)!important}
-  .js .plat-abas button{display:block;width:100%;min-height:0;padding:15px 0 15px 22px;border:0;border-radius:0;overflow:visible;opacity:.55;transition:opacity .3s}
-  .js .plat-abas button:hover{opacity:.85}
+  .js .plat-abas button{display:block;width:100%;min-height:0;padding:15px 0 15px 22px;border:0;border-radius:0;overflow:visible;white-space:normal;opacity:.5;transition:opacity .35s}
+  .js .plat-abas button:hover{opacity:.8}
   .js .plat-abas button::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .4s var(--ease)}
   .js .plat-abas b{font-size:16px}
   .js .plat-abas span{display:block}
   .js .plat-abas i{left:0;right:0;bottom:-1px;height:2px}
   .js .plat-abas button[aria-pressed="true"]{background:none;color:var(--ink);opacity:1}
   .js .plat-abas button[aria-pressed="true"]::before{transform:none}
-  .plat-reel{justify-self:start}
-  .plat-fecho{align-self:start}
+  .plat-pe{align-items:flex-start}
+  .plat-reel{align-self:flex-start}
 }
 .destaques{display:flex;flex-wrap:wrap;gap:6px 22px;margin:-2px 0 16px}
 .destaques .destaque{margin:0;text-decoration:none}
@@ -870,35 +884,43 @@ a.destaque:hover{color:var(--paper)}
 
 <!-- ============ 03 A PLATAFORMA ============ -->
 <section class="sec paper pad plat" id="plataforma">
-  <div class="wrap plat-grid">
+  <div class="wrap">
     <div class="plat-head">
       <p class="eyebrow rv"><b>03</b> A plataforma</p>
       <h2 class="h2 split rv">Seu estudo dentro de uma plataforma <em>feita por mim</em></h2>
       <p class="hand rv" style="--d:.2s">estudo computação no IME, então fiz do meu jeito</p>
       <p class="plat-txt rv" style="--d:.1s">Juntei o que eu aprendi em <span class="n-aprov">17</span> aprovações com o que eu estudo de computação. O resultado é a plataforma que cada aluno da mentoria usa todo dia. Eu acompanho tudo do outro lado.</p>
     </div>
-    <div class="plat-show rv" style="--d:.1s">
-      <div class="fone" id="fone">
-        <div class="tela" id="tela">
-          <img src="img/plataforma-hoje.webp" alt="Tela Hoje da plataforma: quantas semanas faltam pra EsPCEx e a lista do que estudar hoje" width="750" height="1624" class="on">
-          <img src="img/plataforma-questao.webp" alt="Questão de geometria respondida, com a resolução aberta embaixo" width="750" height="1624" loading="lazy">
-          <img src="img/plataforma-caderno.webp" alt="Caderno de erros com as questões pra revisar hoje, separadas por assunto" width="750" height="1624" loading="lazy">
-          <img src="img/plataforma-simulado.webp" alt="Gráfico das notas dos simulados subindo, com a linha da nota de corte" width="750" height="1624" loading="lazy">
-          <img src="img/plataforma-edital.webp" alt="Assuntos de matemática ordenados pelo que mais cai na prova, com o acerto do aluno em cada um" width="750" height="1624" loading="lazy">
-          <img src="img/plataforma-mentor.webp" alt="Painel do mentor com os alunos marcados em verde, amarelo e vermelho" width="750" height="1624" loading="lazy">
+  </div>
+  <div class="plat-trilho" id="plat-trilho">
+    <div class="plat-palco">
+      <div class="wrap plat-grid">
+        <div class="plat-show">
+          <div class="fone" id="fone">
+            <div class="tela" id="tela">
+              <img src="img/plataforma-hoje.webp" alt="Tela Hoje da plataforma: quantas semanas faltam pra EsPCEx e a lista do que estudar hoje" width="750" height="1624" class="on">
+              <img src="img/plataforma-questao.webp" alt="Questão de geometria respondida, com a resolução aberta embaixo" width="750" height="1624" loading="lazy">
+              <img src="img/plataforma-caderno.webp" alt="Caderno de erros com as questões pra revisar hoje, separadas por assunto" width="750" height="1624" loading="lazy">
+              <img src="img/plataforma-simulado.webp" alt="Gráfico das notas dos simulados subindo, com a linha da nota de corte" width="750" height="1624" loading="lazy">
+              <img src="img/plataforma-edital.webp" alt="Assuntos de matemática ordenados pelo que mais cai na prova, com o acerto do aluno em cada um" width="750" height="1624" loading="lazy">
+              <img src="img/plataforma-mentor.webp" alt="Painel do mentor com os alunos marcados em verde, amarelo e vermelho" width="750" height="1624" loading="lazy">
+            </div>
+            <span class="selo">dados de demonstração</span>
+          </div>
         </div>
-        <span class="selo">dados de demonstração</span>
+        <p class="plat-leg" id="plat-leg" aria-live="polite">Abriu, já sabe o que fazer hoje.</p>
+        <ol class="plat-abas" id="plat-abas" aria-label="Telas da plataforma">
+          <li><button type="button" data-i="0" aria-pressed="true"><b>Hoje</b><span>Abriu, já sabe o que fazer hoje.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-i="1" aria-pressed="false"><b>Questões</b><span>Questões escolhidas pelos seus erros e pelo que mais cai na sua prova, com resolução.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-i="2" aria-pressed="false"><b>Caderno de erros</b><span>Errou? A questão volta em 1, 3, 7 e 15 dias, até você acertar.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-i="3" aria-pressed="false"><b>Simulado</b><span>Simulado semanal com o tempo da prova e a sua nota do lado da nota de corte.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-i="4" aria-pressed="false"><b>O que mais cai</b><span>O peso de cada assunto na sua prova do lado do quanto você acerta.</span><i aria-hidden="true"></i></button></li>
+          <li><button type="button" data-i="5" aria-pressed="false"><b>Do meu lado</b><span>Eu vejo quem sumiu e onde tá errando, e chego no encontro com a pauta pronta.</span><i aria-hidden="true"></i></button></li>
+        </ol>
       </div>
     </div>
-    <p class="plat-leg" id="plat-leg" aria-live="polite">Abriu, já sabe o que fazer hoje.</p>
-    <ol class="plat-abas" id="plat-abas" aria-label="Telas da plataforma">
-      <li><button type="button" data-i="0" aria-pressed="true"><b>Hoje</b><span>Abriu, já sabe o que fazer hoje.</span><i aria-hidden="true"></i></button></li>
-      <li><button type="button" data-i="1" aria-pressed="false"><b>Questões</b><span>Questões escolhidas pelos seus erros e pelo que mais cai na sua prova, com resolução.</span><i aria-hidden="true"></i></button></li>
-      <li><button type="button" data-i="2" aria-pressed="false"><b>Caderno de erros</b><span>Errou? A questão volta em 1, 3, 7 e 15 dias, até você acertar.</span><i aria-hidden="true"></i></button></li>
-      <li><button type="button" data-i="3" aria-pressed="false"><b>Simulado</b><span>Simulado semanal com o tempo da prova e a sua nota do lado da nota de corte.</span><i aria-hidden="true"></i></button></li>
-      <li><button type="button" data-i="4" aria-pressed="false"><b>O que mais cai</b><span>O peso de cada assunto na sua prova do lado do quanto você acerta.</span><i aria-hidden="true"></i></button></li>
-      <li><button type="button" data-i="5" aria-pressed="false"><b>Do meu lado</b><span>Eu vejo quem sumiu e onde tá errando, e chego no encontro com a pauta pronta.</span><i aria-hidden="true"></i></button></li>
-    </ol>
+  </div>
+  <div class="wrap plat-pe">
     <a class="plat-reel" id="plat-reel" href="#" rel="noopener" hidden>Ver o vídeo da plataforma ↗</a>
     <p class="plat-fecho rv">A plataforma aponta. Quem redireciona sou eu, toda semana, com a experiência de quem já fez essas provas.</p>
   </div>
@@ -1492,57 +1514,75 @@ const PERGUNTAS = {
     let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { mede(); desenha(); }, 120); });
   })(); } catch (e) { console.error(e); }
 
-  /* ---------- a plataforma: celular com as telas ---------- */
+  /* ---------- a plataforma: o celular fica parado e as telas trocam com a rolagem ---------- */
   try { (function () {
-    const abas = $$("#plat-abas button"), imgs = $$("#tela img"), leg = $("#plat-leg"), fone = $("#fone"), show = $(".plat-show");
-    if (!abas.length || abas.length !== imgs.length) return;
+    const abas = $$("#plat-abas button"), imgs = $$("#tela img"), leg = $("#plat-leg"), fone = $("#fone"), trilho = $("#plat-trilho"), lista = $("#plat-abas");
+    const N = imgs.length;
+    if (!N || abas.length !== N || !trilho) return;
     const reel = $("#plat-reel");
     if (!isPh(CONFIG.REEL_PLATAFORMA)) { reel.href = CONFIG.REEL_PLATAFORMA; reel.hidden = false; }
-    const TEMPO = 4000;
-    let at = 0, auto = !reduced, vis = false, t0 = performance.now(), loop = 0;
-    const mostra = i => {
-      i = (i + abas.length) % abas.length;
-      if (i === at) return;
-      imgs.forEach((im, k) => { im.classList.toggle("sai", k === at); im.classList.toggle("on", k === i); });
-      abas.forEach((b, k) => { b.setAttribute("aria-pressed", String(k === i)); b.style.setProperty("--prog", 0); });
-      leg.textContent = $("span", abas[i]).textContent;
-      at = i; t0 = performance.now();
+    $("#tela").insertAdjacentHTML("beforeend", '<b class="sombra" aria-hidden="true"></b>');
+    const sombra = $("#tela .sombra");
+    // as telas de fora carregam logo, pra não piscar na troca
+    imgs.forEach(im => im.removeAttribute("loading"));
+    const passo = () => (trilho.offsetHeight - trilho.firstElementChild.offsetHeight) / (N - .5);
+    const topo = () => parseFloat(getComputedStyle(trilho.firstElementChild).top) || 0;
+    // rolagem → posição contínua (0 … N-1), com uma pequena pausa em cada tela
+    const alvoDaRolagem = () => {
+      const y = topo() - trilho.getBoundingClientRect().top;
+      const f = clamp(y / passo(), 0, N - 1);
+      const k = Math.floor(f), fr = f - k;
+      const e = clamp((fr - .18) / .64, 0, 1);
+      return Math.min(N - 1, k + e * e * (3 - 2 * e));
     };
-    const para = () => { auto = false; abas.forEach(b => b.style.setProperty("--prog", 0)); };
-    $("#plat-abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { para(); mostra(+b.dataset.i); } });
-    // deslizar o dedo na tela troca também
-    let sx = null;
-    fone.addEventListener("pointerdown", e => { sx = e.clientX; });
-    window.addEventListener("pointerup", e => {
-      if (sx === null) return;
-      const dx = e.clientX - sx; sx = null;
-      if (Math.abs(dx) > 40) { para(); mostra(at + (dx < 0 ? 1 : -1)); }
+    let pos = alvoDaRolagem(), ativo = -1, raf = 0;
+    const desenha = () => {
+      imgs.forEach((im, k) => {
+        const d = k - pos;
+        let x = 0, o = 1, z = 1;
+        if (d >= 1 || d <= -1) { o = 0; x = d > 0 ? 100 : -35; }
+        else if (d > 0) { x = d * 100; z = 3; }           // a próxima entra pela direita
+        else { x = d * 35; z = 2; }                        // a atual sai devagar pra esquerda
+        im.style.opacity = o; im.style.zIndex = z;
+        im.style.transform = "translate3d(" + x.toFixed(2) + "%,0,0)";
+      });
+      const fr = pos - Math.floor(pos);
+      sombra.style.opacity = (fr > 0 && fr < 1 ? Math.sin(fr * Math.PI) * .28 : 0).toFixed(3);
+      sombra.style.zIndex = 2;
+      // o celular gira um pouco a cada troca
+      const onda = Math.sin(fr * Math.PI);
+      fone.style.setProperty("--ry", (-8 + Math.sin(pos * 1.3) * 6 - onda * 6).toFixed(2) + "deg");
+      fone.style.setProperty("--rx", (3 + onda * 2).toFixed(2) + "deg");
+      fone.style.setProperty("--fs", (1 - onda * .03).toFixed(4));
+      const k = Math.round(pos);
+      abas.forEach((b, i) => b.style.setProperty("--prog", clamp(pos - i + .5, 0, 1).toFixed(3)));
+      if (k !== ativo) {
+        ativo = k;
+        abas.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+        leg.textContent = $("span", abas[k]).textContent;
+        if (lista.scrollWidth > lista.clientWidth + 2) {
+          const b = abas[k].parentNode;
+          lista.scrollTo({ left: b.offsetLeft - (lista.clientWidth - b.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+        }
+      }
+    };
+    const anima = () => {
+      raf = 0;
+      const alvo = alvoDaRolagem(), dif = alvo - pos;
+      pos = Math.abs(dif) < .0015 || reduced ? alvo : pos + dif * .16;
+      desenha();
+      if (pos !== alvo) raf = requestAnimationFrame(anima);
+    };
+    const pede = () => { if (!raf) raf = requestAnimationFrame(anima); };
+    window.addEventListener("scroll", pede, { passive: true });
+    window.addEventListener("resize", pede);
+    // tocar numa aba rola até a tela dela
+    lista.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const y = trilho.getBoundingClientRect().top + scrollY - topo() + (+b.dataset.i + .5) * passo();
+      window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
     });
-    // inclinação 3D: acompanha a rolagem (e o mouse no computador)
-    let ry = 0, rx = 0, mx = 0, my = 0;
-    if (fine) show.closest("section").addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-    const quadro = now => {
-      loop = 0;
-      if (!vis) return;
-      if (auto) {
-        const p = clamp((now - t0) / TEMPO, 0, 1);
-        abas[at].style.setProperty("--prog", p.toFixed(3));
-        if (p >= 1) mostra(at + 1);
-      }
-      if (!reduced) {
-        const r = show.getBoundingClientRect();
-        const t = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1) - .5;
-        const ary = -t * 26 - 6 + mx * 10, arx = t * 8 + 2 - my * 6;
-        ry += (ary - ry) * .08; rx += (arx - rx) * .08;
-        fone.style.setProperty("--ry", ry.toFixed(2) + "deg");
-        fone.style.setProperty("--rx", rx.toFixed(2) + "deg");
-      }
-      loop = requestAnimationFrame(quadro);
-    };
-    new IntersectionObserver(es => {
-      vis = es[0].isIntersecting;
-      if (vis) { t0 = performance.now() - (abas[at].style.getPropertyValue("--prog") || 0) * TEMPO; if (!loop) loop = requestAnimationFrame(quadro); }
-    }, { threshold: .25 }).observe(show);
+    desenha();
   })(); } catch (e) { console.error(e); }
 
   /* ---------- vagas ---------- */
